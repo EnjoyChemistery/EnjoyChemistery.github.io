@@ -1,260 +1,849 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChemLab | آزمایشگاه مجازی شیمی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHEMLAB | آزمایشگاه شیمی آزاد</title>
 <style>
 :root{
- --bg:#0d1420;--panel:#151f2e;--panel2:#1b293a;--line:#2a3a4e;
- --text:#eaf2fa;--muted:#9aadc1;--cyan:#5ed6d0;--blue:#6ca9ff;
- --green:#77d6a2;--yellow:#f4c66b;--red:#ff8585;--shadow:0 12px 35px #0005;
+ --bg:#0b1220;--panel:#152338;--panel2:#1c2d43;--line:#344b65;
+ --text:#edf5fc;--muted:#9eb1c5;--teal:#62ddcf;--blue:#75b9ff;
+ --green:#83dba6;--red:#ff8585;--yellow:#edca7c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 15% 0%,#1a2c40 0,#0d1420 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#101a28eF;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
-.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#62ddd0,#4a8dce);display:grid;place-items:center;color:#0b1a25;font-size:23px}
-.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
-.top-actions{display:flex;align-items:center;gap:8px}
-.pill,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px}
-.btn.primary{background:linear-gradient(135deg,#56cfc6,#54a5d9);color:#08202a;border:0;font-weight:800}
-.btn:hover,.pill:hover{filter:brightness(1.15)}
-.layout{max-width:1600px;margin:auto;padding:18px;display:grid;grid-template-columns:260px minmax(420px,1fr) 280px;gap:15px}
-.panel{background:linear-gradient(180deg,#172333,#121c29);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.panel-head{padding:14px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.panel-head h2{font-size:14px;margin:0}
-.panel-body{padding:13px}
+body{margin:0;background:radial-gradient(ellipse at top,#1b3853,#0b1220 65%);color:var(--text);font:13px Tahoma,Arial}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+header{height:62px;background:#0e1928ed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:20}
+.brand{font-weight:bold;font-size:18px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#62ddcf,#69a8ee);display:grid;place-items:center;color:#09202a;font-size:23px}
+.brand small{display:block;font-size:9px;color:var(--muted);font-weight:normal;margin-top:3px}
+button{border:1px solid var(--line);background:#20334b;padding:9px 12px;border-radius:8px}
+button:hover{border-color:var(--teal);filter:brightness(1.1)}
+.primary{background:linear-gradient(130deg,#62ddcf,#69a8ee);color:#09202a;border:0;font-weight:bold}
+header .actions{display:flex;gap:7px}
+main{max-width:1700px;margin:auto;padding:13px;display:grid;grid-template-columns:260px minmax(400px,1fr) 270px;gap:12px}
+.panel{background:linear-gradient(180deg,#17283d,#111c2c);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
+.panel-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel-head b{font-size:12px}
+.panel-body{padding:11px}
 .muted{color:var(--muted)}
-.small{font-size:11px}
-.search{width:100%;padding:10px 12px;background:#0d1724;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none;margin-bottom:12px}
-.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
-.tab{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#101a27;color:var(--muted);font-size:11px}
-.tab.active{background:#23414b;border-color:#397e83;color:#a8fff0}
-.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item{border:1px solid #2b3d51;background:#1a2939;border-radius:11px;padding:10px 7px;text-align:center;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:grab;user-select:none;transition:.15s}
-.item:hover{border-color:var(--cyan);transform:translateY(-2px);background:#203448}
+.small{font-size:10px;line-height:1.8}
+.search{width:100%;padding:10px;background:#0c1726;border:1px solid var(--line);border-radius:8px;color:white;margin-bottom:9px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tab{padding:7px 9px;font-size:10px;color:var(--muted)}
+.tab.active{background:#21494b;border-color:#397f7d;color:#c5fff4}
+.inventory{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:calc(100vh - 260px);overflow:auto}
+.item{background:#1c2e43;border:1px solid #30465e;border-radius:9px;min-height:80px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:grab;user-select:none}
+.item:hover{border-color:var(--teal);background:#244058}
 .item .emoji{font-size:25px}
-.item strong{font-size:11px}
+.item b{font-size:10px;text-align:center}
 .item small{font-size:9px;color:var(--muted)}
-.center{display:flex;flex-direction:column;gap:14px;min-width:0}
-.lab-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px}
-.lab-head h1{font-size:19px;margin:0}
-.lab-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
-.status{display:flex;gap:7px;flex-wrap:wrap}
-.status span{background:#172536;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:10px;color:var(--muted)}
-.status b{color:var(--text)}
-.scene{height:500px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #34495c;background:linear-gradient(#1b2b3b 0 60%,#243546 60% 61%,#172432 61%);box-shadow:var(--shadow)}
-.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 49px,#ffffff08 50px);pointer-events:none}
-.window{position:absolute;top:28px;left:28px;width:160px;height:125px;border:8px solid #354c60;border-radius:8px;background:linear-gradient(135deg,#294b65,#132c43);box-shadow:inset 0 0 30px #77caff22}
-.window:before,.window:after{content:"";position:absolute;background:#59758b}
-.window:before{width:5px;height:100%;left:50%}.window:after{height:5px;width:100%;top:50%}
-.shelf{position:absolute;top:38px;right:25px;width:235px;height:115px;border-bottom:9px solid #56697b;background:linear-gradient(90deg,transparent 0 8%,#33485b 8% 10%,transparent 10% 47%,#33485b 47% 49%,transparent 49% 88%,#33485b 88% 90%,transparent 90%)}
-.shelf:after{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:#65798b;border-radius:3px}
-.shelf-bottle{position:absolute;bottom:8px;width:23px;height:48px;border-radius:5px 5px 3px 3px;background:#79b9cf88;border:2px solid #a9d8e6;box-shadow:inset 0 -12px #58a8bf55}
-.shelf-bottle:before{content:"";position:absolute;top:-8px;left:5px;width:9px;height:8px;background:#b8cbd3;border-radius:2px}
-.shelf-bottle:nth-child(1){right:20px}.shelf-bottle:nth-child(2){right:65px;height:38px;background:#d3b36c66}.shelf-bottle:nth-child(3){right:110px;height:55px;background:#68c99b66}.shelf-bottle:nth-child(4){right:160px;height:42px;background:#b47bbd66}
-.wall-label{position:absolute;top:178px;right:35px;color:#8da4b8;font-size:10px;letter-spacing:2px}
-.bench{position:absolute;left:0;right:0;bottom:78px;height:19px;background:linear-gradient(#9b795a,#604b3d);box-shadow:0 9px 0 #45372f}
-.bench:after{content:"";position:absolute;top:19px;left:8%;right:8%;height:90px;background:linear-gradient(90deg,#4c3b32,#604b3d,#49392f);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
-.dropzone{position:absolute;inset:0 0 90px;z-index:1}
-.scene-hint{position:absolute;bottom:20px;right:20px;color:#b8c8d6;font-size:11px;z-index:2;background:#101b28b8;padding:8px 11px;border-radius:8px}
-.lab-object{position:absolute;z-index:3;bottom:99px;min-width:75px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:grab;user-select:none;filter:drop-shadow(0 8px 6px #0005)}
-.lab-object.selected{outline:2px dashed var(--cyan);outline-offset:7px;border-radius:8px}
-.lab-object .vessel{position:relative;width:65px;height:78px;border:3px solid #c6e7eeaa;border-top:0;border-radius:5px 5px 17px 17px;background:linear-gradient(90deg,#ffffff18,#ffffff05 45%,#ffffff20);overflow:hidden}
-.lab-object .vessel.beaker:before{content:"";position:absolute;top:0;left:-3px;width:22px;height:9px;border:3px solid #c6e7eeaa;border-bottom:0;border-radius:5px 5px 0 0}
-.lab-object .vessel.flask{width:64px;height:75px;border-radius:8px 8px 25px 25px;clip-path:polygon(40% 0,60% 0,60% 35%,100% 100%,0 100%,40% 35%);border:3px solid #c6e7eeaa}
-.lab-object .vessel.testtube{width:29px;height:82px;border-radius:0 0 15px 15px}
-.lab-object .vessel.watch{width:73px;height:15px;border-radius:50%;border:3px solid #c6e7eeaa;background:#ffffff0b}
-.liquid{position:absolute;bottom:0;left:0;right:0;height:0;background:#58b7d899;transition:height .3s;border-radius:0 0 12px 12px}
-.lab-object .cap{position:absolute;top:7px;width:25px;height:13px;background:#b8c8d0;border-radius:4px 4px 2px 2px;z-index:2}
-.lab-object .obj-name{font-size:10px;color:#d9e8f4;margin-top:5px;text-shadow:0 2px 4px #000}
-.lab-object .obj-vol{font-size:9px;color:#a9c5d7}
-.bubbles{position:absolute;bottom:8px;left:8px;right:8px;height:50px;pointer-events:none}
-.bubbles i{position:absolute;bottom:0;width:5px;height:5px;border:1px solid #d5faff;border-radius:50%;animation:rise 1.4s infinite ease-in}
-.bubbles i:nth-child(2){left:40%;animation-delay:.4s}.bubbles i:nth-child(3){left:70%;animation-delay:.8s}
-@keyframes rise{to{transform:translateY(-40px);opacity:0}}
-.workbench-tools{display:flex;gap:8px;flex-wrap:wrap}
-.tool-chip{font-size:10px;border:1px solid var(--line);background:#172536;color:var(--muted);border-radius:9px;padding:8px 10px}
-.tool-chip.active{color:var(--cyan);border-color:#3a8b8b}
-.right-section{margin-bottom:15px}
-.right-section h3{font-size:12px;margin:0 0 10px}
-.info-card{background:#101a27;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:8px}
-.info-card strong{font-size:12px}
-.info-card p{font-size:10px;color:var(--muted);line-height:1.8;margin:6px 0 0}
-.log{height:190px;overflow:auto;display:flex;flex-direction:column;gap:7px}
-.log-entry{font-size:10px;line-height:1.7;padding:8px;background:#101a27;border-radius:8px;border-right:2px solid var(--cyan);color:#c3d3df}
-.empty{font-size:11px;color:var(--muted);text-align:center;padding:15px}
-.modal-back{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
-.modal-back.show{display:flex}
-.modal{width:min(420px,100%);background:#172536;border:1px solid #3b536b;border-radius:16px;padding:18px;box-shadow:0 25px 80px #0009}
-.modal h3{margin:0 0 8px;font-size:16px}
-.modal p{color:var(--muted);font-size:11px;line-height:1.8}
-.modal input[type=range]{width:100%;accent-color:var(--cyan)}
+.center{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lab-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lab-title h1{font-size:18px;margin:0}
+.lab-title p{font-size:10px;color:var(--muted);margin:5px 0}
+.stats{display:flex;gap:5px;flex-wrap:wrap}
+.stat{background:#192b40;border:1px solid var(--line);padding:7px 9px;border-radius:8px;font-size:10px;color:var(--muted)}
+.stat b{color:white}
+.scene{height:570px;position:relative;overflow:hidden;border:1px solid #405a72;border-radius:14px;background:linear-gradient(#1b3045 0 68%,#263b4c 68% 69%,#182638 69%);touch-action:none}
+.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 49px,#ffffff08 50px);pointer-events:none}
+.window{position:absolute;top:28px;left:28px;width:145px;height:115px;border:8px solid #405b72;background:linear-gradient(130deg,#3e6986,#17344d)}
+.shelf{position:absolute;right:25px;top:35px;width:230px;height:110px;border-bottom:8px solid #60788c}
+.shelf:before{content:"";position:absolute;top:0;width:100%;height:7px;background:#849cad}
+.shelf i{position:absolute;bottom:8px;width:22px;height:43px;border:2px solid #c2e2e9;border-radius:4px 4px 7px 7px;background:#65c2d577}
+.shelf i:nth-child(1){right:20px}.shelf i:nth-child(2){right:65px;height:50px}.shelf i:nth-child(3){right:115px;height:35px}.shelf i:nth-child(4){right:165px;height:47px}
+.walltext{position:absolute;right:30px;top:165px;color:#829bb0;font-size:9px;letter-spacing:2px}
+.bench{position:absolute;bottom:74px;left:0;right:0;height:17px;background:linear-gradient(#a17d5d,#624a39);box-shadow:0 8px 0 #45362e}
+.bench:after{content:"";position:absolute;top:17px;left:6%;right:6%;height:100px;background:#594536}
+.objects{position:absolute;inset:0;z-index:4;touch-action:none}
+.obj{position:absolute;bottom:91px;width:94px;min-height:115px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 6px 5px #0005)}
+.obj.selected{filter:drop-shadow(0 0 8px #62ddcf) drop-shadow(0 6px 5px #0005)}
+.obj.dragging{z-index:15;cursor:grabbing;opacity:.9}
+.obj-name{font-size:9px;color:#eaf4fa;text-shadow:0 2px 3px black;margin-top:5px;white-space:nowrap}
+.obj-sub{font-size:8px;color:#b0c4d4}
+.glass{position:relative;width:65px;height:78px;border:3px solid #d3edf2aa;border-top:0;border-radius:4px 4px 14px 14px;background:linear-gradient(90deg,#ffffff20,#ffffff04 50%,#ffffff1a);overflow:hidden}
+.glass.beaker:before{content:"";position:absolute;top:0;left:-3px;width:24px;height:8px;border:3px solid #d3edf2aa;border-bottom:0;border-radius:5px 5px 0 0}
+.glass.flask{height:85px;width:70px;clip-path:polygon(40% 0,60% 0,60% 35%,100% 100%,0 100%,40% 35%);border:3px solid #d3edf2aa;border-radius:10px 10px 18px 18px}
+.glass.tube{width:31px;height:88px;border-radius:0 0 15px 15px}
+.glass.cylinder{width:37px;height:90px;border-radius:2px 2px 7px 7px}
+.glass.jar{width:57px;height:75px;border-radius:7px 7px 10px 10px}
+.glass.volumetric{width:64px;height:83px;border-radius:45% 45% 12px 12px}
+.glass.separatory{width:62px;height:85px;clip-path:polygon(25% 0,75% 0,75% 35%,100% 80%,55% 100%,45% 100%,0 80%,25% 35%)}
+.glass.crucible{width:68px;height:42px;border-radius:8px 8px 25px 25px}
+.glass .reaction-bubbles{position:absolute;inset:8% 12% 12%;pointer-events:none;overflow:hidden}.reaction-bubbles i{position:absolute;bottom:8%;width:7px;height:7px;border:1px solid #e8ffff;border-radius:50%;background:#ffffff55;animation:rise 1.7s infinite ease-in}.reaction-bubbles i:nth-child(1){left:18%;animation-delay:0s}.reaction-bubbles i:nth-child(2){left:38%;width:5px;height:5px;animation-delay:.4s}.reaction-bubbles i:nth-child(3){left:57%;animation-delay:.8s}.reaction-bubbles i:nth-child(4){left:73%;width:4px;height:4px;animation-delay:1.1s}.reaction-bubbles i:nth-child(5){left:48%;animation-delay:1.4s}@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:.9}100%{transform:translateY(-65px) scale(1.2);opacity:0}}
+.solid-particles{bottom:2px}
+.glass.watch{height:15px;width:76px;border-radius:50%;border:3px solid #d3edf2aa}
+.liquid{position:absolute;bottom:0;left:0;right:0;height:0;background:#68c5e899;transition:height .3s}.oil-layer{position:absolute;z-index:2;left:0;right:0;background:linear-gradient(180deg,#f6d879dd,#d5a83add);border-top:1px solid #fff9;pointer-events:none}.sample-reaction{border-right:3px solid var(--teal)}
+.cap{position:absolute;top:8px;width:31px;height:13px;border-radius:4px;background:linear-gradient(#e5edf1,#8499a7);z-index:2}
+.tool-icon{height:83px;width:82px;display:grid;place-items:center;font-size:43px}
+.hint{position:absolute;bottom:12px;right:12px;background:#0b1724d9;padding:9px 11px;border-radius:8px;font-size:10px;color:#c6d7e4;z-index:2;pointer-events:none}
+.dropzone{position:absolute;bottom:10px;left:12px;border:1px dashed #ff9c9c;color:#ffb8b8;border-radius:8px;padding:8px 12px;font-size:10px;z-index:2;pointer-events:none}
+.scene-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#111f30;border:1px solid var(--line);border-radius:10px;padding:10px}
+.scene-controls button{flex:1;min-width:130px}
+.scene-controls button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(1)}
+.danger{background:#572c38;border-color:#a44b5b;color:#ffe2e6}
+.scene-controls .control-hint{width:100%;font-size:10px;color:var(--muted);line-height:1.8}
+.rightcol{display:flex;flex-direction:column;gap:11px}
+.box{background:#0e1a29;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px}
+.box b{font-size:11px}
+.box p{font-size:10px;color:var(--muted);line-height:1.9;margin:6px 0 0}
+.log{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.entry{background:#101d2c;border-right:2px solid var(--teal);padding:8px;border-radius:6px;font-size:10px;line-height:1.8}
+.empty{text-align:center;padding:18px;color:var(--muted);font-size:10px;line-height:1.9}
+.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modalback.show{display:flex}
+.modal{width:min(460px,100%);max-height:85vh;overflow:auto;background:#182a40;border:1px solid #49647e;border-radius:14px;padding:17px;box-shadow:0 20px 70px #000b}
+.modal h3{margin:0 0 9px;font-size:15px}
+.modal p{font-size:11px;color:var(--muted);line-height:1.9}
+.modal input[type=range]{width:100%;accent-color:var(--teal)}
+.modal select{width:100%;background:#0d1928;color:white;border:1px solid var(--line);padding:10px;border-radius:8px}
 .modal-actions{display:flex;gap:8px;margin-top:15px}
 .modal-actions button{flex:1}
-.field{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-size:12px}
-.toast{position:fixed;bottom:20px;left:20px;z-index:50;background:#20384a;border:1px solid #47728a;color:#e9fbff;padding:11px 15px;border-radius:10px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;font-size:11px}
-.toast.show{opacity:1;transform:translateY(0)}
-footer{text-align:center;color:#74899e;font-size:10px;padding:0 15px 22px}
-@media(max-width:1100px){.layout{grid-template-columns:230px minmax(350px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .panel{height:max-content}}
-@media(max-width:760px){.layout{display:flex;flex-direction:column;padding:10px}.scene{height:430px}.topbar{padding:0 12px}.top-actions .pill{display:none}.right{display:flex;flex-direction:column}.left{order:2}.center{order:1}.right{order:3}.lab-head{align-items:flex-start;gap:10px;flex-direction:column}}
+.field{display:flex;justify-content:space-between;margin:13px 0;font-size:11px}
+.result{font-size:42px;text-align:center;font-weight:bold;padding:12px}
+.toast{position:fixed;bottom:17px;left:17px;background:#20394b;border:1px solid #4b8390;padding:11px 15px;border-radius:9px;z-index:70;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;font-size:11px}
+.toast.show{opacity:1;transform:none}
+footer{text-align:center;padding:10px;color:#71869b;font-size:9px}
+@media(max-width:1100px){main{grid-template-columns:230px 1fr}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.inventory{max-height:400px}}
+@media(max-width:740px){main{display:flex;flex-direction:column;padding:8px}.scene{height:470px}.inventory{grid-template-columns:repeat(3,1fr);max-height:320px}.lab-title{display:block}.stats{margin-top:8px}.rightcol{display:flex}header{padding:0 8px}.brand{font-size:14px}header .actions button:not(.primary){display:none}}
+
+/* توسعه‌های نسخه 2 */
+.inventory{scrollbar-width:thin}
+.glass .liquid{pointer-events:none}
+.solid-particles{position:absolute;bottom:2px;left:5px;right:5px;display:flex;gap:3px;flex-wrap:wrap;align-items:end;z-index:2}
+.solid-particles i{display:block;width:7px;height:7px;border-radius:50%;background:#e8e4d8;box-shadow:0 1px 2px #0008}
+.obj.tool-object{width:105px}
+.tool-svg{width:88px;height:88px;overflow:visible;filter:drop-shadow(0 5px 4px #0006)}
+.attached-funnel{position:absolute;z-index:5;left:50%;top:-39px;transform:translateX(-50%);width:74px;height:49px;pointer-events:none}
+.attached-funnel svg{width:100%;height:100%;overflow:visible}
+.obj.has-funnel{z-index:6}
+.stand-support{position:absolute;z-index:3;left:50%;bottom:88px;width:7px;height:125px;background:linear-gradient(90deg,#9aaab6,#e1e9ed,#718797);transform:translateX(-50%);border-radius:4px;pointer-events:none}
+.stand-support:before{content:"";position:absolute;top:15px;left:-31px;width:67px;height:6px;background:#aebdc6;border-radius:4px}
+.learn-panel{margin-top:10px}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.experiment-card{background:#1b3046;border:1px solid #38516a;border-radius:9px;padding:10px;cursor:pointer}
+.experiment-card:hover{border-color:var(--teal)}
+.experiment-card b{display:block;margin-bottom:5px}
+.experiment-card small{color:var(--muted);line-height:1.8}
+.level{font-size:9px;color:#9ee8d7}
+
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="brand"><div class="logo">⚗</div><div>CHEMLAB <small>آزمایشگاه مجازی آزاد</small></div></div>
- <div class="top-actions"><span class="pill" id="clock">زمان آزمایش: 00:00</span><button class="btn" id="resetBtn">آزمایش جدید ↺</button><button class="btn primary" id="saveBtn">ذخیره وضعیت</button></div>
+<header>
+ <div class="brand"><div class="logo">⚗</div><div>CHEMLAB<small>آزمایشگاه شیمی مجازی آزاد · موتور واکنش آموزشی</small></div></div>
+ <div class="actions">
+  <button id="newBtn">آزمایش جدید</button>
+  <button id="loadBtn">بازیابی</button>
+  <button class="primary" id="saveBtn">ذخیره</button>
+ </div>
 </header>
-<main class="layout">
- <aside class="panel left">
-  <div class="panel-head"><h2>انبار آزمایشگاه</h2><span class="muted small" id="stockCount">مواد و ابزار</span></div>
+
+<main>
+ <aside class="panel">
+  <div class="panel-head"><b>انبار تجهیزات و مواد</b><span class="muted small" id="count"></span></div>
   <div class="panel-body">
-   <input class="search" id="search" placeholder="جست‌وجوی ماده یا ابزار...">
+   <input class="search" id="search" placeholder="جست‌وجوی وسیله یا ماده...">
    <div class="tabs" id="tabs">
-    <button class="tab active" data-tab="all">همه</button><button class="tab" data-tab="glass">ظروف</button><button class="tab" data-tab="chem">مواد</button><button class="tab" data-tab="tool">ابزار</button>
+    <button class="tab active" data-tab="all">همه</button>
+    <button class="tab" data-tab="glass">ظروف</button>
+    <button class="tab" data-tab="reagent">مایعات</button>
+    <button class="tab" data-tab="solid">جامدها</button>
+    <button class="tab" data-tab="tool">ابزار</button>
    </div>
-   <div class="item-grid" id="inventory"></div>
-   <p class="muted small" style="line-height:1.8;margin-top:13px">برای افزودن وسیله، روی آن کلیک کن یا آن را به میز آزمایش بکش.</p>
+   <div class="inventory" id="inventory"></div>
+   <p class="muted small">روی وسیله کلیک کن یا آن را بکش و روی میز رها کن.</p>
   </div>
  </aside>
+
  <section class="center">
-  <div class="lab-head"><div><h1>میز کار آزمایشگاه</h1><p>وسایل را بچین، مواد را منتقل کن و آزمایش خودت را انجام بده.</p></div>
-   <div class="status"><span>🌡 دما: <b id="tempStat">۲۵°C</b></span><span>🧪 ظروف: <b id="vesselStat">۰</b></span><span>🧴 موجودی: <b id="volumeStat">—</b></span></div>
+  <div class="lab-title">
+   <div><h1>میز آزمایشگاه</h1><p>برای انجام عملیات، وسایل را روی یکدیگر بکش.</p></div>
+   <div class="stats">
+    <span class="stat">🧪 ظروف: <b id="vessels">۰</b></span>
+    <span class="stat">💧 حجم کل: <b id="volume">۰ mL</b></span>
+    <span class="stat">🌡 دما: <b id="temp">۲۵°C</b></span>
+   </div>
   </div>
   <div class="scene" id="scene">
-   <div class="window"></div><div class="shelf"><i class="shelf-bottle"></i><i class="shelf-bottle"></i><i class="shelf-bottle"></i><i class="shelf-bottle"></i></div>
-   <div class="wall-label">CHEMISTRY • EXPERIMENT • DISCOVER</div>
-   <div class="bench"></div><div class="dropzone" id="dropzone"></div>
-   <div class="scene-hint">وسایل را با موس جابه‌جا کن • برای انتخاب کلیک کن</div>
+   <div class="window"></div>
+   <div class="shelf"><i></i><i></i><i></i><i></i></div>
+   <div class="walltext">CHEMISTRY • EXPERIMENT • DISCOVER</div>
+   <div class="bench"></div>
+   <div class="objects" id="objects"></div>
+   <div class="hint">بطری ← ظرف: انتقال | میله شیشه‌ای ← ظرف: هم‌زدن | ابزار ← ظرف: استفاده</div>
+   <div class="dropzone">🗑 محل پسماند — وسیله را اینجا رها کن تا حذف شود</div>
   </div>
-  <div class="panel"><div class="panel-head"><h2>ابزارهای سریع</h2><span class="muted small">عملیات روی وسیله انتخاب‌شده</span></div>
-   <div class="panel-body"><div class="workbench-tools">
-    <button class="tool-chip" id="openCap">🔓 باز / بسته کردن در</button>
-    <button class="tool-chip" id="pour">💧 ریختن ماده</button>
-    <button class="tool-chip" id="measure">📏 اندازه‌گیری</button>
-    <button class="tool-chip" id="ph">🧪 سنجش pH</button>
-    <button class="tool-chip" id="heat">🔥 گرم‌کردن / سردکردن</button>
-    <button class="tool-chip" id="mix">🌀 هم‌زدن</button>
-    <button class="tool-chip" id="remove">🗑 برداشتن از میز</button>
-   </div></div>
+
+  <div class="scene-controls" id="sceneControls">
+   <button id="capBtn" class="primary" disabled>🔓 باز کردن درپوش</button>
+   <button id="emptyBtn" disabled>🧪 تخلیه محتویات ظرف</button>
+   <button id="deleteBtn" class="danger" disabled>🗑 حذف وسیله انتخاب‌شده</button>
+   <div class="control-hint" id="controlHint">ابتدا یک بطری یا ظرف را انتخاب کن تا دکمه‌های مربوط به آن فعال شوند.</div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head"><b>راهنمای عملیات</b></div>
+   <div class="panel-body small muted">
+    بطری را روی بشر بکش تا حجم انتقال را انتخاب کنی. میله شیشه‌ای را روی ظرف ببر تا مخلوط شود. pH متر را روی ظرف بکش تا اندازه‌گیری انجام شود. برای گرم‌کردن، هات‌پلیت را روی ظرف قرار بده.
+   </div>
+  </div>
+
+  <div class="panel learn-panel">
+   <div class="panel-head"><b>آموزش و دستورکار آزمایش‌ها</b><span class="muted small">از ساده تا پیشرفته</span></div>
+   <div class="panel-body">
+    <input class="search" id="experimentSearch" placeholder="جست‌وجوی آزمایش...">
+    <div class="tabs" id="levelTabs">
+     <button class="tab active" data-level="all">همه سطوح</button>
+     <button class="tab" data-level="1">مقدماتی</button>
+     <button class="tab" data-level="2">متوسط</button>
+     <button class="tab" data-level="3">پیشرفته</button>
+     <button class="tab" data-level="4">خیلی پیشرفته</button>
+    </div>
+    <div class="learn-grid" id="experimentList"></div>
+   </div>
   </div>
  </section>
- <aside class="right">
-  <div class="panel"><div class="panel-head"><h2>مشخصات وسیله</h2><span class="muted small">جزئیات</span></div><div class="panel-body" id="details"><div class="empty">برای دیدن مشخصات، یک وسیله را انتخاب کن.</div></div></div>
-  <div class="panel"><div class="panel-head"><h2>دفتر ثبت آزمایش</h2><button class="tool-chip" id="clearLog">پاک‌کردن</button></div><div class="panel-body"><div class="log" id="log"><div class="empty">هنوز آزمایشی انجام نشده است.</div></div></div></div>
-  <div class="panel"><div class="panel-head"><h2>راهنمای علمی</h2></div><div class="panel-body"><div class="info-card"><strong>چطور مواد را مخلوط کنم؟</strong><p>ابتدا یک بشر یا لوله آزمایش به میز اضافه کن. سپس ماده را از انبار انتخاب کن. با «ریختن ماده» حجم را مشخص کن. برای ترکیب دو محلول، یک ظرف حاوی ماده را روی ظرف دیگر انتخاب و گزینه انتقال را اجرا کن.</p></div><div class="info-card"><strong>محدوده شبیه‌سازی</strong><p>این نسخه یک نمونه آموزشی تعاملی است. نتایج مواد و pH تقریبی‌اند و هنوز جایگزین موتور ترمودینامیک و شیمی محاسباتی دقیق نیستند. مواد خطرناک و گازهای سمی در این نسخه قابل اجرا نیستند.</p></div></div></div>
+
+ <aside class="rightcol">
+  <div class="panel">
+   <div class="panel-head"><b>مشخصات وسیله انتخاب‌شده</b></div>
+   <div class="panel-body" id="details"><div class="empty">یک وسیله را انتخاب کن.</div></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><b>دفتر آزمایش</b><button id="clearLog">پاک‌کردن</button></div>
+   <div class="panel-body"><div class="log" id="log"><div class="empty">هنوز اتفاقی ثبت نشده است.</div></div></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><b>وضعیت نمونه</b></div>
+   <div class="panel-body" id="sampleStatus"><div class="empty">یک ظرف انتخاب کن.</div></div>
+  </div>
  </aside>
 </main>
-<footer>CHEMLAB • محیط آموزشی شبیه‌سازی‌شده • آزمایش‌های واقعی را فقط با نظارت متخصص و تجهیزات ایمنی انجام بده.</footer>
+<footer>CHEMLAB — شبیه‌ساز آموزشی CHEMLAB؛ مدل‌ها تقریبی‌اند و جایگزین داده‌های آزمایشگاهی، برگه ایمنی یا اندازه‌گیری واقعی نیستند.</footer>
 
-<div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="modalback" id="modalback"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
+
 <script>
-const materials=[
- {id:'water',name:'آب مقطر',formula:'H₂O',type:'مایع',color:'#69bce0',ph:7,density:1,desc:'حلال قطبی رایج در آزمایشگاه آموزشی.',group:'chem'},
- {id:'vinegar',name:'سرکه رقیق',formula:'CH₃COOH (رقیق)',type:'مایع',color:'#e4d7a2',ph:3,density:1.01,desc:'محلول آبی رقیق اسید استیک؛ اسیدی ضعیف.',group:'chem'},
- {id:'citric',name:'محلول اسید سیتریک',formula:'C₆H₈O₇',type:'مایع',color:'#f0dc91',ph:3,density:1.02,desc:'اسید آلی ضعیف در محلول آبی آموزشی.',group:'chem'},
- {id:'bicarb',name:'محلول جوش‌شیرین',formula:'NaHCO₃',type:'مایع',color:'#d9e4ed',ph:8.3,density:1.02,desc:'محلول آبی سدیم هیدروژن‌کربنات؛ کمی بازی.',group:'chem'},
- {id:'salt',name:'محلول نمک',formula:'NaCl',type:'مایع',color:'#dcecf2',ph:7,density:1.03,desc:'محلول آبی سدیم کلرید.',group:'chem'},
- {id:'sugar',name:'محلول قند',formula:'C₁₂H₂₂O₁₁',type:'مایع',color:'#d6c6a5',ph:7,density:1.05,desc:'محلول آموزشی ساکارز در آب.',group:'chem'},
- {id:'indicator',name:'شناساگر عمومی',formula:'Universal indicator',type:'مایع',color:'#6bd58b',ph:7,density:1,desc:'شناساگر رنگی برای نمایش تقریبی pH.',group:'chem'},
- {id:'starch',name:'محلول نشاسته',formula:'(C₆H₁₀O₅)n',type:'مایع',color:'#d8e1e8',ph:7,density:1.02,desc:'نمونه محلول نشاسته برای آزمایش‌های آموزشی.',group:'chem'},
- {id:'ethanol',name:'اتانول رقیق آموزشی',formula:'C₂H₅OH',type:'مایع',color:'#c6e7ee',ph:null,density:.9,desc:'مایع فرّار و آتش‌گیر؛ فقط نمایش مجازی، بدون شعله.',group:'chem'},
- {id:'oil',name:'روغن خوراکی',formula:'Mixture',type:'مایع',color:'#e8c65c',ph:null,density:.92,desc:'مایع غیرقطبی؛ با آب امتزاج‌پذیر نیست.',group:'chem'}
-];
-const equipment=[
- {id:'beaker',name:'بشر 250 mL',emoji:'🥛',kind:'vessel',shape:'beaker',capacity:250,group:'glass',desc:'ظرف عمومی برای نگهداری و مخلوط‌کردن مایعات.'},
- {id:'beaker100',name:'بشر 100 mL',emoji:'🥛',kind:'vessel',shape:'beaker',capacity:100,group:'glass',desc:'بشر کوچک برای حجم‌های کم.'},
- {id:'beaker500',name:'بشر 500 mL',emoji:'🥛',kind:'vessel',shape:'beaker',capacity:500,group:'glass',desc:'بشر متوسط آزمایشگاهی.'},
- {id:'flask',name:'ارلن 250 mL',emoji:'⚗️',kind:'vessel',shape:'flask',capacity:250,group:'glass',desc:'ارلن برای مخلوط‌کردن و انجام واکنش‌ها.'},
- {id:'tube',name:'لوله آزمایش',emoji:'🧪',kind:'vessel',shape:'testtube',capacity:20,group:'glass',desc:'ظرف کوچک برای نمونه‌ها و آزمایش‌های کم‌حجم.'},
- {id:'watch',name:'شیشه ساعت',emoji:'◒',kind:'vessel',shape:'watch',capacity:10,group:'glass',desc:'برای تبخیر مقدار کم، پوشاندن بشر یا نگهداری نمونه.'},
- {id:'cylinder',name:'استوانه مدرج',emoji:'📏',kind:'tool',group:'tool',desc:'برای اندازه‌گیری تقریبی حجم مایعات.'},
- {id:'dropper',name:'قطره‌چکان',emoji:'💧',kind:'tool',group:'tool',desc:'انتقال حجم‌های کم مایع به‌صورت قطره‌ای.'},
- {id:'thermo',name:'دماسنج',emoji:'🌡️',kind:'tool',group:'tool',desc:'اندازه‌گیری دمای نمونه انتخاب‌شده.'},
- {id:'phpaper',name:'کاغذ pH',emoji:'🟨',kind:'tool',group:'tool',desc:'نمایش رنگی تقریبی اسیدی یا بازی بودن نمونه.'},
- {id:'balance',name:'ترازوی دیجیتال',emoji:'⚖️',kind:'tool',group:'tool',desc:'نمایش جرم تقریبی نمونه انتخاب‌شده.'},
- {id:'stirrer',name:'همزن شیشه‌ای',emoji:'🥢',kind:'tool',group:'tool',desc:'همگن‌کردن مخلوط‌ها در شبیه‌سازی.'},
- {id:'hotplate',name:'هات‌پلیت',emoji:'♨️',kind:'tool',group:'tool',desc:'گرم‌کن الکتریکی مجازی؛ بدون شعله.'},
- {id:'filter',name:'قیف و صافی',emoji:'🔻',kind:'tool',group:'tool',desc:'نمایش جداسازی جامد نامحلول از مایع.'}
-];
-let objects=[],selected=null,activeTab='all',startTime=Date.now(),temp=25,serial=0;
+"use strict";
 const $=id=>document.getElementById(id);
-function log(msg){const el=$('log');if(el.querySelector('.empty'))el.innerHTML='';const d=document.createElement('div');d.className='log-entry';d.textContent=new Date().toLocaleTimeString('fa-IR')+' — '+msg;el.prepend(d)}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function renderInventory(){
- const q=$('search').value.trim().toLowerCase();const all=[...equipment,...materials.map(m=>({...m,emoji:'🧴',kind:'material',group:'chem'}))];
- const filtered=all.filter(x=>(activeTab==='all'||x.group===activeTab)&&(!q||(x.name+' '+(x.formula||'')).toLowerCase().includes(q)));
- $('inventory').innerHTML='';$('stockCount').textContent=filtered.length+' مورد';
- filtered.forEach(x=>{const el=document.createElement('div');el.className='item';el.draggable=true;el.innerHTML=`<span class="emoji">${x.emoji}</span><strong>${x.name}</strong><small>${x.formula||x.desc.slice(0,27)}</small>`;el.addEventListener('click',()=>addItem(x));el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',x.id));$('inventory').appendChild(el)});
+const reagents=[
+ {id:"water",name:"آب مقطر",formula:"H₂O",emoji:"💧",color:"#72c8ed",ph:7,stock:1000,density:0.998,desc:"آب خالص؛ در ۲۵ درجه تقریباً خنثی."},
+ {id:"vinegar",name:"سرکه (اسید استیک رقیق)",formula:"CH₃COOH",emoji:"🧴",color:"#dfd29b",ph:2.9,concentration:0.1,density:1.01,stock:500,desc:"محلول رقیق اسید استیک؛ اسید ضعیف."},
+ {id:"acetic",name:"اسید استیک رقیق",formula:"CH₃COOH",emoji:"🧴",color:"#e5d9ad",ph:2.9,concentration:0.1,density:1.01,stock:300,desc:"محلول آموزشی ۰٫۱ مولار اسید استیک."},
+ {id:"citric",name:"اسید سیتریک رقیق",formula:"C₆H₈O₇",emoji:"🧴",color:"#eddb9c",ph:2.2,concentration:0.1,density:1.02,stock:300,desc:"اسید آلی سه‌پروتونه؛ pH به غلظت وابسته است."},
+ {id:"hcl",name:"اسید کلریدریک رقیق",formula:"HCl",emoji:"🧴",color:"#f0d7b4",ph:1,concentration:0.1,density:1.0,stock:250,desc:"اسید قوی؛ محلول نمایشی ۰٫۱ مولار."},
+ {id:"lemon",name:"آب‌لیمو",formula:"Mixture",emoji:"🧴",color:"#d9d65e",ph:2.5,concentration:0.08,density:1.03,stock:300,desc:"مخلوطی اسیدی شامل اسید سیتریک."},
+ {id:"bicarb",name:"جوش‌شیرین محلول",formula:"NaHCO₃",emoji:"🧴",color:"#e2e9ec",ph:8.3,concentration:0.1,density:1.0,stock:500,desc:"محلول سدیم هیدروژن‌کربنات؛ بازی ضعیف و بافری."},
+ {id:"naoh",name:"سدیم هیدروکسید رقیق",formula:"NaOH",emoji:"🧴",color:"#d5e7ee",ph:13,concentration:0.1,density:1.0,stock:250,desc:"باز قوی؛ محلول نمایشی ۰٫۱ مولار."},
+ {id:"ammonia",name:"آمونیاک رقیق",formula:"NH₃(aq)",emoji:"🧴",color:"#cde4e4",ph:11,concentration:0.01,density:0.99,stock:250,desc:"باز ضعیف؛ محلول بسیار رقیق آموزشی."},
+ {id:"salt",name:"آب‌نمک",formula:"NaCl",emoji:"🧴",color:"#d8e9ef",ph:7,density:1.02,stock:500,desc:"محلول سدیم کلرید؛ تقریباً خنثی."},
+ {id:"sugar",name:"آب‌قند",formula:"C₁₂H₂₂O₁₁",emoji:"🧴",color:"#cbb994",ph:7,density:1.04,stock:500,desc:"محلول ساکارز؛ غیرالکترولیت."},
+ {id:"indicator",name:"شناساگر عمومی",formula:"Indicator",emoji:"🧴",color:"#68d38d",ph:7,density:1,stock:100,desc:"شناساگر رنگی؛ رنگ با pH تغییر می‌کند."},
+ {id:"phenolphthalein",name:"فنل‌فتالئین",formula:"C₂₀H₁₄O₄",emoji:"🧴",color:"#f4e8f2",ph:null,density:1,stock:100,desc:"شناساگر؛ در محیط بازی صورتی می‌شود."},
+ {id:"ethanol",name:"اتانول",formula:"C₂H₅OH",emoji:"🧴",color:"#d8edf0",ph:null,density:0.789,stock:300,desc:"مایع فرار؛ با آب امتزاج‌پذیر است و هنگام اختلاط کاهش حجم رخ می‌دهد."},
+ {id:"oil",name:"روغن خوراکی",formula:"Mixture",emoji:"🧴",color:"#e7c15c",ph:null,density:0.92,stock:300,desc:"مایع غیرقطبی و نامخلوط با آب؛ روی آب قرار می‌گیرد."},
+ {id:"glycerin",name:"گلیسرین",formula:"C₃H₈O₃",emoji:"🧴",color:"#d6e8ed",ph:null,density:1.26,stock:250,desc:"مایع ویسکوز و محلول در آب."},
+ {id:"hydrogenPeroxide",name:"آب‌اکسیژنه رقیق",formula:"H₂O₂",emoji:"🧴",color:"#d9eff0",ph:6,density:1.01,stock:200,desc:"محلول رقیق پراکسید هیدروژن؛ در این شبیه‌ساز واکنش‌های خطرناک اجرا نمی‌شوند."},
+ {id:"red",name:"رنگ قرمز",formula:"Dye",emoji:"🧴",color:"#e75e70",ph:7,density:1,stock:100,desc:"رنگ محلول نمایشی."},
+ {id:"blue",name:"رنگ آبی",formula:"Dye",emoji:"🧴",color:"#4c91e8",ph:7,density:1,stock:100,desc:"رنگ محلول نمایشی."},
+ {id:"copperSulfate",name:"محلول سولفات مس",formula:"CuSO₄",emoji:"🧴",color:"#268bd2",ph:4,density:1.05,stock:250,desc:"محلول آبی آبی‌رنگ سولفات مس؛ نمایش آموزشی."},
+ {id:"iodine",name:"محلول ید رقیق",formula:"I₂",emoji:"🧴",color:"#8c5a2c",ph:null,density:1,stock:100,desc:"شناساگر نمایشی برای بررسی نشاسته."},
+ {id:"starch",name:"محلول نشاسته",formula:"(C₆H₁₀O₅)n",emoji:"🧴",color:"#f0eee3",ph:7,density:1,stock:200,desc:"محلول نشاسته؛ با ید رنگ تیره ایجاد می‌کند."}
+];
+const solids=[
+ {id:"saltSolid",name:"نمک جامد",formula:"NaCl",emoji:"🧂",mass:10,density:2.16,desc:"جامد سفید و محلول در آب.",solubility:"soluble"},
+ {id:"sugarSolid",name:"شکر جامد",formula:"C₁₂H₂₂O₁₁",emoji:"🍚",mass:10,density:1.59,desc:"جامد محلول در آب.",solubility:"soluble"},
+ {id:"bicarbSolid",name:"جوش‌شیرین جامد",formula:"NaHCO₃",emoji:"⬜",mass:10,density:2.2,desc:"جامد سفید محلول در آب.",solubility:"soluble"},
+ {id:"sand",name:"شن",formula:"SiO₂",emoji:"🏖️",mass:10,density:2.65,desc:"جامد نامحلول در آب.",solubility:"insoluble"},
+ {id:"chalk",name:"گچ / کربنات کلسیم",formula:"CaCO₃",emoji:"⬜",mass:10,density:2.7,desc:"جامد کم‌محلول؛ با اسید رقیق گاز CO₂ آزاد می‌کند.",solubility:"insoluble"},
+ {id:"citricSolid",name:"اسید سیتریک جامد",formula:"C₆H₈O₇",emoji:"💠",mass:10,density:1.66,desc:"بلورهای سفید و محلول در آب.",solubility:"soluble"},
+ {id:"copperSulfateSolid",name:"سولفات مس جامد",formula:"CuSO₄·5H₂O",emoji:"🔹",mass:10,density:2.28,desc:"بلورهای آبی محلول در آب.",solubility:"soluble"},
+ {id:"iron",name:"براده آهن",formula:"Fe",emoji:"▪️",mass:10,density:7.87,desc:"جامد فلزی؛ در آب نامحلول است.",solubility:"insoluble"},
+ {id:"charcoal",name:"زغال فعال",formula:"C",emoji:"◼️",mass:10,density:0.5,desc:"جامد متخلخل؛ برای جذب رنگ در آزمایش‌های نمایشی.",solubility:"insoluble"},
+ {id:"starchSolid",name:"نشاسته",formula:"(C₆H₁₀O₅)n",emoji:"▫️",mass:10,density:1.5,desc:"در آب سرد حل نمی‌شود و سوسپانسیون می‌سازد.",solubility:"insoluble"}
+];
+const glassware=[
+ {id:"beaker50",name:"بشر ۵۰ mL",emoji:"🥛",shape:"beaker",capacity:50,kind:"vessel"},
+ {id:"beaker100",name:"بشر ۱۰۰ mL",emoji:"🥛",shape:"beaker",capacity:100,kind:"vessel"},
+ {id:"beaker250",name:"بشر ۲۵۰ mL",emoji:"🥛",shape:"beaker",capacity:250,kind:"vessel"},
+ {id:"beaker500",name:"بشر ۵۰۰ mL",emoji:"🥛",shape:"beaker",capacity:500,kind:"vessel"},
+ {id:"beaker1000",name:"بشر ۱۰۰۰ mL",emoji:"🥛",shape:"beaker",capacity:1000,kind:"vessel"},
+ {id:"flask",name:"ارلن ۲۵۰ mL",emoji:"⚗️",shape:"flask",capacity:250,kind:"vessel"},
+ {id:"flask500",name:"ارلن ۵۰۰ mL",emoji:"⚗️",shape:"flask",capacity:500,kind:"vessel"},
+ {id:"volumetric",name:"بالن ژوژه ۲۵۰ mL",emoji:"⚗️",shape:"volumetric",capacity:250,kind:"vessel"},
+ {id:"tube",name:"لوله آزمایش",emoji:"🧪",shape:"tube",capacity:25,kind:"vessel"},
+ {id:"tubeRack",name:"لوله آزمایش بزرگ",emoji:"🧪",shape:"tube",capacity:50,kind:"vessel"},
+ {id:"cylinder",name:"استوانه مدرج ۱۰۰ mL",emoji:"📏",shape:"cylinder",capacity:100,kind:"vessel"},
+ {id:"cylinder250",name:"استوانه مدرج ۲۵۰ mL",emoji:"📏",shape:"cylinder",capacity:250,kind:"vessel"},
+ {id:"watch",name:"شیشه ساعت",emoji:"◒",shape:"watch",capacity:20,kind:"vessel"},
+ {id:"jar",name:"بطری شیشه‌ای خالی",emoji:"🫙",shape:"jar",capacity:500,kind:"vessel"},
+ {id:"separatory",name:"قیف جداکننده",emoji:"⚗️",shape:"separatory",capacity:250,kind:"vessel"},
+ {id:"crucible",name:"بوته چینی",emoji:"🥣",shape:"crucible",capacity:80,kind:"vessel"},
+ {id:"evaporating",name:"ظرف تبخیر",emoji:"◒",shape:"watch",capacity:100,kind:"vessel"},
+ {id:"petri",name:"پلیت پتری",emoji:"◒",shape:"watch",capacity:30,kind:"vessel"},
+ {id:"dropperBottle",name:"قطره‌چکان شیشه‌ای",emoji:"🧴",shape:"jar",capacity:30,kind:"vessel"}
+];
+const tools=[
+ {id:"rod",name:"میله شیشه‌ای",emoji:"🥢",kind:"tool",desc:"هم‌زدن و مخلوط‌کردن مواد."},
+ {id:"phmeter",name:"pH متر",emoji:"📟",kind:"tool",desc:"اندازه‌گیری pH نمونه."},
+ {id:"thermo",name:"دماسنج",emoji:"🌡️",kind:"tool",desc:"اندازه‌گیری دمای نمونه."},
+ {id:"hotplate",name:"هات‌پلیت",emoji:"♨️",kind:"tool",desc:"گرم‌کردن کنترل‌شده نمونه."},
+ {id:"balance",name:"ترازوی دیجیتال",emoji:"⚖️",kind:"tool",desc:"اندازه‌گیری جرم نمونه؛ قابلیت صفرکردن نمایشی."},
+ {id:"funnel",name:"قیف شیشه‌ای",emoji:"🔻",kind:"tool",desc:"برای انتقال مایع از یک ظرف به ظرف دیگر؛ باید روی دهانه ظرف مقصد قرار بگیرد."},
+ {id:"filter",name:"قیف و کاغذ صافی",emoji:"🧻",kind:"tool",desc:"جداسازی جامد نامحلول از مایع."},
+ {id:"burner",name:"چراغ آزمایشگاهی",emoji:"🔥",kind:"tool",desc:"وسیله نمایشی گرمایش."},
+ {id:"tongs",name:"انبر",emoji:"🗜️",kind:"tool",desc:"گرفتن و جابه‌جایی ظروف داغ."},
+ {id:"mortar",name:"هاون",emoji:"🥣",kind:"tool",desc:"خردکردن جامدها."},
+ {id:"stand",name:"پایه و گیره آزمایشگاهی",emoji:"🗜️",kind:"tool",desc:"نگهداری بورت، قیف، لوله و ظروف؛ با کشیدن ابزار روی پایه آن را نصب کن."},
+ {id:"pipette",name:"پیپت مدرج",emoji:"🧪",kind:"tool",desc:"انتقال حجم‌های کم مایع با دقت ۱ mL."},
+ {id:"dropper",name:"قطره‌چکان",emoji:"💧",kind:"tool",desc:"انتقال قطره‌ای؛ هر قطره تقریباً ۰٫۰۵ mL در مدل."},
+ {id:"burette",name:"بورت",emoji:"🧪",kind:"tool",desc:"افزودن کنترل‌شده مایع در تیترکردن."},
+ {id:"spatula",name:"کاردک",emoji:"🥄",kind:"tool",desc:"برداشتن و افزودن جامدات."},
+ {id:"washBottle",name:"آبفشان",emoji:"🧴",kind:"tool",desc:"شست‌وشوی دیواره داخلی ظرف با آب مقطر."},
+ {id:"thermometer",name:"دماسنج الکلی",emoji:"🌡️",kind:"tool",desc:"اندازه‌گیری دما."}
+];
+const allItems=[...glassware,...tools,...reagents.map(x=>({...x,kind:"reagent"})),...solids.map(x=>({...x,kind:"solid"}))];
+let objects=[],selected=null,uid=0,tab="all",ambient=25,drag=null;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const getObj=id=>objects.find(o=>o.uid===id);
+const getItem=id=>allItems.find(x=>x.id===id);
+const total=o=>Math.max(0,o.contents.reduce((s,c)=>s+c.volume,0)+(o.volumeAdjustment||0));
+function log(s){
+ const box=$("log");
+ if(box.querySelector(".empty"))box.innerHTML="";
+ const d=document.createElement("div");d.className="entry";
+ d.textContent=new Date().toLocaleTimeString("fa-IR")+" — "+s;
+ box.prepend(d);
 }
+function toast(s){
+ const t=$("toast");t.textContent=s;t.classList.add("show");
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+function modal(title,body,buttons){
+ $("modal").innerHTML=`<h3>${title}</h3>${body}<div class="modal-actions">${buttons}</div>`;
+ $("modalback").classList.add("show");
+}
+function closeModal(){$("modalback").classList.remove("show")}
+$("modalback").onclick=e=>{if(e.target===$("modalback"))closeModal()};
 function addItem(item,x){
- if(item.kind==='material'){toast('مواد را ابتدا با انتخاب یک ظرف به میز اضافه کن.');const vessel=objects.find(o=>o.kind==='vessel');if(vessel){selected=vessel.id;showDetails();openPour(item)}return}
- const obj={uid:'o'+(++serial),base:item.id,name:item.name,kind:item.kind,shape:item.shape||'',capacity:item.capacity||0,contents:[],open:false,x:typeof x==='number'?x:120+((objects.length*95)%Math.max(150,$('scene').clientWidth-130)),temp:25,mixed:false};
- objects.push(obj);renderObjects();selectObject(obj.uid);log(item.name+' به میز اضافه شد.');$('vesselStat').textContent=objects.filter(o=>o.kind==='vessel').length;
+ const o={
+  uid:"o"+(++uid),baseId:item.id,name:item.name,kind:item.kind,
+  shape:item.shape||"",capacity:item.capacity||0,
+  contents:[],solids:[],volume:item.kind==="reagent"?item.stock:0,volumeAdjustment:0,
+   mass:item.kind==="solid"?(item.mass||10):0,funnel:false,supported:false,standMounted:false,
+  stock:item.stock||0,material:item.kind==="reagent"?{...item}:null,
+  open:item.kind==="reagent"?false:true,x:Number.isFinite(x)?x:30+(objects.length*95)%Math.max(180,$("scene").clientWidth-110),
+  temp:25,bottom:91,mixed:false,bubbles:false,layers:false,filtered:false
+ };
+ objects.push(o);selected=o.uid;render();log(item.name+" به میز اضافه شد.");
 }
-function renderObjects(){
- const z=$('dropzone');z.innerHTML='';
- objects.forEach(o=>{const el=document.createElement('div');el.className='lab-object'+(selected===o.uid?' selected':'');el.style.left=Math.max(8,Math.min(o.x,$('scene').clientWidth-90))+'px';el.dataset.uid=o.uid;
- let liquidHeight=o.capacity?Math.min(90,o.contents.reduce((a,c)=>a+c.volume,0)/o.capacity*90):0;
- let liquidColor=o.contents.length?mixColors(o.contents):'#58b7d899';
- let content=o.kind==='vessel'?`<div class="vessel ${o.shape}"><div class="liquid" style="height:${liquidHeight}%;background:${liquidColor}"></div>${o.contents.some(c=>c.bubbles)?'<div class="bubbles"><i></i><i></i><i></i></div>':''}</div>`:`<div style="font-size:38px;height:78px;display:grid;place-items:center">${equipment.find(e=>e.id===o.base)?.emoji||'🔧'}</div>`;
- el.innerHTML=(o.kind==='vessel'&&o.base!=='watch'&&o.base!=='tube'?`<div class="cap" style="display:${o.open?'none':'block'}"></div>`:'')+content+`<div class="obj-name">${o.name}</div><div class="obj-vol">${o.kind==='vessel'?totalVolume(o)+' / '+o.capacity+' mL':''}</div>`;
- el.addEventListener('pointerdown',dragStart);el.addEventListener('click',e=>{e.stopPropagation();selectObject(o.uid)});z.appendChild(el);
- });updateStats();
+
+const experiments=[
+ {id:"density",title:"اندازه‌گیری چگالی آب",level:1,time:"۵ دقیقه",goal:"آشنایی با جرم، حجم و چگالی.",steps:["یک استوانه مدرج و بشر ۱۰۰ میلی‌لیتری بردار.","۲۰ میلی‌لیتر آب مقطر در استوانه بریز.","با ترازوی دیجیتال جرم آب را اندازه بگیر.","چگالی را از تقسیم جرم بر حجم به دست بیاور."],science:"چگالی برابر جرم تقسیم بر حجم است. چگالی آب در دمای اتاق تقریباً ۱ گرم بر میلی‌لیتر است."},
+ {id:"indicator",title:"شناخت اسید و باز با شناساگر",level:1,time:"۷ دقیقه",goal:"تشخیص تقریبی اسیدی یا بازی بودن محلول‌ها.",steps:["سه بشر کوچک آماده کن.","در هرکدام آب، سرکه و محلول جوش‌شیرین بریز.","چند قطره شناساگر عمومی اضافه کن.","رنگ‌ها را مقایسه و pH را با pH متر بررسی کن."],science:"pH کمتر از ۷ اسیدی، نزدیک ۷ خنثی و بیشتر از ۷ بازی است."},
+ {id:"dissolve",title:"بررسی انحلال‌پذیری نمک و شکر",level:1,time:"۸ دقیقه",goal:"مقایسه حل‌شدن مواد در آب.",steps:["دو بشر بردار و در هرکدام ۵۰ میلی‌لیتر آب بریز.","مقدار کمی نمک به اولی و شکر به دومی اضافه کن.","با میله شیشه‌ای هم بزن.","مشاهده کن که جامدها چگونه در آب حل می‌شوند."],science:"حل‌شدن به برهم‌کنش ذرات حل‌شونده و حلال بستگی دارد."},
+ {id:"oilwater",title:"آب و روغن؛ دو مایع نامخلوط",level:1,time:"۵ دقیقه",goal:"شناخت قطبیت و امتزاج‌پذیری.",steps:["در یک استوانه ۳۰ میلی‌لیتر آب بریز.","۲۰ میلی‌لیتر روغن اضافه کن.","ظرف را آرام تکان بده و سپس صبر کن.","تشکیل دو لایه را مشاهده کن."],science:"آب قطبی و روغن عمدتاً ناقطبی است؛ بنابراین در هم حل نمی‌شوند."},
+ {id:"filter",title:"جداسازی شن از آب با صاف‌کردن",level:2,time:"۱۰ دقیقه",goal:"آشنایی با مخلوط ناهمگن و فیلتراسیون.",steps:["شن را به بشر آب اضافه کن.","مخلوط را هم بزن.","قیف و کاغذ صافی را روی ظرف تمیز قرار بده.","مخلوط را از صافی عبور بده."],science:"ذرات نامحلول بزرگ‌تر از منافذ کاغذ صافی روی آن باقی می‌مانند."},
+ {id:"vinegarbicarb",title:"واکنش سرکه و جوش‌شیرین",level:2,time:"۸ دقیقه",goal:"مشاهده واکنش اسید و بی‌کربنات.",steps:["در بشر ۳۰ میلی‌لیتر سرکه بریز.","یک مقدار کم جوش‌شیرین جامد اضافه کن.","حباب‌زایی را مشاهده کن.","با توجه به واکنش، گاز تولیدشده را شناسایی کن."],science:"اسید استیک با بی‌کربنات واکنش می‌دهد و کربن‌دی‌اکسید، آب و استات تولید می‌شود."},
+ {id:"ethanolwater",title:"اختلاط آب و اتانول و کاهش حجم",level:2,time:"۷ دقیقه",goal:"درک غیرجمع‌پذیری حجم بعضی مخلوط‌ها.",steps:["۵۰ میلی‌لیتر آب و ۵۰ میلی‌لیتر اتانول بردار.","آن‌ها را در یک ارلن مخلوط کن.","حجم نهایی مدل را با مجموع اولیه مقایسه کن."],science:"حجم محلول آب و اتانول دقیقاً برابر مجموع حجم‌های اولیه نیست؛ آرایش مولکولی متراکم‌تر می‌شود."},
+ {id:"titration",title:"تیترکردن اسید و باز (مدل آموزشی)",level:3,time:"۱۵ دقیقه",goal:"آشنایی با خنثی‌سازی و نقطه هم‌ارزی.",steps:["در ارلن مقدار مشخصی اسید رقیق بریز.","شناساگر مناسب اضافه کن.","با بورت باز رقیق را آهسته بیفزا.","نزدیک تغییر رنگ، افزودن را قطره‌ای انجام بده.","حجم مصرف‌شده را ثبت کن."],science:"در نقطه هم‌ارزی، مقدار مولی اسید و باز طبق نسبت واکنش برابر می‌شود. این نسخه مدل ساده‌شده است."},
+ {id:"copper",title:"تهیه محلول سولفات مس",level:3,time:"۱۲ دقیقه",goal:"آشنایی با تهیه محلول از جامد.",steps:["مقدار کمی سولفات مس جامد وزن کن.","آن را به بشر آب اضافه کن.","با میله شیشه‌ای هم بزن تا حل شود.","رنگ آبی محلول را مشاهده کن."],science:"یون‌های مس(II) در محلول آبی رنگ آبی مشخصی ایجاد می‌کنند."},
+ {id:"starchiodine",title:"آزمون نشاسته با محلول ید",level:3,time:"۸ دقیقه",goal:"شناسایی نشاسته با واکنش رنگی.",steps:["در لوله آزمایش کمی محلول نشاسته بریز.","چند قطره محلول ید اضافه کن.","تغییر رنگ را مشاهده کن."],science:"ید در حضور نشاسته کمپلکس آبی-سیاه ایجاد می‌کند."},
+ {id:"solubility",title:"بررسی اثر دما بر انحلال",level:3,time:"۱۵ دقیقه",goal:"مقایسه انحلال‌پذیری در دماهای مختلف.",steps:["دو بشر با حجم برابر آب آماده کن.","دمای یکی را با هات‌پلیت افزایش بده.","به هر دو مقدار مساوی جامد محلول اضافه کن.","زمان حل‌شدن را مقایسه کن."],science:"برای بسیاری از جامدها، افزایش دما انحلال‌پذیری را افزایش می‌دهد؛ اما این قاعده همگانی نیست."},
+ {id:"unknown",title:"شناسایی نمونه ناشناخته",level:4,time:"۲۰ دقیقه",goal:"ترکیب چند روش تحلیلی ساده.",steps:["یک نمونه ناشناخته از فهرست مواد انتخاب کن.","ظاهر، انحلال‌پذیری و pH آن را بررسی کن.","در صورت امکان از شناساگر مناسب استفاده کن.","مشاهدات را ثبت و با داده‌های مرجع مقایسه کن."],science:"شناسایی معتبر معمولاً به چند آزمون مستقل و کنترل خطا نیاز دارد."},
+ {id:"buffer",title:"بررسی رفتار محلول بافری",level:4,time:"۲۰ دقیقه",goal:"مقایسه تغییر pH در محلول ساده و بافری.",steps:["دو بشر با حجم یکسان آب و محلول بافری مدل آماده کن.","pH اولیه هر دو را اندازه بگیر.","به هر دو مقدار بسیار کم اسید رقیق اضافه کن.","pH نهایی را مقایسه کن."],science:"محلول بافری در برابر افزودن مقدار کم اسید یا باز، تغییر pH کمتری نشان می‌دهد."}
+];
+let experimentLevel="all";
+function renderExperiments(){
+ const q=($("experimentSearch")?.value||"").trim().toLowerCase();
+ const list=experiments.filter(x=>(experimentLevel==="all"||String(x.level)===experimentLevel)&&(x.title+" "+x.goal).toLowerCase().includes(q));
+ $("experimentList").innerHTML=list.map(x=>`<div class="experiment-card" data-exp="${x.id}"><span class="level">${["","مقدماتی","متوسط","پیشرفته","خیلی پیشرفته"][x.level]} • ${x.time}</span><b>${x.title}</b><small>${x.goal}</small></div>`).join("")||'<div class="empty">آزمایشی پیدا نشد.</div>';
 }
-function dragStart(e){const el=e.currentTarget,uid=el.dataset.uid,o=objects.find(v=>v.uid===uid);selectObject(uid);const startX=e.clientX,orig=o.x;el.setPointerCapture(e.pointerId);function move(ev){o.x=orig+(ev.clientX-startX);el.style.left=Math.max(8,Math.min(o.x,$('scene').clientWidth-90))+'px'}function up(){el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);renderObjects()}el.addEventListener('pointermove',move);el.addEventListener('pointerup',up)}
-function selectObject(uid){selected=uid;renderObjects();showDetails()}
-function totalVolume(o){return o.contents.reduce((a,c)=>a+c.volume,0)}
-function mixColors(cs){if(!cs.length)return '#58b7d899';return cs[cs.length-1].color||'#69bce0'}
-function showDetails(){
- const o=objects.find(v=>v.uid===selected);if(!o){$('details').innerHTML='<div class="empty">برای دیدن مشخصات، یک وسیله را انتخاب کن.</div>';return}
- let html=`<div class="info-card"><strong>${o.name}</strong><p>${o.kind==='vessel'?'ظرف آزمایشگاهی':'ابزار آزمایشگاهی'} ${o.capacity?'• ظرفیت '+o.capacity+' mL':''}</p></div>`;
- if(o.kind==='vessel'){html+=`<div class="info-card"><strong>محتویات</strong><p>${o.contents.length?o.contents.map(c=>`${c.name}: ${c.volume.toFixed(1)} mL`).join('<br>'):'ظرف خالی است.'}</p><p>حجم کل: ${totalVolume(o).toFixed(1)} mL<br>فضای خالی: ${(o.capacity-totalVolume(o)).toFixed(1)} mL<br>وضعیت درپوش: ${o.open?'باز':'بسته'}</p></div>`;if(o.contents.length)html+=`<div class="info-card"><strong>ویژگی نمونه</strong><p>pH تقریبی: ${estimatePH(o).toFixed(1)}<br>دمای نمونه: ${o.temp}°C</p></div>`}
- $('details').innerHTML=html;
+function showExperiment(id){
+ const x=experiments.find(e=>e.id===id);if(!x)return;
+ modal(x.title,`<p><b>هدف:</b> ${x.goal}<br><b>زمان تقریبی:</b> ${x.time}</p><div class="box"><b>مراحل انجام</b><p>${x.steps.map((s,i)=>(i+1)+". "+s).join("<br>")}</p></div><div class="box"><b>توضیح علمی</b><p>${x.science}</p></div><p class="muted">این دستورکار آموزشی است. برای مواد واقعی، خطرها و برگه ایمنی ماده باید بررسی شود؛ از انجام واکنش با مواد ناشناخته خودداری کن.</p>`,'<button class="primary" id="ok">متوجه شدم</button>');
+ $("ok").onclick=closeModal;
 }
-function updateStats(){$('vesselStat').textContent=objects.filter(o=>o.kind==='vessel').length;$('tempStat').textContent=temp+'°C';$('volumeStat').textContent=objects.filter(o=>o.kind==='vessel').reduce((a,o)=>a+totalVolume(o),0).toFixed(0)+' mL'}
-function showModal(title,body,actions){$('modal').innerHTML=`<h3>${title}</h3>${body}<div class="modal-actions">${actions}</div>`;$('modalBack').classList.add('show')}
-function closeModal(){$('modalBack').classList.remove('show')}
-function targetVessel(){const o=objects.find(v=>v.uid===selected);if(!o||o.kind!=='vessel'){toast('اول یک ظرف را انتخاب کن.');return null}return o}
-function openPour(material){
- const vessel=targetVessel();if(!vessel)return;
- if(vessel.open===false){toast('اول درپوش ظرف را باز کن.');return}
- const room=vessel.capacity-totalVolume(vessel);if(room<=0){toast('ظرف ظرفیت خالی ندارد.');return}
- showModal('انتقال '+material.name,`<p>حجم موردنظر را انتخاب کن. ظرفیت خالی ظرف: ${room.toFixed(1)} mL</p><div class="field"><label>حجم انتقال</label><b id="pourVal">25 mL</b></div><input id="pourRange" type="range" min="1" max="${Math.max(1,Math.floor(Math.min(room,100)))}" value="${Math.min(25,Math.max(1,Math.floor(room)))}" step="1"><p class="small">در این نسخه انتقال به‌صورت شبیه‌سازی‌شده انجام می‌شود.</p>`,`<button class="btn" id="cancel">انصراف</button><button class="btn primary" id="confirm">انتقال ماده</button>`);
- $('pourRange').addEventListener('input',e=>$('pourVal').textContent=e.target.value+' mL');$('cancel').onclick=closeModal;$('confirm').onclick=()=>{const v=+ $('pourRange').value;vessel.contents.push({id:material.id,name:material.name,volume:v,color:material.color,ph:material.ph,density:material.density,bubbles:false});closeModal();renderObjects();showDetails();log(v+' میلی‌لیتر '+material.name+' به '+vessel.name+' اضافه شد.');runReaction(vessel)}
+
+function renderInventory(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=allItems.filter(x=>
+  (tab==="all"||x.kind===tab||(tab==="glass"&&x.kind==="vessel"))&&
+  (x.name+" "+(x.formula||"")).toLowerCase().includes(q)
+ );
+ $("count").textContent=list.length+" مورد";
+ $("inventory").innerHTML="";
+ list.forEach(item=>{
+  const d=document.createElement("div");d.className="item";d.draggable=true;
+  d.innerHTML=`<span class="emoji">${item.kind==="tool"?toolSVG(item.id):(item.emoji||"🧪")}</span><b>${item.name}</b><small>${item.formula||item.desc||""}</small>`;
+  d.onclick=()=>addItem(item);
+  d.ondragstart=e=>{e.dataTransfer.setData("text/plain",item.id);e.dataTransfer.effectAllowed="copy"};
+  $("inventory").appendChild(d);
+ });
 }
-function runReaction(v){
- const ids=v.contents.map(c=>c.id);if(ids.includes('vinegar')&&ids.includes('bicarb')){v.contents.forEach(c=>{if(c.id==='vinegar'||c.id==='bicarb')c.bubbles=true});log('واکنش آموزشی سرکه و جوش‌شیرین: تولید حباب گاز در مدل نمایشی مشاهده شد.');toast('حباب‌ها ظاهر شدند!')}
- if(ids.includes('oil')&&ids.includes('water')){log('آب و روغن دو لایه تشکیل می‌دهند؛ این دو مایع امتزاج‌پذیر نیستند.');toast('دو لایه مایع تشکیل شد.')}
- if(ids.includes('indicator')){const ph=estimatePH(v);const c=v.contents.find(x=>x.id==='indicator');c.color=ph<4?'#ef6c67':ph<6?'#e8b65c':ph<8?'#63c98c':ph<11?'#4c9bd7':'#8266bf';log('رنگ شناساگر بر اساس pH تقریبی مخلوط تغییر کرد.')}
- renderObjects();showDetails()
+function liquidColor(o){
+ if(o.indicatorResult==="آبی-سیاه")return "#111b55";
+ if(o.indicatorResult==="صورتی")return "#ef75b8";
+ if(!o.contents.length)return "#69bce077";
+ const ids=o.contents.map(c=>c.id);
+ if(ids.includes("copperSulfate"))return "#268bd2";
+ if(ids.includes("iodine")&&ids.includes("starch"))return "#111b55";
+ const visible=o.contents.filter(c=>c.id!=="oil");
+ return visible[visible.length-1]?.color||"#70c6e899";
 }
-function estimatePH(o){const cs=o.contents.filter(c=>c.ph!==null&&c.ph!==undefined);if(!cs.length)return 7;let h=cs.reduce((s,c)=>s+Math.pow(10,-c.ph)*c.volume,0)/cs.reduce((s,c)=>s+c.volume,0);let oh=cs.reduce((s,c)=>s+Math.pow(10,-(14-c.ph))*c.volume,0)/cs.reduce((s,c)=>s+c.volume,0);return Math.max(0,Math.min(14,-Math.log10(Math.max(1e-14,h-oh))))}
-function currentMaterial(){const o=targetVessel();if(!o)return null;return o}
-$('openCap').onclick=()=>{const o=targetVessel();if(!o)return;o.open=!o.open;renderObjects();showDetails();toast(o.open?'درپوش باز شد.':'درپوش بسته شد.');log('درپوش '+o.name+' '+(o.open?'باز':'بسته')+' شد.')}
-$('pour').onclick=()=>{const o=targetVessel();if(!o)return;if(!o.open){toast('ابتدا درپوش را باز کن.');return}const choices=materials.map(m=>`<button class="tool-chip" data-mat="${m.id}" style="margin:3px">${m.name}</button>`).join('');showModal('انتخاب ماده برای انتقال',`<p>یک ماده از انبار انتخاب کن:</p><div>${choices}</div>`,`<button class="btn" id="cancel">بستن</button>`);$('cancel').onclick=closeModal;document.querySelectorAll('[data-mat]').forEach(b=>b.onclick=()=>{const m=materials.find(x=>x.id===b.dataset.mat);closeModal();openPour(m)})}
-$('measure').onclick=()=>{const o=targetVessel();if(!o)return;toast('حجم نمونه: '+totalVolume(o).toFixed(1)+' میلی‌لیتر');log('حجم اندازه‌گیری‌شده '+o.name+': '+totalVolume(o).toFixed(1)+' mL')}
-$('ph').onclick=()=>{const o=targetVessel();if(!o)return;if(!o.contents.length){toast('ظرف خالی است.');return}const p=estimatePH(o);let state=p<6.5?'اسیدی':p>7.5?'بازی':'تقریباً خنثی';showModal('نتیجه سنجش pH',`<div style="font-size:38px;font-weight:bold;color:${p<6.5?'#ff9b82':p>7.5?'#7dbbff':'#83d8a4'};text-align:center;margin:18px">${p.toFixed(2)}</div><p style="text-align:center">نمونه در این مدل آموزشی ${state} است.</p><p class="small">مقدار pH برآورد ساده‌شده است و برای محلول‌های چندجزئی یا بافرها دقت علمی کامل ندارد.</p>`,`<button class="btn primary" id="ok">متوجه شدم</button>`);$('ok').onclick=closeModal;log('pH تقریبی '+o.name+' برابر '+p.toFixed(2)+' اندازه‌گیری شد.')}
-$('heat').onclick=()=>{const o=targetVessel();if(!o)return;showModal('تنظیم دمای نمونه',`<p>دمای نمایشی نمونه را تغییر بده.</p><div class="field"><label>دما</label><b id="heatVal">${o.temp}°C</b></div><input id="heatRange" type="range" min="5" max="90" value="${o.temp}"><p class="small">این کنترل فقط دمای مدل را تغییر می‌دهد؛ تغییر فاز و واکنش‌های وابسته به دما هنوز به‌طور کامل مدل نشده‌اند.</p>`,`<button class="btn" id="cancel">انصراف</button><button class="btn primary" id="apply">اعمال دما</button>`);$('heatRange').oninput=e=>$('heatVal').textContent=e.target.value+'°C';$('cancel').onclick=closeModal;$('apply').onclick=()=>{o.temp=+$('heatRange').value;temp=o.temp;closeModal();renderObjects();showDetails();log('دمای نمایشی نمونه به '+o.temp+'°C تغییر کرد.');toast('دما تغییر کرد.')}
+
+function toolSVG(id){
+ const common='fill="none" stroke="#d9edf2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+ const shapes={
+  rod:`<path ${common} d="M20 70 L70 15"/>`,
+  funnel:`<path ${common} d="M15 12 Q50 20 85 12 L58 48 L55 78 L45 78 L42 48 Z"/>`,
+  filter:`<path ${common} d="M15 12 Q50 20 85 12 L58 48 L55 78 L45 78 L42 48 Z"/><path d="M24 18 L76 18 L50 43 Z" fill="#e9f4f4" opacity=".5"/>`,
+  pipette:`<path ${common} d="M50 12 L50 70 M43 15 L57 15 M44 70 L56 70"/><path d="M46 8 L54 8 L54 15 L46 15Z" fill="#9fd9e7"/>`,
+  dropper:`<path ${common} d="M50 25 L50 75 M40 22 Q50 5 60 22 L60 28 L40 28Z"/><path d="M50 76 Q40 88 50 91 Q60 88 50 76" fill="#83d8ed"/>`,
+  stand:`<path ${common} d="M20 78 L80 78 M50 78 L50 10 M50 25 L78 25 M68 25 L68 45"/>`,
+  balance:`<path ${common} d="M20 70 L80 70 L70 48 L30 48 Z M50 48 L50 25 M30 25 L70 25"/>`,
+  thermometer:`<path ${common} d="M45 15 L45 65 A12 12 0 1 0 65 65 L65 15 A10 10 0 0 0 45 15Z"/><path d="M55 32 L55 70" stroke="#f08b82" stroke-width="5"/>`,
+  phmeter:`<rect x="27" y="12" width="46" height="48" rx="7" fill="#203d54" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M50 60 L50 82 M38 25 L62 25"/>`,
+  hotplate:`<rect x="15" y="52" width="70" height="20" rx="5" fill="#526f80" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M25 47 Q50 28 75 47"/>`,
+  burner:`<path ${common} d="M50 75 L50 45 M30 78 L70 78"/><path d="M50 50 C20 30 55 15 50 3 C82 28 75 45 50 50Z" fill="#f3a45b"/>`,
+  mortar:`<path ${common} d="M18 45 Q50 85 82 45 Z M58 12 L36 48"/>`,
+  burette:`<path ${common} d="M42 8 L58 8 L58 72 L50 85 L42 72 Z M40 50 L60 50 M50 72 L70 72"/>`,
+  spatula:`<path ${common} d="M50 18 L50 78 M35 15 Q50 4 65 15 L60 30 L40 30 Z"/>`,
+  washBottle:`<path ${common} d="M30 30 L70 30 L75 78 L25 78 Z M45 30 L45 18 L78 18 L86 25"/>`,
+  tongs:`<path ${common} d="M25 15 L68 75 M75 15 L32 75 M25 15 L15 28 M75 15 L85 28"/>`
+ };
+ return `<svg class="tool-svg" viewBox="0 0 100 100" aria-hidden="true">${shapes[id]||`<circle cx="50" cy="50" r="30" ${common}/>`}</svg>`;
 }
-$('mix').onclick=()=>{const o=targetVessel();if(!o)return;if(o.contents.length<2){toast('برای هم‌زدن حداقل دو ماده در ظرف لازم است.');return}o.mixed=true;runReaction(o);log('محتویات ظرف هم زده شدند.');toast('مخلوط هم زده شد.')}
-$('remove').onclick=()=>{if(!selected){toast('وسیله‌ای انتخاب نشده.');return}const o=objects.find(v=>v.uid===selected);objects=objects.filter(v=>v.uid!==selected);selected=null;renderObjects();showDetails();log(o.name+' از میز برداشته شد.')}
-$('search').addEventListener('input',renderInventory);
-$('tabs').addEventListener('click',e=>{if(!e.target.dataset.tab)return;activeTab=e.target.dataset.tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===e.target));renderInventory()});
-$('dropzone').addEventListener('dragover',e=>e.preventDefault());
-$('dropzone').addEventListener('drop',e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');const item=[...equipment,...materials].find(x=>x.id===id);if(!item)return;if(item.kind==='material'){toast('برای افزودن ماده، یک ظرف انتخاب کن و از گزینه ریختن ماده استفاده کن.');return}const rect=$('scene').getBoundingClientRect();addItem(item,e.clientX-rect.left-35)});
-$('scene').addEventListener('click',e=>{if(e.target.id==='scene'||e.target.id==='dropzone'){selected=null;renderObjects();showDetails()}});
-$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
-$('clearLog').onclick=()=>{$('log').innerHTML='<div class="empty">هنوز آزمایشی انجام نشده است.</div>'};
-$('resetBtn').onclick=()=>{if(confirm('تمام وسایل و نتایج آزمایش فعلی پاک شوند؟')){objects=[];selected=null;temp=25;renderObjects();showDetails();$('log').innerHTML='<div class="empty">هنوز آزمایشی انجام نشده است.</div>';log('آزمایشگاه از نو آماده شد.')}};
-$('saveBtn').onclick=()=>{const data={objects,temp,serial,version:1};localStorage.setItem('chemlab-save',JSON.stringify(data));toast('وضعیت آزمایش در همین مرورگر ذخیره شد.');log('وضعیت آزمایش ذخیره شد.')};
-function loadSave(){try{const d=JSON.parse(localStorage.getItem('chemlab-save'));if(d&&d.version===1){objects=d.objects||[];temp=d.temp||25;serial=d.serial||0;renderObjects();showDetails();log('آخرین وضعیت ذخیره‌شده بارگذاری شد.')}}catch(e){}}
-setInterval(()=>{const s=Math.floor((Date.now()-startTime)/1000);$('clock').textContent='زمان آزمایش: '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
-renderInventory();loadSave();updateStats();
+
+function render(){
+ const layer=$("objects");layer.innerHTML="";
+ objects.forEach(o=>{
+  const el=document.createElement("div");el.className="obj"+(o.uid===selected?" selected":"");
+  el.dataset.uid=o.uid;el.style.left=clamp(o.x,0,$("scene").clientWidth-95)+"px";el.style.bottom=(Number.isFinite(o.bottom)?o.bottom:91)+"px";
+  let visual="";
+  if(o.kind==="vessel"){
+   const h=o.capacity?clamp(total(o)/o.capacity*88,0,88):0;
+   const oilVol=o.contents.filter(c=>c.id==="oil").reduce((a,c)=>a+c.volume,0);
+   const aqueousVol=o.contents.filter(c=>c.id!=="oil").reduce((a,c)=>a+c.volume,0);
+   const oilHeight=(oilVol+aqueousVol)>0?h*oilVol/(oilVol+aqueousVol):0;
+   const waterHeight=h-oilHeight;
+   visual=`<div class="glass ${o.shape}"><div class="liquid" style="height:${h}%;background:${liquidColor(o)}"></div>${oilVol>0&&aqueousVol>0?`<div class="oil-layer" style="height:${oilHeight}%;bottom:${waterHeight}%"></div>`:""}${o.solids.some(s=>!s.dissolved)?`<div class="solid-particles">${Array.from({length:Math.min(18,o.solids.filter(s=>!s.dissolved).length*3)},()=>'<i></i>').join("")}</div>`:""}${o.bubbles?'<div class="reaction-bubbles"><i></i><i></i><i></i><i></i><i></i></div>':""}</div>`;
+   if(o.funnel)visual+=`<div class="attached-funnel"><svg viewBox="0 0 100 70"><path d="M8 5 Q50 13 92 5 L58 42 L55 65 L45 65 L42 42 Z" fill="#b9e8ef66" stroke="#e0fbff" stroke-width="3"/><path d="M16 10 L84 10" stroke="#fff" stroke-width="2"/></svg></div>`;
+  }else if(o.kind==="reagent"){
+   const h=clamp(o.volume/(o.stock||250)*75,0,75);
+   visual=`${o.open?"":'<div class="cap"></div>'}<div class="glass jar"><div class="liquid" style="height:${h}%;background:${o.material.color}"></div></div>`;
+   }else if(o.kind==="solid"){
+   visual=`<div class="tool-icon"><svg class="tool-svg" viewBox="0 0 100 100"><path d="M18 68 L30 28 L63 18 L82 48 L68 78 L35 82 Z" fill="#e6e1d6" stroke="#b9c9cf" stroke-width="3"/><path d="M30 30 L50 40 L63 18 M50 40 L68 78" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></svg></div>`;
+  }else visual=`<div class="tool-icon">${toolSVG(o.baseId)}</div>`;
+  if(o.kind==="tool"&&o.baseId==="stand")visual+=`<div class="stand-support"></div>`;
+  if(o.kind==="tool"&&o.supported)visual+=`<div class="stand-support"></div>`;
+  const sub=o.kind==="vessel"?`${total(o).toFixed(1)} / ${o.capacity} mL`:o.kind==="reagent"?`${o.volume.toFixed(1)} mL`:"";
+  el.innerHTML=visual+`<div class="obj-name">${o.name}</div><div class="obj-sub">${sub}</div>`;
+  el.addEventListener("pointerdown",startDrag);
+  el.addEventListener("click",e=>{e.stopPropagation();selected=o.uid;render()});
+  layer.appendChild(el);
+ });
+ updateStats();details();updateSceneControls();
+}
+function updateSceneControls(){
+ const o=getObj(selected),capBtn=$("capBtn"),emptyBtn=$("emptyBtn"),deleteBtn=$("deleteBtn"),hint=$("controlHint");
+ capBtn.disabled=!o||o.kind!=="reagent";
+ capBtn.textContent=o&&o.kind==="reagent"?(o.open?"🔒 بستن درپوش":"🔓 باز کردن درپوش"):"🔓 باز کردن درپوش";
+ emptyBtn.disabled=!o||o.kind!=="vessel"||(!o.contents.length&&!o.solids.length);
+ deleteBtn.disabled=!o;
+ if(!o)hint.textContent="ابتدا یک بطری یا ظرف را انتخاب کن تا دکمه‌های مربوط به آن فعال شوند.";
+ else if(o.kind==="reagent")hint.textContent="بطری انتخاب‌شده: با دکمهٔ اول درپوش را باز یا بسته کن؛ برای حذف بطری از دکمهٔ حذف استفاده کن.";
+ else if(o.kind==="vessel")hint.textContent="ظرف انتخاب‌شده: می‌توانی محتویاتش را تخلیه کنی یا خود ظرف را حذف کنی.";
+ else hint.textContent="یک ابزار انتخاب شده است؛ برای برداشتن آن از میز، دکمهٔ حذف را بزن.";
+}
+function deleteObject(uidToDelete){
+ const o=getObj(uidToDelete);if(!o)return;
+ objects=objects.filter(x=>x.uid!==uidToDelete);if(selected===uidToDelete)selected=null;
+ render();log(o.name+" از میز حذف شد.");toast(o.name+" حذف شد.");
+}
+function emptyVessel(v){
+ if(!v||v.kind!=="vessel")return;
+ if(!v.contents.length&&!v.solids.length){toast("این ظرف از قبل خالی است.");return;}
+ v.contents=[];v.solids=[];v.mixed=false;v.bubbles=false;v.layers=false;v.filtered=false;v.indicatorResult=null;v.reactionResults=[];v.volumeAdjustment=0;
+ render();log("محتویات "+v.name+" تخلیه شد.");toast("ظرف خالی شد.");
+}
+function updateStats(){
+ $("vessels").textContent=objects.filter(o=>o.kind==="vessel").length;
+ $("volume").textContent=objects.filter(o=>o.kind==="vessel").reduce((s,o)=>s+total(o),0).toFixed(0)+" mL";
+ $("temp").textContent=ambient+"°C";
+}
+function details(){
+ const o=getObj(selected);
+ if(!o){$("details").innerHTML='<div class="empty">یک وسیله را انتخاب کن.</div>';return}
+ let html=`<div class="box"><b>${o.name}</b><p>${o.kind==="vessel"?"ظرف آزمایشگاهی":o.kind==="reagent"?"بطری محلول":"ابزار آزمایشگاهی"}<br>${o.material?.formula||getItem(o.baseId)?.formula||""}<br>${o.material?.desc||getItem(o.baseId)?.desc||""}</p></div>`;
+ if(o.kind==="vessel"){
+  html+=`<div class="box"><b>محتویات</b><p>${o.contents.length?o.contents.map(c=>`${c.name}: ${c.volume.toFixed(1)} mL`).join("<br>"):"ظرف خالی است"}<br>جامدها: ${o.solids.map(s=>s.name+" "+s.mass+"g").join("، ")||"ندارد"}<br>حجم: ${total(o).toFixed(1)} / ${o.capacity} mL<br>دما: ${o.temp}°C<br>وضعیت: ${o.mixed?"هم‌خورده":"هم‌نخورده"}<br>${o.funnel?"قیف نصب‌شده":""}<br>${o.volumeAdjustment<0?"کاهش حجم اختلاط: "+Math.abs(o.volumeAdjustment).toFixed(2)+" mL":""}</p></div>`;
+ }else if(o.kind==="reagent"){
+  html+=`<div class="box"><b>موجودی بطری</b><p>${o.volume.toFixed(1)} از ${o.stock} mL<br>درپوش: ${o.open?"باز":"بسته"}</p></div>`;
+ }else html+=`<div class="box"><p>${getItem(o.baseId)?.desc||""}</p></div>`;
+ $("details").innerHTML=html;
+ if(o.kind==="vessel")showStatus(o);
+ else $("sampleStatus").innerHTML='<div class="empty">برای مشاهده وضعیت، یک ظرف را انتخاب کن.</div>';
+}
+function showStatus(o){
+ const n=o.contents.length;
+ let status=n===0?"ظرف خالی است.":n===1?"یک محلول به‌همراه سایر اجزای نمونه در ظرف وجود دارد.":o.mixed?"مواد مخلوط شده‌اند.":"چند ماده داخل ظرف هستند اما هنوز هم نخورده‌اند.";
+ let html=`<div class="box"><b>${o.mixed?"🟢 مخلوط‌شده":"🟡 "+(n>1?"هم‌نخورده":"در انتظار ماده دیگر")}</b><p>${status}</p></div>`;
+ if(o.mixed){
+  if(o.reactionResults?.length){
+   for(const r of o.reactionResults){html+=`<div class="box sample-reaction"><b>${r.title}</b><p>${r.text}</p>${r.equation?`<p><b>معادله:</b> ${r.equation}</p>`:""}</div>`;}
+  }else{
+   html+='<div class="box"><b>نتیجهٔ شبیه‌سازی</b><p>این ترکیب در حال حاضر قانون واکنش تعریف‌شده‌ای در مدل ندارد؛ بنابراین نباید برای آن تغییر شیمیایی ساختگی نمایش داده شود.</p></div>';
+  }
+ }else if(n>1){
+  html+='<div class="box"><b>نتیجه هنوز آماده نیست</b><p>برای دریافت نتیجه، میله شیشه‌ای را روی ظرف بکش و هم‌زدن را تأیید کن.</p></div>';
+ }else if(n===1&&!o.solids.length){
+  html+='<div class="box"><p>برای بررسی مخلوط، ماده دیگری اضافه کن یا آزمایش تک‌ماده‌ای انجام بده.</p></div>';
+ }else if(o.solids.length){
+  html+='<div class="box"><p>جامد به ظرف اضافه شده است. برای اجرای مدل واکنش یا حل‌شدن، میله شیشه‌ای را روی ظرف بکش و هم بزن.</p></div>';
+ }
+ $("sampleStatus").innerHTML=html;
+}
+function startDrag(e){
+ if(e.button!==0)return;
+ e.preventDefault();e.stopPropagation();
+ const el=e.currentTarget,o=getObj(el.dataset.uid);selected=o.uid;
+ drag={id:o.uid,startX:e.clientX,startY:e.clientY,origX:o.x,origBottom:Number.isFinite(o.bottom)?o.bottom:91,moved:false,pointer:e.pointerId};
+ el.classList.add("dragging");el.setPointerCapture(e.pointerId);
+ el.addEventListener("pointermove",moveDrag);el.addEventListener("pointerup",endDrag);el.addEventListener("pointercancel",endDrag);
+}
+function moveDrag(e){
+ if(!drag)return;const o=getObj(drag.id);if(!o)return;
+ const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+ if(Math.abs(dx)>3||Math.abs(dy)>3)drag.moved=true;
+ o.x=clamp(drag.origX+dx,0,$("scene").clientWidth-95);
+ o.bottom=clamp(drag.origBottom-dy,10,$("scene").clientHeight-100);
+ const el=document.querySelector(`.obj[data-uid="${drag.id}"]`);
+ if(el){el.style.left=o.x+"px";el.style.bottom=o.bottom+"px";}
+}
+function endDrag(e){
+ if(!drag)return;const el=e.currentTarget;
+ el.removeEventListener("pointermove",moveDrag);el.removeEventListener("pointerup",endDrag);el.removeEventListener("pointercancel",endDrag);
+ const source=getObj(drag.id),moved=drag.moved;let target=null,trash=false;
+ if(moved&&source){
+  const tr=$("scene").querySelector(".dropzone").getBoundingClientRect();
+  trash=e.clientX>=tr.left&&e.clientX<=tr.right&&e.clientY>=tr.top&&e.clientY<=tr.bottom;
+  const a=el.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2;
+  if(!trash)target=objects.find(v=>v.uid!==source.uid&&(()=>{
+   const q=document.querySelector(`.obj[data-uid="${v.uid}"]`);if(!q)return false;
+   const b=q.getBoundingClientRect();return cx>b.left-18&&cx<b.right+18&&cy>b.top-30&&cy<b.bottom+25;
+  })());
+ }
+ drag=null;if(trash&&source){deleteObject(source.uid);return;}
+ render();if(moved&&source&&target)interact(source,target);
+}
+function interact(source,target){
+ if(source.baseId==="funnel"&&target.kind==="vessel"){target.funnel=true;selected=target.uid;render();toast("قیف روی دهانه ظرف نصب شد.");log("قیف روی "+target.name+" قرار گرفت.");return;}
+ if(source.baseId==="stand"&&target.kind==="tool"){
+  target.supported=true;target.standMounted=true;selected=target.uid;render();toast(target.name+" روی پایه نصب شد.");log(target.name+" روی پایه نصب شد.");return;
+ }
+ if(target.kind==="tool"&&source.kind==="vessel"){
+  if(target.baseId==="funnel"){source.funnel=true;selected=source.uid;render();toast("قیف روی دهانه ظرف نصب شد.");return;}
+ }
+ if(target.kind==="reagent"&&source.kind==="tool"&&(source.baseId==="pipette"||source.baseId==="dropper")){target.precisionTool=source.baseId;toast("ابزار اندازه‌گیری حجم به بطری متصل شد.");return;}
+ if(target.kind!=="vessel"){toast("برای این عملیات، وسیله را روی یک ظرف آزمایشگاهی قرار بده.");return;}
+ if(source.kind==="reagent"){transfer(source,target,"reagent");return;}
+ if(source.kind==="vessel"){transfer(source,target,"vessel");return;}
+ if(source.kind==="tool"){useTool(source,target);return;}
+ if(source.kind==="solid"){addSolidTo(source,target);return;}
+}
+function transfer(source,target,sourceType){
+ if(sourceType==="reagent"&&!source.open){toast("درپوش بطری بسته است؛ ابتدا آن را باز کن.");return;}
+ if(sourceType==="vessel"&&!target.funnel){toast("برای انتقال از یک ظرف به ظرف دیگر، ابتدا قیف را روی ظرف مقصد نصب کن.");return;}
+ if(source.uid===target.uid)return;
+ const available=sourceType==="reagent"?source.volume:total(source);
+ if(available<=0){toast("ماده‌ای برای انتقال وجود ندارد.");return;}
+ const free=target.capacity-total(target);
+ if(free<=0){toast("ظرف مقصد پر است.");return;}
+ const max=Math.floor(Math.min(free,available));
+ if(max<=0){toast("حجم قابل انتقال کافی نیست.");return;}
+ const step=source.precisionTool?1:10;
+ if(max<10&&!source.precisionTool){toast("برای انتقال کمتر از ۱۰ میلی‌لیتر، پیپت یا قطره‌چکان را روی مبدأ قرار بده.");return;}
+ const defaultAmount=Math.min(max,step===10?Math.max(10,Math.floor(max/10)*10):1);
+ const label=sourceType==="reagent"?source.name:source.name+" (محتویات)";
+ modal("انتقال "+label,`
+  <p>مبدأ: <b>${source.name}</b><br>مقصد: <b>${target.name}</b><br>حداکثر حجم قابل انتقال: ${max} mL</p>
+  <div class="field"><span>مقدار انتقال</span><b id="amountLabel">${defaultAmount} mL</b></div>
+  <input id="amount" type="range" min="${step}" step="${step}" max="${Math.max(step,Math.floor(max/step)*step)}" value="${defaultAmount}">
+  <p>${step===10?"انتقال معمولی با گام‌های ۱۰ میلی‌لیتری انجام می‌شود. برای حجم‌های کمتر از ۱۰ میلی‌لیتر از پیپت یا قطره‌چکان استفاده کن.":"ابزار دقیق متصل است؛ حجم با گام ۱ میلی‌لیتری تنظیم می‌شود."}</p>`,
+  '<button id="cancel">انصراف</button><button class="primary" id="confirm">انتقال به ظرف</button>');
+ $("amount").oninput=e=>$("amountLabel").textContent=e.target.value+" mL";
+ $("cancel").onclick=closeModal;
+ $("confirm").onclick=()=>{
+  const n=+$("amount").value;
+  if(n<10&&sourceType==="vessel"&&!source.precisionTool){toast("برای انتقال کمتر از ۱۰ میلی‌لیتر، ابتدا پیپت یا قطره‌چکان را روی ظرف مبدأ استفاده کن.");return;}
+  if(sourceType==="reagent"){
+   source.volume-=n;target.contents.push({...source.material,volume:n});
+  }else{
+   let remaining=n;
+   for(const c of source.contents){
+    if(remaining<=0)break;
+    const take=Math.min(c.volume,remaining);
+    if(take>0){target.contents.push({...c,volume:take});c.volume-=take;remaining-=take;}
+   }
+   source.contents=source.contents.filter(c=>c.volume>0.0001);
+   source.volumeAdjustment=0;
+   // جامدات همراه مایع منتقل نمی‌شوند؛ فقط مایع از قیف عبور می‌کند.
+  }
+  target.mixed=false;target.bubbles=false;target.layers=false;target.indicatorResult=null;target.reactionResults=[];target.volumeAdjustment=0;
+  closeModal();selected=target.uid;render();
+  log(n+" میلی‌لیتر از "+source.name+" به "+target.name+" منتقل شد.");
+  toast("انتقال انجام شد.");
+ };
+}
+function useTool(tool,target){
+ switch(tool.baseId){
+  case "rod":mixPrompt(target);break;
+  case "phmeter":measurePH(target);break;
+  case "thermo":measureTemp(target);break;
+  case "hotplate":heatPrompt(target);break;
+  case "balance":measureMass(target);break;
+  case "filter":filterSample(target);break;
+  case "funnel":target.funnel=true;render();toast("قیف شیشه‌ای روی دهانه ظرف نصب شد.");log("قیف روی "+target.name+" نصب شد.");break;
+   case "pipette":target.precisionTool="pipette";toast("پیپت آماده انتقال دقیق از این ظرف است.");log("پیپت روی "+target.name+" قرار گرفت.");break;
+   case "dropper":target.precisionTool="dropper";toast("قطره‌چکان آماده انتقال قطره‌ای از این ظرف است.");log("قطره‌چکان روی "+target.name+" قرار گرفت.");break;
+   case "burette":target.precisionTool="burette";toast("بورت روی ظرف نصب شد.");break;
+   case "stand":target.supported=true;toast("پایه آماده نگهداری تجهیزات است؛ ابزار را روی پایه بکش.");break;
+   case "washBottle":target.contents.push({...reagents.find(x=>x.id==="water"),volume:10});render();toast("۱۰ میلی‌لیتر آب مقطر به ظرف اضافه شد.");break;
+   case "spatula":toast("کاردک برای برداشتن جامدات است؛ یک جامد را روی ظرف بکش.");break;
+  case "burner":toast("این وسیله فقط نمایشی است و شعله واقعی ندارد.");break;
+  default:toast("ابزار روی ظرف قرار گرفت.");
+ }
+}
+function mixPrompt(v){
+ if(!v.contents.length&&!v.solids.length){toast("این ظرف خالی است.");return}
+ if(v.contents.length<2&&!v.solids.length){toast("برای هم‌زدن، حداقل دو جزء در ظرف لازم است.");return}
+ modal("هم‌زدن نمونه",`
+  <p>آیا می‌خواهی محتویات <b>${v.name}</b> را با میله شیشه‌ای هم بزنی؟</p>
+  <div class="box"><b>محتویات ظرف</b><p>${v.contents.map(c=>c.name+" ("+c.volume+" mL)").join("<br>")||"بدون مایع"}<br>${v.solids.map(s=>s.name+" ("+s.mass+" g)").join("<br>")}</p></div>
+  <p>پس از تأیید، وضعیت نمونه به «هم‌خورده» تغییر می‌کند. نتیجه‌ها همچنان مدل آموزشی هستند.</p>`,
+  '<button id="cancel">نه</button><button class="primary" id="confirm">بله، هم بزن</button>');
+ $("cancel").onclick=closeModal;
+ $("confirm").onclick=()=>{
+  v.mixed=true;chemistry(v);closeModal();selected=v.uid;render();
+  log(v.name+" هم زده شد.");toast("نمونه هم زده شد.");
+ };
+}
+function chemistry(v){
+ const ids=v.contents.map(c=>c.id);
+ v.bubbles=false;v.layers=false;v.indicatorResult=null;v.reactionResults=[];
+ // Liquid-liquid phase behavior: vegetable oil and water are immiscible; oil is less dense and forms the upper layer.
+ const oil=ids.includes("oil"),water=ids.includes("water");
+ v.layers=oil&&water;
+ if(v.layers)v.reactionResults.push({title:"جدایش فازی آب و روغن",text:"دو فاز مایع جدا تشکیل شده‌اند. روغن با چگالی کمتر در لایهٔ بالایی قرار می‌گیرد؛ هم‌زدن فقط قطره‌های موقت ایجاد می‌کند و آن‌ها به‌مرور دوباره جدا می‌شوند."});
+ // Iodine-starch complex: the characteristic deep blue/blue-black color appears only when both are present.
+ if(ids.includes("iodine")&&ids.includes("starch")){
+  v.indicatorResult="آبی-سیاه";
+  v.reactionResults.push({title:"آزمون ید و نشاسته مثبت است",text:"کمپلکس ید-نشاسته تشکیل شده و رنگ آبی تیره تا آبی-سیاه دیده می‌شود."});
+ }
+ // Stoichiometric acid + bicarbonate model. Acid amount is estimated from solution molarity; solid NaHCO3 from mass.
+ const acidIds=["vinegar","acetic","citric","lemon","hcl"];
+ let acidMol=0;
+ for(const c of v.contents){
+  if(acidIds.includes(c.id)){
+   const equivalents=c.id==="citric"?3:1;
+   acidMol+=(c.concentration||0.1)*(c.volume/1000)*equivalents;
+  }
+ }
+ let bicarbonateMol=v.contents.filter(c=>c.id==="bicarb").reduce((a,c)=>a+(c.concentration||0.1)*(c.volume/1000),0);
+ const solidBicarb=v.solids.filter(x=>x.id==="bicarbSolid").reduce((a,x)=>a+x.mass/84.0066,0);
+ bicarbonateMol+=solidBicarb;
+ if(acidMol>0&&bicarbonateMol>0){
+  const reacted=Math.min(acidMol,bicarbonateMol);
+  const co2g=reacted*44.0095;
+  const co2L=reacted*24.465; // ideal-gas estimate near 25 C, 1 atm
+  v.bubbles=reacted>0;
+  v.reactionResults.push({title:"واکنش اسید و بی‌کربنات",text:`مادهٔ محدودکننده: ${acidMol<bicarbonateMol?"اسید":"بی‌کربنات"}. مقدار نظری CO₂ حدود ${co2g.toFixed(3)} گرم (تقریباً ${co2L.toFixed(2)} لیتر گاز در ۲۵°C و ۱ اتمسفر) است. این مقدار نظری است؛ انحلال CO₂ و تعادل‌های محلول در این مدل ساده‌سازی شده‌اند.`,equation:"CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑"});
+ }
+ // Dissolution: only water is treated as the solvent in this simplified solubility table.
+ const waterML=v.contents.filter(c=>c.id==="water").reduce((a,c)=>a+c.volume,0);
+ const limits={saltSolid:36,sugarSolid:200,bicarbSolid:9.6,citricSolid:147,copperSulfateSolid:32}; // g per 100 mL water, approximate near room temperature
+ for(const solid of v.solids){
+  if(limits[solid.id]!==undefined&&waterML>0){
+   const maxDissolved=limits[solid.id]*waterML/100;
+   solid.dissolved=solid.mass<=maxDissolved;
+   solid.dissolvedMass=Math.min(solid.mass,maxDissolved);
+   solid.undissolvedMass=Math.max(0,solid.mass-maxDissolved);
+  }else if(solid.id==="starchSolid"){
+   solid.dissolved=false;solid.note="نشاسته در آب سرد حل نمی‌شود؛ سوسپانسیون تشکیل می‌دهد.";
+  }else solid.dissolved=false;
+ }
+ if(v.contents.some(c=>c.id==="ethanol")&&waterML>0){
+  const ethanol=v.contents.filter(c=>c.id==="ethanol").reduce((a,c)=>a+c.volume,0);
+  v.volumeAdjustment=-0.08*Math.min(ethanol,waterML);
+  v.reactionResults.push({title:"انقباض حجمی آب و اتانول",text:`حجم به‌صورت تقریبی ${Math.abs(v.volumeAdjustment).toFixed(1)} میلی‌لیتر کمتر از مجموع حجم‌های اولیه مدل شده است. مقدار واقعی به دما و درصد ترکیب وابسته است.`});
+ }else v.volumeAdjustment=0;
+ if(v.reactionResults.length){
+  v.reactionResults.forEach(r=>log(r.title+" در "+v.name+"؛ "+r.text));
+ }
+}
+function estimatePH(v){
+ const parts=v.contents.filter(c=>c.ph!==null&&Number.isFinite(c.ph)&&c.volume>0);
+ if(!parts.length)return null;
+ const volumeL=parts.reduce((s,c)=>s+c.volume/1000,0);
+ if(volumeL<=0)return null;
+ let strongH=0,strongOH=0,weakAcid=0,weakBase=0,weakAcidKa=1.8e-5,weakBaseKb=1.8e-5;
+ let hasWeakAcid=false,hasWeakBase=false,hasBicarbonate=false;
+ for(const c of parts){
+  const vol=c.volume/1000,conc=c.concentration||0;
+  if(c.id==="hcl")strongH+=conc*vol;
+  else if(c.id==="naoh")strongOH+=conc*vol;
+  else if(["vinegar","acetic","citric","lemon"].includes(c.id)){
+   hasWeakAcid=true;
+   weakAcid+=conc*vol*(c.id==="citric"?3:1);
+   weakAcidKa=c.id==="citric"?7.4e-4:c.id==="lemon"?3e-4:1.8e-5;
+  }else if(c.id==="bicarb"){
+   hasWeakBase=true;hasBicarbonate=true;weakBase+=conc*vol;
+  }else if(c.id==="ammonia"){
+   hasWeakBase=true;weakBase+=conc*vol;weakBaseKb=1.8e-5;
+  }else if(c.ph<7)strongH+=Math.pow(10,-c.ph)*vol;
+  else if(c.ph>7)strongOH+=Math.pow(10,-(14-c.ph))*vol;
+ }
+ // محلول ضعیف اسیدی یا بازی بدون ماده خنثی‌کننده
+ if(hasWeakAcid&&!hasWeakBase&&strongOH===0&&strongH===0){
+  const c=weakAcid/volumeL;
+  return clamp(-Math.log10(Math.sqrt(weakAcidKa*c)),0,14);
+ }
+ if(hasWeakBase&&!hasWeakAcid&&strongOH===0&&strongH===0){
+  const c=weakBase/volumeL;
+  const kb=hasBicarbonate?2.3e-8:weakBaseKb;
+  return clamp(14+Math.log10(Math.sqrt(kb*c)),0,14);
+ }
+ // خنثی‌سازی مولی برای مخلوط اسید و باز؛ در نقطه هم‌ارزی اسید ضعیف/بی‌کربنات محلول کمی بازی است.
+ let acid=strongH+weakAcid,base=strongOH+weakBase;
+ const net=base-acid;
+ if(Math.abs(net)<Math.max(acid,base,1e-12)*0.015){
+  if(hasWeakAcid&&hasWeakBase)return hasBicarbonate?8.3:7.0;
+  return 7.0;
+ }
+ if(net<0){
+  const residual=Math.abs(net)/volumeL;
+  return clamp(-Math.log10(Math.max(residual,1e-14)),0,14);
+ }
+ const residual=net/volumeL;
+ return clamp(14+Math.log10(Math.max(residual,1e-14)),0,14);
+}
+function measurePH(v){
+ if(!v.contents.length){toast("ظرف خالی است.");return}
+ if(v.contents.length>1&&!v.mixed){
+  modal("اندازه‌گیری انجام نشد",'<p>⚠️ چند ماده داخل ظرف وجود دارد اما هنوز هم نخورده‌اند.</p><p>pH نهایی مخلوط در این وضعیت قابل گزارش نیست. ابتدا میله شیشه‌ای را روی ظرف بکش و هم‌زدن را تأیید کن.</p>','<button class="primary" id="ok">متوجه شدم</button>');
+  $("ok").onclick=closeModal;return;
+ }
+ const p=estimatePH(v);
+ if(p===null){toast("برای این نمونه مقدار pH تعریف نشده است.");return}
+ const type=p<6.5?"اسیدی":p>7.5?"بازی":"تقریباً خنثی";
+ modal("نتیجه pH",`
+  <div class="result" style="color:${p<6.5?"#ff9b82":p>7.5?"#80baff":"#85dda6"}">${p.toFixed(2)}</div>
+  <p style="text-align:center">نمونه در مدل آموزشی: <b>${type}</b></p>
+  <p>این محاسبه یک تخمین ساده بر اساس مشخصات اولیه مواد است. برای محلول‌های غلیظ، بافری، چندمرحله‌ای و واکنش‌های پیچیده دقیق نیست.</p>`,
+  '<button class="primary" id="ok">بستن</button>');
+ $("ok").onclick=closeModal;log("pH تخمینی "+v.name+" برابر "+p.toFixed(2)+" شد.");
+}
+function measureTemp(v){
+ modal("دماسنج",`<div class="result">${v.temp}°C</div><p>دمای ثبت‌شده نمونه در شبیه‌ساز.</p>`,'<button class="primary" id="ok">بستن</button>');
+ $("ok").onclick=closeModal;log("دمای "+v.name+" اندازه‌گیری شد.");
+}
+function heatPrompt(v){
+ modal("هات‌پلیت",`
+  <p>دمای هدف را برای نمونه انتخاب کن.</p>
+  <div class="field"><span>دمای هدف</span><b id="heatVal">${v.temp}°C</b></div>
+  <input type="range" id="heatRange" min="5" max="90" value="${v.temp}">
+  <p>تغییر فاز و تبخیر واقعی در این نسخه به‌طور کامل محاسبه نمی‌شود.</p>`,
+  '<button id="cancel">لغو</button><button class="primary" id="apply">اعمال دما</button>');
+ $("heatRange").oninput=e=>$("heatVal").textContent=e.target.value+"°C";
+ $("cancel").onclick=closeModal;
+ $("apply").onclick=()=>{
+  v.temp=+$("heatRange").value;ambient=v.temp;closeModal();render();
+  log("دمای "+v.name+" به "+v.temp+"°C تغییر کرد.");
+ };
+}
+function measureMass(v){
+ const liquidMass=v.contents.reduce((s,c)=>s+c.volume*(c.density||1),0);
+ const solidMass=v.solids.reduce((s,x)=>s+x.mass,0);
+ const m=liquidMass+solidMass;
+ modal("ترازوی دیجیتال",`<div class="result">${m.toFixed(2)} g</div><p>جرم تخمینی محتویات ظرف؛ با فرض چگالی‌های ثبت‌شده در مدل.</p>`,'<button class="primary" id="ok">بستن</button>');
+ $("ok").onclick=closeModal;
+}
+function filterSample(v){
+ if(!v.solids.length){toast("جامدی برای جداسازی در این ظرف وجود ندارد.");return}
+ const insoluble=v.solids.filter(s=>s.id==="sand");
+ if(!insoluble.length){toast("جامد نامحلول شناخته‌شده‌ای برای صاف‌کردن پیدا نشد.");return}
+ modal("صاف‌کردن نمونه",`<p>در مدل ساده، شن نامحلول از مایع جدا می‌شود.</p><p>آیا عملیات صاف‌کردن را انجام دهی؟</p>`,'<button id="cancel">لغو</button><button class="primary" id="apply">صاف‌کردن</button>');
+ $("cancel").onclick=closeModal;
+ $("apply").onclick=()=>{
+  v.solids=v.solids.filter(s=>s.id!=="sand");v.filtered=true;closeModal();render();
+  log("شن از "+v.name+" به‌صورت نمایشی جدا شد.");
+ };
+}
+function addSolidTo(s,v){
+ modal("افزودن "+s.name,`
+  <p>جرم جامد را انتخاب کن.</p>
+  <div class="field"><span>جرم</span><b id="massVal">2 g</b></div>
+  <input id="massRange" type="range" min="1" max="20" value="2">`,
+  '<button id="cancel">لغو</button><button class="primary" id="apply">افزودن به ظرف</button>');
+ $("massRange").oninput=e=>$("massVal").textContent=e.target.value+" g";
+ $("cancel").onclick=closeModal;
+ $("apply").onclick=()=>{
+  const sItem=getItem(s.baseId);
+  v.solids.push({...sItem,mass:+$("massRange").value});
+  v.mixed=false;v.reactionResults=[];v.indicatorResult=null;closeModal();render();
+  log($("massRange").value+" گرم "+s.name+" به "+v.name+" اضافه شد.");
+ };
+}
+$("capBtn").onclick=()=>{
+ const o=getObj(selected);if(!o||o.kind!=="reagent"){toast("ابتدا یک بطری محلول را انتخاب کن.");return;}
+ o.open=!o.open;render();toast(o.open?"درپوش بطری باز شد.":"درپوش بطری بسته شد.");log("درپوش "+o.name+" "+(o.open?"باز":"بسته")+" شد.");
+};
+$("emptyBtn").onclick=()=>{const o=getObj(selected);if(!o||o.kind!=="vessel"){toast("ابتدا یک ظرف را انتخاب کن.");return;}emptyVessel(o);};
+$("deleteBtn").onclick=()=>{const o=getObj(selected);if(!o){toast("ابتدا وسیله‌ای را انتخاب کن.");return;}deleteObject(o.uid);};
+$("search").oninput=renderInventory;
+$("experimentSearch").oninput=renderExperiments;
+$("experimentList").onclick=e=>{const card=e.target.closest("[data-exp]");if(card)showExperiment(card.dataset.exp)};
+$("levelTabs").onclick=e=>{if(!e.target.dataset.level)return;experimentLevel=e.target.dataset.level;document.querySelectorAll("#levelTabs .tab").forEach(x=>x.classList.toggle("active",x===e.target));renderExperiments();};
+$("tabs").onclick=e=>{
+ if(!e.target.dataset.tab)return;
+ tab=e.target.dataset.tab;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===e.target));
+ renderInventory();
+};
+$("objects").addEventListener("dragover",e=>e.preventDefault());
+$("objects").addEventListener("drop",e=>{
+ e.preventDefault();
+ const id=e.dataTransfer.getData("text/plain"),item=getItem(id);
+ if(!item)return;
+ const r=$("scene").getBoundingClientRect();
+ addItem(item,e.clientX-r.left-45);
+});
+$("scene").addEventListener("click",e=>{
+ if(e.target===$("scene")){selected=null;render()}
+});
+$("saveBtn").onclick=()=>{
+ localStorage.setItem("chemlab-save-v4",JSON.stringify({objects,uid,ambient}));
+ toast("آزمایش ذخیره شد.");log("وضعیت آزمایش ذخیره شد.");
+};
+$("loadBtn").onclick=()=>{
+ const raw=localStorage.getItem("chemlab-save-v4");
+ if(!raw){const old=localStorage.getItem("chemlab-save-v3");if(old){localStorage.setItem("chemlab-save-v4",old);return $("loadBtn").click();}toast("ذخیره‌ای وجود ندارد.");return}
+ try{
+  const d=JSON.parse(raw);objects=d.objects||[];uid=d.uid||0;ambient=d.ambient||25;selected=null;render();log("آزمایش بازیابی شد.");
+ }catch(e){toast("ذخیره قابل خواندن نیست.")}
+};
+$("newBtn").onclick=()=>{
+ if(!confirm("تمام وسایل و محتویات میز پاک شود؟"))return;
+ objects=[];selected=null;ambient=25;render();
+ $("log").innerHTML='<div class="empty">هنوز اتفاقی ثبت نشده است.</div>';
+ log("آزمایش جدید آغاز شد.");
+};
+$("clearLog").onclick=()=>$("log").innerHTML='<div class="empty">هنوز اتفاقی ثبت نشده است.</div>';
+renderInventory();renderExperiments();render();
 </script>
 </body>
 </html>
