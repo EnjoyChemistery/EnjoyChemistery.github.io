@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHEMLAB | آزمایشگاه شیمی آزاد</title>
+<title>CHEMLAB v4.0 | آزمایشگاه شیمی آزاد</title>
 <style>
 :root{
  --bg:#0b1220;--panel:#152338;--panel2:#1c2d43;--line:#344b65;
@@ -128,11 +128,35 @@ footer{text-align:center;padding:10px;color:#71869b;font-size:9px}
 .experiment-card small{color:var(--muted);line-height:1.8}
 .level{font-size:9px;color:#9ee8d7}
 
+
+/* CHEMLAB v3.1 */
+.inventory .item{min-height:112px;padding:7px 5px;gap:4px}
+.item .item-art{width:76px;height:66px;display:grid;place-items:center}
+.item .item-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px #0007)}
+.item b{font-size:10px;line-height:1.5}
+.item small{font-size:9px;max-width:100%;text-align:center}
+.attached-filter{position:absolute;z-index:7;left:50%;top:-42px;transform:translateX(-50%);width:82px;height:55px;pointer-events:none}
+.attached-filter svg{width:100%;height:100%}
+.attached-meter{position:absolute;z-index:8;right:-27px;top:-22px;width:43px;height:54px;border:2px solid #c8e3ed;border-radius:7px;background:#132b3b;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px #0008;color:#8ff5d9;font: bold 11px monospace;pointer-events:none}
+.attached-meter small{font-size:7px;color:#c8e5ef}
+.tool-screen{width:68px;height:30px;border-radius:5px;background:#07151d;border:2px solid #b8d6df;color:#7dffcb;font:bold 12px monospace;display:grid;place-items:center}
+.attached-temp{position:absolute;z-index:8;right:-22px;top:-17px;background:#182d3c;border:2px solid #c7e2ec;border-radius:6px;padding:4px;color:#ffbd88;font:10px monospace}
+.extra-controls{display:flex;gap:7px;flex-wrap:wrap;width:100%}
+.extra-controls button{flex:1;min-width:125px}
+.nav-sections{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.nav-sections button.active{border-color:var(--teal);background:#21494b}
+.content-section{display:none}.content-section.active{display:block}
+.report-area textarea{width:100%;min-height:120px;background:#0c1726;color:white;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.report-area input{width:100%;padding:9px;background:#0c1726;color:white;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.update-entry{border-right:3px solid var(--teal);background:#101d2c;padding:10px;border-radius:7px;margin:8px 0;line-height:1.9}
+.update-entry small{color:var(--muted)}
+@media(max-width:740px){.item .item-art{height:58px;width:66px}}
+
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">⚗</div><div>CHEMLAB<small>آزمایشگاه شیمی مجازی آزاد · موتور واکنش آموزشی</small></div></div>
+ <div class="brand"><div class="logo">⚗</div><div>CHEMLAB<small>آزمایشگاه شیمی مجازی · موتور علمی کنترل‌شده v3</small></div></div>
  <div class="actions">
   <button id="newBtn">آزمایش جدید</button>
   <button id="loadBtn">بازیابی</button>
@@ -179,7 +203,7 @@ footer{text-align:center;padding:10px;color:#71869b;font-size:9px}
   <div class="scene-controls" id="sceneControls">
    <button id="capBtn" class="primary" disabled>🔓 باز کردن درپوش</button>
    <button id="emptyBtn" disabled>🧪 تخلیه محتویات ظرف</button>
-   <button id="deleteBtn" class="danger" disabled>🗑 حذف وسیله انتخاب‌شده</button>
+   <button id="deleteBtn" class="danger" disabled>🗑 حذف وسیله انتخاب‌شده</button><button id="detachBtn" disabled>↩ برداشتن ابزار نصب‌شده</button>
    <div class="control-hint" id="controlHint">ابتدا یک بطری یا ظرف را انتخاب کن تا دکمه‌های مربوط به آن فعال شوند.</div>
   </div>
 
@@ -221,7 +245,31 @@ footer{text-align:center;padding:10px;color:#71869b;font-size:9px}
   </div>
  </aside>
 </main>
-<footer>CHEMLAB — شبیه‌ساز آموزشی CHEMLAB؛ مدل‌ها تقریبی‌اند و جایگزین داده‌های آزمایشگاهی، برگه ایمنی یا اندازه‌گیری واقعی نیستند.</footer>
+<section style="max-width:1700px;margin:0 auto;padding:0 13px 14px">
+ <div class="panel">
+  <div class="panel-head"><b>اطلاعات CHEMLAB</b><span class="muted small">نسخه ۳</span></div>
+  <div class="panel-body">
+   <div class="nav-sections">
+    <button class="active" data-section="reportSection">گزارش مشکل</button>
+    <button data-section="updatesSection">آپدیت‌ها</button>
+   </div>
+   <div class="content-section active" id="reportSection">
+    <div class="report-area">
+     <p class="muted small">مشکل را با جزئیات بنویس. با ثبت گزارش، یک فایل TXT مستقل با شناسه یکتا دانلود می‌شود؛ گزارش‌ها با هم قاطی نمی‌شوند. این نسخه گزارش را به سرور ارسال نمی‌کند.</p>
+     <input id="reportTitle" maxlength="100" placeholder="عنوان کوتاه مشکل (مثلاً قیف کار نمی‌کند)">
+     <textarea id="reportText" maxlength="5000" placeholder="مراحل رخ دادن مشکل، وسیله‌های استفاده‌شده و نتیجه‌ای که انتظار داشتی را بنویس..."></textarea>
+     <button class="primary" id="submitReport">ثبت و دریافت فایل گزارش TXT</button>
+     <div class="muted small" id="reportFeedback" aria-live="polite"></div>
+    </div>
+   </div>
+   <div class="content-section" id="updatesSection">
+    <div class="update-entry"><b>نسخه ۱.۱ — توسعه آزمایشگاه</b><small> • به‌روزرسانی امکانات</small><p>افزوده‌شدن ظروف و مواد بیشتر، توسعه ابزارهای کاربردی، نمایش تصویری وسایل در انبار، pH متر متصل با نمایشگر زنده، قیف و کاغذ صافی قابل نصب روی ظرف مقصد، صاف‌کردن با انتقال مایع و باقی‌ماندن جامد، افزایش آزمایش‌های آموزشی، بخش گزارش مشکل و دفترچه آپدیت‌ها.</p></div>
+    <div class="update-entry"><b>نسخه ۱.۰</b><p>ساخته شدن سایت.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+<footer>CHEMLAB v3.1 — شبیه‌ساز آموزشی با طبقه‌بندی جفت‌مواد، واکنش‌های تعریف‌شده و مدل‌های فیزیکی/تعادلی تقریبی (pH با فرض محلول ایده‌آل و بدون تصحیح فعالیت یون‌ها)؛ نتایج خارج از محدوده داده‌های تعریف‌شده گزارش نمی‌شوند و جایگزین آزمایش واقعی یا برگه ایمنی نیستند.</footer>
 
 <div class="modalback" id="modalback"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
@@ -251,7 +299,14 @@ const reagents=[
  {id:"blue",name:"رنگ آبی",formula:"Dye",emoji:"🧴",color:"#4c91e8",ph:7,density:1,stock:100,desc:"رنگ محلول نمایشی."},
  {id:"copperSulfate",name:"محلول سولفات مس",formula:"CuSO₄",emoji:"🧴",color:"#268bd2",ph:4,density:1.05,stock:250,desc:"محلول آبی آبی‌رنگ سولفات مس؛ نمایش آموزشی."},
  {id:"iodine",name:"محلول ید رقیق",formula:"I₂",emoji:"🧴",color:"#8c5a2c",ph:null,density:1,stock:100,desc:"شناساگر نمایشی برای بررسی نشاسته."},
- {id:"starch",name:"محلول نشاسته",formula:"(C₆H₁₀O₅)n",emoji:"🧴",color:"#f0eee3",ph:7,density:1,stock:200,desc:"محلول نشاسته؛ با ید رنگ تیره ایجاد می‌کند."}
+ {id:"starch",name:"محلول نشاسته",formula:"(C₆H₁₀O₅)n",emoji:"🧴",color:"#f0eee3",ph:7,density:1,stock:200,desc:"محلول نشاسته؛ با ید رنگ تیره ایجاد می‌کند."},
+ {id:"sodiumCarbonate",name:"محلول سدیم کربنات",formula:"Na₂CO₃",emoji:"🧴",color:"#d9e8ec",ph:11.5,concentration:0.1,density:1.01,stock:250,desc:"محلول آموزشی کربنات سدیم ۰٫۱ مولار."},
+ {id:"calciumChloride",name:"محلول کلسیم کلرید",formula:"CaCl₂",emoji:"🧴",color:"#e2eef0",ph:7,concentration:0.1,density:1.01,stock:250,desc:"محلول رقیق کلسیم کلرید."},
+ {id:"sodiumHydroxideDilute",name:"سدیم هیدروکسید بسیار رقیق",formula:"NaOH",emoji:"🧴",color:"#e4eef0",ph:12,concentration:0.01,density:1,stock:200,desc:"محلول بسیار رقیق برای مدل‌های آموزشی؛ خورنده بودن بازها همچنان مهم است."},
+ {id:"distilledWater2",name:"آب مقطر ذخیره",formula:"H₂O",emoji:"🧴",color:"#72c8ed",ph:7,density:0.998,stock:1000,desc:"آب مقطر برای شست‌وشو و رقیق‌سازی."},
+ {id:"phenolRed",name:"شناساگر فنول‌رد",formula:"Indicator",emoji:"🧴",color:"#e6a65d",ph:null,density:1,stock:100,desc:"شناساگر رنگی آموزشی با محدوده تغییر رنگ مشخص."},
+ {id:"acetoneModel",name:"استون (مدل نمایشی) ",formula:"C₃H₆O",emoji:"🧴",color:"#dcecf0",ph:null,density:0.79,stock:100,desc:"مایع فرار؛ فقط برای نمایش ویژگی‌های فیزیکی در شبیه‌ساز."},
+ {id:"acetateBuffer",name:"بافر استات",formula:"CH₃COOH / CH₃COONa",emoji:"🧴",color:"#dce8d7",ph:4.76,concentration:0.1,density:1.01,stock:200,desc:"بافر آموزشی استات با نسبت تقریبی برابر اسید استیک و استات؛ مدل ایده‌آل در ۲۵°C."}
 ];
 const solids=[
  {id:"saltSolid",name:"نمک جامد",formula:"NaCl",emoji:"🧂",mass:10,density:2.16,desc:"جامد سفید و محلول در آب.",solubility:"soluble"},
@@ -263,7 +318,16 @@ const solids=[
  {id:"copperSulfateSolid",name:"سولفات مس جامد",formula:"CuSO₄·5H₂O",emoji:"🔹",mass:10,density:2.28,desc:"بلورهای آبی محلول در آب.",solubility:"soluble"},
  {id:"iron",name:"براده آهن",formula:"Fe",emoji:"▪️",mass:10,density:7.87,desc:"جامد فلزی؛ در آب نامحلول است.",solubility:"insoluble"},
  {id:"charcoal",name:"زغال فعال",formula:"C",emoji:"◼️",mass:10,density:0.5,desc:"جامد متخلخل؛ برای جذب رنگ در آزمایش‌های نمایشی.",solubility:"insoluble"},
- {id:"starchSolid",name:"نشاسته",formula:"(C₆H₁₀O₅)n",emoji:"▫️",mass:10,density:1.5,desc:"در آب سرد حل نمی‌شود و سوسپانسیون می‌سازد.",solubility:"insoluble"}
+ {id:"starchSolid",name:"نشاسته",formula:"(C₆H₁₀O₅)n",emoji:"▫️",mass:10,density:1.5,desc:"در آب سرد حل نمی‌شود و سوسپانسیون می‌سازد.",solubility:"insoluble"},
+ {id:"sodiumCarbonateSolid",name:"سدیم کربنات",formula:"Na₂CO₃",emoji:"⬜",mass:10,density:2.54,desc:"جامد سفید و محلول در آب.",solubility:"soluble"},
+ {id:"calciumChlorideSolid",name:"کلسیم کلرید",formula:"CaCl₂",emoji:"⬜",mass:10,density:2.15,desc:"جامد سفید و بسیار محلول در آب؛ انحلال آن گرمازا است.",solubility:"soluble"},
+ {id:"magnesiumSulfate",name:"منیزیم سولفات",formula:"MgSO₄·7H₂O",emoji:"🔹",mass:10,density:1.68,desc:"بلورهای سفید محلول در آب.",solubility:"soluble"},
+ {id:"potassiumNitrate",name:"پتاسیم نیترات",formula:"KNO₃",emoji:"▫️",mass:10,density:2.11,desc:"جامد یونی محلول در آب؛ حلالیت آن با دما افزایش می‌یابد.",solubility:"soluble"},
+ {id:"copperOxide",name:"اکسید مس(II)",formula:"CuO",emoji:"◼️",mass:10,density:6.3,desc:"پودر سیاه و نامحلول در آب.",solubility:"insoluble"},
+ {id:"calciumCarbonate",name:"کربنات کلسیم",formula:"CaCO₃",emoji:"⬜",mass:10,density:2.71,desc:"جامد کم‌محلول؛ با اسید مناسب واکنش می‌دهد.",solubility:"insoluble"},
+ {id:"aluminium",name:"ورق آلومینیوم",formula:"Al",emoji:"▰",mass:5,density:2.70,desc:"فلز؛ در آب خنثی واکنش سریع نشان نمی‌دهد.",solubility:"insoluble"},
+ {id:"copper",name:"سیم مسی",formula:"Cu",emoji:"🟤",mass:5,density:8.96,desc:"فلز مس؛ در آب نامحلول است.",solubility:"insoluble"},
+ {id:"gelatin",name:"ژلاتین",formula:"Protein",emoji:"▫️",mass:5,density:1.3,desc:"در آب سرد متورم می‌شود و در آب گرم حل/پخش می‌شود؛ مدل ساده.",solubility:"limited"}
 ];
 const glassware=[
  {id:"beaker50",name:"بشر ۵۰ mL",emoji:"🥛",shape:"beaker",capacity:50,kind:"vessel"},
@@ -284,7 +348,21 @@ const glassware=[
  {id:"crucible",name:"بوته چینی",emoji:"🥣",shape:"crucible",capacity:80,kind:"vessel"},
  {id:"evaporating",name:"ظرف تبخیر",emoji:"◒",shape:"watch",capacity:100,kind:"vessel"},
  {id:"petri",name:"پلیت پتری",emoji:"◒",shape:"watch",capacity:30,kind:"vessel"},
- {id:"dropperBottle",name:"قطره‌چکان شیشه‌ای",emoji:"🧴",shape:"jar",capacity:30,kind:"vessel"}
+ {id:"dropperBottle",name:"قطره‌چکان شیشه‌ای",emoji:"🧴",shape:"jar",capacity:30,kind:"vessel"},
+ {id:"beaker25",name:"بشر ۲۵ mL",emoji:"🥛",shape:"beaker",capacity:25,kind:"vessel"},
+ {id:"beaker2000",name:"بشر ۲۰۰۰ mL",emoji:"🥛",shape:"beaker",capacity:2000,kind:"vessel"},
+ {id:"flask100",name:"ارلن ۱۰۰ mL",emoji:"⚗️",shape:"flask",capacity:100,kind:"vessel"},
+ {id:"flask1000",name:"ارلن ۱۰۰۰ mL",emoji:"⚗️",shape:"flask",capacity:1000,kind:"vessel"},
+ {id:"roundFlask",name:"بالن ته‌گرد ۲۵۰ mL",emoji:"⚗️",shape:"roundflask",capacity:250,kind:"vessel"},
+ {id:"volumetric100",name:"بالن ژوژه ۱۰۰ mL",emoji:"⚗️",shape:"volumetric",capacity:100,kind:"vessel"},
+ {id:"volumetric500",name:"بالن ژوژه ۵۰۰ mL",emoji:"⚗️",shape:"volumetric",capacity:500,kind:"vessel"},
+ {id:"cylinder10",name:"استوانه مدرج ۱۰ mL",emoji:"📏",shape:"cylinder",capacity:10,kind:"vessel"},
+ {id:"cylinder50",name:"استوانه مدرج ۵۰ mL",emoji:"📏",shape:"cylinder",capacity:50,kind:"vessel"},
+ {id:"cylinder500",name:"استوانه مدرج ۵۰۰ mL",emoji:"📏",shape:"cylinder",capacity:500,kind:"vessel"},
+ {id:"buretteVessel",name:"بورت شیشه‌ای ۵۰ mL",emoji:"🧪",shape:"buretteglass",capacity:50,kind:"vessel"},
+ {id:"funnelVessel",name:"قیف جداکننده ۵۰۰ mL",emoji:"⚗️",shape:"separatory",capacity:500,kind:"vessel"},
+ {id:"evaporatingLarge",name:"ظرف تبخیر بزرگ",emoji:"◒",shape:"watch",capacity:250,kind:"vessel"},
+ {id:"crucibleLid",name:"بوته چینی درپوش‌دار",emoji:"🥣",shape:"crucible",capacity:100,kind:"vessel"}
 ];
 const tools=[
  {id:"rod",name:"میله شیشه‌ای",emoji:"🥢",kind:"tool",desc:"هم‌زدن و مخلوط‌کردن مواد."},
@@ -303,7 +381,17 @@ const tools=[
  {id:"burette",name:"بورت",emoji:"🧪",kind:"tool",desc:"افزودن کنترل‌شده مایع در تیترکردن."},
  {id:"spatula",name:"کاردک",emoji:"🥄",kind:"tool",desc:"برداشتن و افزودن جامدات."},
  {id:"washBottle",name:"آبفشان",emoji:"🧴",kind:"tool",desc:"شست‌وشوی دیواره داخلی ظرف با آب مقطر."},
- {id:"thermometer",name:"دماسنج الکلی",emoji:"🌡️",kind:"tool",desc:"اندازه‌گیری دما."}
+ {id:"thermometer",name:"دماسنج الکلی",emoji:"🌡️",kind:"tool",desc:"اندازه‌گیری دما."},
+ {id:"stopper",name:"درپوش لاستیکی",emoji:"🟤",kind:"tool",desc:"بستن دهانه ظرف برای مدل‌سازی فشار گاز؛ فقط برای ظرف سازگار و در محدوده فشار مجاز."},
+ {id:"clamp",name:"گیره پایه",emoji:"🗜️",kind:"tool",desc:"نگهداری بورت یا لوله آزمایش روی پایه؛ به‌صورت اتصال واقعی به پایه عمل می‌کند."},
+ {id:"filterPaper",name:"کاغذ صافی",emoji:"📄",kind:"tool",desc:"روی قیف نصب می‌شود؛ برای فیلتراسیون باید همراه قیف روی ظرف مقصد باشد."},
+ {id:"watchGlassTool",name:"شیشه ساعت ابزار",emoji:"◒",kind:"tool",desc:"پوشاندن بشر یا تبخیر مقدار کم نمونه؛ ابزار پوششی."},
+ {id:"spiritLamp",name:"چراغ الکلی مدل",emoji:"♨️",kind:"tool",desc:"منبع گرمایی شبیه‌سازی‌شده؛ با زمان و توان محدود، بدون شعله واقعی."},
+ {id:"magneticStirrer",name:"همزن مغناطیسی",emoji:"🌀",kind:"tool",desc:"هم‌زدن یکنواخت محلول با میله مغناطیسی داخل ظرف."},
+ {id:"conductivity",name:"رسانایی‌سنج",emoji:"📟",kind:"tool",desc:"اندازه‌گیری رسانایی الکتریکی مدل محلول بر پایه یون‌های شناخته‌شده."},
+ {id:"pressureMeter",name:"فشارسنج",emoji:"📟",kind:"tool",desc:"نمایش فشار گاز در ظرف دربسته با مدل گاز ایده‌آل."},
+ {id:"timer",name:"زمان‌سنج",emoji:"⏱️",kind:"tool",desc:"ثبت زمان عملیات و آزمایش."},
+ {id:"iceBath",name:"حمام یخ",emoji:"🧊",kind:"tool",desc:"سردکردن نمونه تا محدوده نزدیک صفر درجه؛ مدل یخ‌زدن آب را فعال می‌کند."}
 ];
 const allItems=[...glassware,...tools,...reagents.map(x=>({...x,kind:"reagent"})),...solids.map(x=>({...x,kind:"solid"}))];
 let objects=[],selected=null,uid=0,tab="all",ambient=25,drag=null;
@@ -334,9 +422,9 @@ function addItem(item,x){
   shape:item.shape||"",capacity:item.capacity||0,
   contents:[],solids:[],volume:item.kind==="reagent"?item.stock:0,volumeAdjustment:0,
    mass:item.kind==="solid"?(item.mass||10):0,funnel:false,supported:false,standMounted:false,
-  stock:item.stock||0,material:item.kind==="reagent"?{...item}:null,
+  stock:item.stock||0,reservoir:item.id==="washBottle"?250:0,material:item.kind==="reagent"?{...item}:null,
   open:item.kind==="reagent"?false:true,x:Number.isFinite(x)?x:30+(objects.length*95)%Math.max(180,$("scene").clientWidth-110),
-  temp:25,bottom:91,mixed:false,bubbles:false,layers:false,filtered:false
+  temp:25,bottom:91,mixed:false,bubbles:false,layers:false,filtered:false,gasMol:0,phProbe:false,filterAssembly:false,filterPaper:false,stoppered:false,heatHistory:[],precipitate:false
  };
  objects.push(o);selected=o.uid;render();log(item.name+" به میز اضافه شد.");
 }
@@ -348,13 +436,23 @@ const experiments=[
  {id:"oilwater",title:"آب و روغن؛ دو مایع نامخلوط",level:1,time:"۵ دقیقه",goal:"شناخت قطبیت و امتزاج‌پذیری.",steps:["در یک استوانه ۳۰ میلی‌لیتر آب بریز.","۲۰ میلی‌لیتر روغن اضافه کن.","ظرف را آرام تکان بده و سپس صبر کن.","تشکیل دو لایه را مشاهده کن."],science:"آب قطبی و روغن عمدتاً ناقطبی است؛ بنابراین در هم حل نمی‌شوند."},
  {id:"filter",title:"جداسازی شن از آب با صاف‌کردن",level:2,time:"۱۰ دقیقه",goal:"آشنایی با مخلوط ناهمگن و فیلتراسیون.",steps:["شن را به بشر آب اضافه کن.","مخلوط را هم بزن.","قیف و کاغذ صافی را روی ظرف تمیز قرار بده.","مخلوط را از صافی عبور بده."],science:"ذرات نامحلول بزرگ‌تر از منافذ کاغذ صافی روی آن باقی می‌مانند."},
  {id:"vinegarbicarb",title:"واکنش سرکه و جوش‌شیرین",level:2,time:"۸ دقیقه",goal:"مشاهده واکنش اسید و بی‌کربنات.",steps:["در بشر ۳۰ میلی‌لیتر سرکه بریز.","یک مقدار کم جوش‌شیرین جامد اضافه کن.","حباب‌زایی را مشاهده کن.","با توجه به واکنش، گاز تولیدشده را شناسایی کن."],science:"اسید استیک با بی‌کربنات واکنش می‌دهد و کربن‌دی‌اکسید، آب و استات تولید می‌شود."},
- {id:"ethanolwater",title:"اختلاط آب و اتانول و کاهش حجم",level:2,time:"۷ دقیقه",goal:"درک غیرجمع‌پذیری حجم بعضی مخلوط‌ها.",steps:["۵۰ میلی‌لیتر آب و ۵۰ میلی‌لیتر اتانول بردار.","آن‌ها را در یک ارلن مخلوط کن.","حجم نهایی مدل را با مجموع اولیه مقایسه کن."],science:"حجم محلول آب و اتانول دقیقاً برابر مجموع حجم‌های اولیه نیست؛ آرایش مولکولی متراکم‌تر می‌شود."},
+ {id:"ethanolwater",title:"اختلاط آب و اتانول",level:2,time:"۷ دقیقه",goal:"شناخت امتزاج‌پذیری آب و اتانول.",steps:["۵۰ میلی‌لیتر آب و ۵۰ میلی‌لیتر اتانول بردار.","آن‌ها را در یک ارلن مخلوط کن.","تشکیل یک فاز مایع را بررسی کن و یادداشت کن که حجم اختلاط در این نسخه کمی‌سازی نمی‌شود."],science:"آب و اتانول در همه نسبت‌ها امتزاج‌پذیرند؛ حجم مخلوط می‌تواند غیرجمع‌پذیر باشد، اما این نسخه آن را به‌صورت کمی پیش‌بینی نمی‌کند."},
  {id:"titration",title:"تیترکردن اسید و باز (مدل آموزشی)",level:3,time:"۱۵ دقیقه",goal:"آشنایی با خنثی‌سازی و نقطه هم‌ارزی.",steps:["در ارلن مقدار مشخصی اسید رقیق بریز.","شناساگر مناسب اضافه کن.","با بورت باز رقیق را آهسته بیفزا.","نزدیک تغییر رنگ، افزودن را قطره‌ای انجام بده.","حجم مصرف‌شده را ثبت کن."],science:"در نقطه هم‌ارزی، مقدار مولی اسید و باز طبق نسبت واکنش برابر می‌شود. این نسخه مدل ساده‌شده است."},
  {id:"copper",title:"تهیه محلول سولفات مس",level:3,time:"۱۲ دقیقه",goal:"آشنایی با تهیه محلول از جامد.",steps:["مقدار کمی سولفات مس جامد وزن کن.","آن را به بشر آب اضافه کن.","با میله شیشه‌ای هم بزن تا حل شود.","رنگ آبی محلول را مشاهده کن."],science:"یون‌های مس(II) در محلول آبی رنگ آبی مشخصی ایجاد می‌کنند."},
  {id:"starchiodine",title:"آزمون نشاسته با محلول ید",level:3,time:"۸ دقیقه",goal:"شناسایی نشاسته با واکنش رنگی.",steps:["در لوله آزمایش کمی محلول نشاسته بریز.","چند قطره محلول ید اضافه کن.","تغییر رنگ را مشاهده کن."],science:"ید در حضور نشاسته کمپلکس آبی-سیاه ایجاد می‌کند."},
  {id:"solubility",title:"بررسی اثر دما بر انحلال",level:3,time:"۱۵ دقیقه",goal:"مقایسه انحلال‌پذیری در دماهای مختلف.",steps:["دو بشر با حجم برابر آب آماده کن.","دمای یکی را با هات‌پلیت افزایش بده.","به هر دو مقدار مساوی جامد محلول اضافه کن.","زمان حل‌شدن را مقایسه کن."],science:"برای بسیاری از جامدها، افزایش دما انحلال‌پذیری را افزایش می‌دهد؛ اما این قاعده همگانی نیست."},
  {id:"unknown",title:"شناسایی نمونه ناشناخته",level:4,time:"۲۰ دقیقه",goal:"ترکیب چند روش تحلیلی ساده.",steps:["یک نمونه ناشناخته از فهرست مواد انتخاب کن.","ظاهر، انحلال‌پذیری و pH آن را بررسی کن.","در صورت امکان از شناساگر مناسب استفاده کن.","مشاهدات را ثبت و با داده‌های مرجع مقایسه کن."],science:"شناسایی معتبر معمولاً به چند آزمون مستقل و کنترل خطا نیاز دارد."},
- {id:"buffer",title:"بررسی رفتار محلول بافری",level:4,time:"۲۰ دقیقه",goal:"مقایسه تغییر pH در محلول ساده و بافری.",steps:["دو بشر با حجم یکسان آب و محلول بافری مدل آماده کن.","pH اولیه هر دو را اندازه بگیر.","به هر دو مقدار بسیار کم اسید رقیق اضافه کن.","pH نهایی را مقایسه کن."],science:"محلول بافری در برابر افزودن مقدار کم اسید یا باز، تغییر pH کمتری نشان می‌دهد."}
+ {id:"buffer",title:"بررسی رفتار محلول بافری",level:4,time:"۲۰ دقیقه",goal:"مقایسه تغییر pH در محلول ساده و بافری.",steps:["دو بشر با حجم یکسان آب و محلول بافری مدل آماده کن.","pH اولیه هر دو را اندازه بگیر.","به هر دو مقدار بسیار کم اسید رقیق اضافه کن.","pH نهایی را مقایسه کن."],science:"محلول بافری در برابر افزودن مقدار کم اسید یا باز، تغییر pH کمتری نشان می‌دهد."},
+ {id:"precipitate",title:"تشکیل رسوب هیدروکسید مس",level:3,time:"۱۰ دقیقه",goal:"مشاهده واکنش رسوبی و نوشتن معادله یونی.",steps:["در بشر محلول سولفات مس بریز.","محلول رقیق سدیم هیدروکسید را اضافه کن.","نمونه را مخلوط کن و رسوب آبی را بررسی کن.","معادله مولکولی و یونی خالص را بنویس."],science:"یون‌های Cu²⁺ و OH⁻ رسوب کم‌محلول Cu(OH)₂ تشکیل می‌دهند."},
+ {id:"calciumCarbonate",title:"رسوب‌گیری کربنات کلسیم",level:3,time:"۱۰ دقیقه",goal:"شناخت واکنش رسوبی دو محلول یونی.",steps:["محلول کلسیم کلرید و سدیم کربنات آماده کن.","آن‌ها را در یک بشر ترکیب کن.","تشکیل جامد سفید را مشاهده کن.","بقای یون‌ها و معادله واکنش را بررسی کن."],science:"کلسیم کربنات کم‌محلول است و به‌صورت رسوب تشکیل می‌شود."},
+ {id:"conductivity",title:"مقایسه رسانایی محلول‌ها",level:2,time:"۸ دقیقه",goal:"مقایسه الکترولیت و غیرالکترولیت.",steps:["آب مقطر، آب‌نمک و آب‌قند را در سه ظرف جدا آماده کن.","رسانایی‌سنج را به هر نمونه متصل کن.","مقادیر نمایش‌داده‌شده را ثبت کن.","نتایج را با حضور یون‌های آزاد مقایسه کن."],science:"محلول‌های یونی معمولاً رسانایی بیشتری از محلول‌های مولکولی غیرالکترولیت دارند."},
+ {id:"gasPressure",title:"بررسی فشار گاز در ظرف بسته",level:4,time:"۱۲ دقیقه",goal:"آشنایی با رابطه فشار، دما و حجم گاز.",steps:["ظرف مناسب و مقاوم مدل را انتخاب کن.","گاز تولیدشده را در مدل ثبت کن.","فشارسنج را متصل و ظرف را در وضعیت دربسته قرار بده.","اثر تغییر دما را بر فشار نظری بررسی کن."],science:"در مدل گاز ایده‌آل، در حجم ثابت فشار با دمای مطلق و تعداد مول گاز متناسب است. این آزمایش فقط شبیه‌سازی آموزشی است؛ هرگز ظرف واقعی را برای تولید فشار ببند."},
+ {id:"neutralization",title:"خنثی‌سازی اسید و باز",level:2,time:"۱۰ دقیقه",goal:"بررسی نسبت مولی واکنش و تغییر pH.",steps:["حجم مشخصی اسید رقیق در بشر بریز.","باز رقیق را با حجم‌های کوچک اضافه کن.","پس از هر افزودن نمونه را مخلوط کن و pH را بررسی کن.","حجم نزدیک نقطه هم‌ارزی را ثبت کن."],science:"برای اسید و باز قوی تک‌ظرفیتی، نسبت مولی خنثی‌سازی ۱ به ۱ است."},
+ {id:"crystallization",title:"تبلور و اثر دما",level:3,time:"۱۵ دقیقه",goal:"شناخت محلول اشباع و فوق‌اشباع در مدل.",steps:["مقداری جامد محلول در آب اضافه کن.","نمونه را با هات‌پلیت گرم کن.","مقدار حل‌شده را در دمای بالاتر بررسی کن.","با سردشدن، احتمال تشکیل بلور را تحلیل کن."],science:"کاهش دما می‌تواند محلول را نسبت به جامد موردنظر فوق‌اشباع کند؛ هسته‌زایی و رشد بلور به زمان و شرایط وابسته است."},
+ {id:"massConservation",title:"قانون پایستگی جرم در واکنش",level:2,time:"۱۰ دقیقه",goal:"مقایسه جرم مواد پیش و پس از واکنش.",steps:["جرم مواد اولیه را با ترازو ثبت کن.","واکنش سرکه و جوش‌شیرین را در مدل اجرا کن.","جرم محصولات و گاز تولیدشده را در گزارش بررسی کن.","تفاوت سامانه باز و بسته را توضیح بده."],science:"جرم کل در سامانه بسته پایسته است؛ اگر گاز از ظرف باز خارج شود، جرم اندازه‌گیری‌شده ظرف و محتویات کاهش می‌یابد."},
+ {id:"separation",title:"جداسازی مخلوط چندجزئی",level:2,time:"۱۲ دقیقه",goal:"ترکیب ته‌نشینی، صاف‌کردن و جداسازی فازی.",steps:["آب، روغن و شن را در بشر ترکیب کن.","برای جداکردن شن از قیف و کاغذ صافی استفاده کن.","لایه روغن و آب را در قیف جداکننده بررسی کن.","محدودیت هر روش جداسازی را یادداشت کن."],science:"روش جداسازی بر اساس تفاوت اندازه ذرات، چگالی و امتزاج‌پذیری انتخاب می‌شود."},
+ {id:"dilution",title:"تهیه محلول رقیق‌تر",level:2,time:"۸ دقیقه",goal:"درک رابطه غلظت و رقیق‌سازی.",steps:["مقدار مشخصی از محلول مادر انتخاب کن.","آن را به بالن ژوژه منتقل کن.","با آب مقطر به حجم نهایی برسان.","غلظت نهایی را با رابطه C₁V₁=C₂V₂ محاسبه کن."],science:"در رقیق‌سازی، مقدار مول حل‌شونده ثابت می‌ماند و حجم محلول افزایش می‌یابد."},
+ {id:"temperatureSolubility",title:"مقایسه حلالیت پتاسیم نیترات",level:3,time:"۱۲ دقیقه",goal:"بررسی تغییر حلالیت با دما.",steps:["دو نمونه آب با دمای متفاوت آماده کن.","مقدار مساوی پتاسیم نیترات اضافه کن.","مقدار حل‌شده را مقایسه کن.","نمودار حلالیت-دما را تفسیر کن."],science:"پتاسیم نیترات نمونه‌ای است که حلالیت آن با افزایش دما به‌طور چشمگیری افزایش می‌یابد."}
 ];
 let experimentLevel="all";
 function renderExperiments(){
@@ -378,7 +476,7 @@ function renderInventory(){
  $("inventory").innerHTML="";
  list.forEach(item=>{
   const d=document.createElement("div");d.className="item";d.draggable=true;
-  d.innerHTML=`<span class="emoji">${item.kind==="tool"?toolSVG(item.id):(item.emoji||"🧪")}</span><b>${item.name}</b><small>${item.formula||item.desc||""}</small>`;
+  d.innerHTML=`<span class="item-art">${itemSVG(item)}</span><b>${item.name}</b><small>${item.formula||item.desc||""}</small>`;
   d.onclick=()=>addItem(item);
   d.ondragstart=e=>{e.dataTransfer.setData("text/plain",item.id);e.dataTransfer.effectAllowed="copy"};
   $("inventory").appendChild(d);
@@ -387,14 +485,31 @@ function renderInventory(){
 function liquidColor(o){
  if(o.indicatorResult==="آبی-سیاه")return "#111b55";
  if(o.indicatorResult==="صورتی")return "#ef75b8";
+ if(o.indicatorResult==="قرمز")return "#df3545";
+ if(o.indicatorResult==="نارنجی")return "#f28c28";
+ if(o.indicatorResult==="زرد")return "#f2df45";
+ if(o.indicatorResult==="سبز")return "#45b96b";
+ if(o.indicatorResult==="آبی")return "#287bd1";
+ if(o.indicatorResult==="بنفش")return "#7950b8";
+ if(o.indicatorResult==="بی‌رنگ")return "#e9f4f3";
  if(!o.contents.length)return "#69bce077";
  const ids=o.contents.map(c=>c.id);
  if(ids.includes("copperSulfate"))return "#268bd2";
  if(ids.includes("iodine")&&ids.includes("starch"))return "#111b55";
- const visible=o.contents.filter(c=>c.id!=="oil");
+ const visible=o.contents.filter(c=>!["oil","indicator","phenolphthalein","phenolRed"].includes(c.id));
  return visible[visible.length-1]?.color||"#70c6e899";
 }
 
+function itemSVG(item){
+ const glass=item.kind==="vessel";const tool=item.kind==="tool";const solid=item.kind==="solid";
+ if(tool)return toolSVG(item.id);
+ if(glass){let body="";switch(item.shape){case"flask":body='<path d="M38 8h24v28l28 48H10l28-48z"';break;case"roundflask":body='<path d="M42 7h16v24c28 10 38 29 27 45-15 21-63 21-78 0-11-16-1-35 27-45z"';break;case"tube":body='<path d="M36 6h28v66a14 14 0 0 1-28 0z"';break;case"cylinder":case"buretteglass":body='<path d="M32 6h36v78H32z"';break;case"watch":body='<path d="M8 48Q50 15 92 48Q50 81 8 48Z"';break;case"crucible":body='<path d="M15 30h70l-7 48H22z"';break;case"separatory":body='<path d="M25 8h50v24L62 60v15h-8v-15L25 32z"';break;default:body='<path d="M18 15h64v68H18z"';}
+ const scale=glass?clamp(Math.pow((item.capacity||250)/250,.13),.76,1.18):1;
+ return `<svg viewBox="0 0 100 100" style="width:${76*scale}px;height:${66*scale}px"><defs><linearGradient id="glassGrad" x2="1"><stop stop-color="#e7fbff" stop-opacity=".65"/><stop offset=".5" stop-color="#8ed5e8" stop-opacity=".12"/><stop offset="1" stop-color="#e7fbff" stop-opacity=".45"/></linearGradient></defs><${body} fill="url(#glassGrad)" stroke="#d7f5fa" stroke-width="4" stroke-linejoin="round"/><path d="M25 22h50" stroke="#efffff" stroke-width="3" opacity=".8"/><path d="M24 65h52" stroke="#9ad9e8" stroke-width="2" opacity=".5"/></svg>`;
+ }
+ if(solid){return `<svg viewBox="0 0 100 80"><path d="M14 55 24 22 50 12 76 25 88 58 66 72 31 69Z" fill="#e7e2d7" stroke="#bdcbd0" stroke-width="3"/><circle cx="37" cy="42" r="4" fill="#fff"/><circle cx="63" cy="53" r="5" fill="#c4c4be"/><path d="M24 22 48 37 76 25" fill="none" stroke="#fff" stroke-width="3"/></svg>`;}
+ const color=item.color||"#8ed6e8";return `<svg viewBox="0 0 100 90"><path d="M35 8h30v12l9 9v48q0 6-7 6H33q-7 0-7-6V29l9-9z" fill="#dff7fb" fill-opacity=".16" stroke="#d9f2f6" stroke-width="3"/><path d="M29 46h42v30q0 4-5 4H34q-5 0-5-4z" fill="${color}" fill-opacity=".75"/><path d="M35 8h30v10H35z" fill="#b9cbd4" stroke="#e5f4f7" stroke-width="2"/><path d="M36 33v36" stroke="#fff" stroke-width="3" opacity=".4"/></svg>`;
+}
 function toolSVG(id){
  const common='fill="none" stroke="#d9edf2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
  const shapes={
@@ -406,6 +521,7 @@ function toolSVG(id){
   stand:`<path ${common} d="M20 78 L80 78 M50 78 L50 10 M50 25 L78 25 M68 25 L68 45"/>`,
   balance:`<path ${common} d="M20 70 L80 70 L70 48 L30 48 Z M50 48 L50 25 M30 25 L70 25"/>`,
   thermometer:`<path ${common} d="M45 15 L45 65 A12 12 0 1 0 65 65 L65 15 A10 10 0 0 0 45 15Z"/><path d="M55 32 L55 70" stroke="#f08b82" stroke-width="5"/>`,
+  thermo:`<path ${common} d="M45 15 L45 65 A12 12 0 1 0 65 65 L65 15 A10 10 0 0 0 45 15Z"/><path d="M55 32 L55 70" stroke="#f08b82" stroke-width="5"/>`,
   phmeter:`<rect x="27" y="12" width="46" height="48" rx="7" fill="#203d54" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M50 60 L50 82 M38 25 L62 25"/>`,
   hotplate:`<rect x="15" y="52" width="70" height="20" rx="5" fill="#526f80" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M25 47 Q50 28 75 47"/>`,
   burner:`<path ${common} d="M50 75 L50 45 M30 78 L70 78"/><path d="M50 50 C20 30 55 15 50 3 C82 28 75 45 50 50Z" fill="#f3a45b"/>`,
@@ -413,7 +529,17 @@ function toolSVG(id){
   burette:`<path ${common} d="M42 8 L58 8 L58 72 L50 85 L42 72 Z M40 50 L60 50 M50 72 L70 72"/>`,
   spatula:`<path ${common} d="M50 18 L50 78 M35 15 Q50 4 65 15 L60 30 L40 30 Z"/>`,
   washBottle:`<path ${common} d="M30 30 L70 30 L75 78 L25 78 Z M45 30 L45 18 L78 18 L86 25"/>`,
-  tongs:`<path ${common} d="M25 15 L68 75 M75 15 L32 75 M25 15 L15 28 M75 15 L85 28"/>`
+  tongs:`<path ${common} d="M25 15 L68 75 M75 15 L32 75 M25 15 L15 28 M75 15 L85 28"/>`,
+  stopper:`<path d="M34 18h32v18H34zM40 36h20v35H40z" fill="#9d8067" stroke="#e3d0b8" stroke-width="3"/>`,
+  clamp:`<path ${common} d="M20 20h60v15H20zM50 35v45M35 80h30M28 18l-8-8M72 18l8-8"/>`,
+  filterPaper:`<path d="M15 12h70L55 45v37H45V45z" fill="#e8e2cf" stroke="#eaf5f5" stroke-width="3"/><path d="M23 18h54L50 40z" fill="#c9c1aa"/>`,
+  watchGlassTool:`<path d="M10 48Q50 15 90 48Q50 81 10 48Z" fill="#bdebf4" fill-opacity=".25" stroke="#e9fbff" stroke-width="3"/>`,
+  spiritLamp:`<path ${common} d="M30 42h40l8 38H22zM42 42V20h16v22"/><path d="M50 20C35 4 65 4 50 20Z" fill="#ffb45c"/>`,
+  magneticStirrer:`<rect x="16" y="55" width="68" height="24" rx="6" fill="#627e8e" stroke="#e7f5f8" stroke-width="3"/><circle cx="50" cy="66" r="8" fill="#a6e6df"/>`,
+  conductivity:`<rect x="24" y="10" width="52" height="42" rx="6" fill="#203d54" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M50 52v32M40 84h20M34 23h32"/>`,
+  pressureMeter:`<circle cx="50" cy="38" r="27" fill="#203d54" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M50 38l15-12M50 65v18"/>`,
+  timer:`<circle cx="50" cy="52" r="29" fill="#203d54" stroke="#d9edf2" stroke-width="3"/><path ${common} d="M50 52V32M50 52l14 8M42 12h16"/>`,
+  iceBath:`<path d="M50 10v80M16 30l68 40M16 70l68-40" stroke="#b9f1ff" stroke-width="7" stroke-linecap="round"/><path d="M50 10l-9 12m9-12 9 12M50 90l-9-12m9 12 9-12" stroke="#e8fbff" stroke-width="3"/>`
  };
  return `<svg class="tool-svg" viewBox="0 0 100 100" aria-hidden="true">${shapes[id]||`<circle cx="50" cy="50" r="30" ${common}/>`}</svg>`;
 }
@@ -430,17 +556,27 @@ function render(){
    const aqueousVol=o.contents.filter(c=>c.id!=="oil").reduce((a,c)=>a+c.volume,0);
    const oilHeight=(oilVol+aqueousVol)>0?h*oilVol/(oilVol+aqueousVol):0;
    const waterHeight=h-oilHeight;
-   visual=`<div class="glass ${o.shape}"><div class="liquid" style="height:${h}%;background:${liquidColor(o)}"></div>${oilVol>0&&aqueousVol>0?`<div class="oil-layer" style="height:${oilHeight}%;bottom:${waterHeight}%"></div>`:""}${o.solids.some(s=>!s.dissolved)?`<div class="solid-particles">${Array.from({length:Math.min(18,o.solids.filter(s=>!s.dissolved).length*3)},()=>'<i></i>').join("")}</div>`:""}${o.bubbles?'<div class="reaction-bubbles"><i></i><i></i><i></i><i></i><i></i></div>':""}</div>`;
-   if(o.funnel)visual+=`<div class="attached-funnel"><svg viewBox="0 0 100 70"><path d="M8 5 Q50 13 92 5 L58 42 L55 65 L45 65 L42 42 Z" fill="#b9e8ef66" stroke="#e0fbff" stroke-width="3"/><path d="M16 10 L84 10" stroke="#fff" stroke-width="2"/></svg></div>`;
+   const vesselScale=clamp(Math.pow((o.capacity||250)/250,.16),.72,1.28);
+   visual=`<div class="glass ${o.shape}" style="transform:scale(${vesselScale});transform-origin:bottom center"><div class="liquid" style="height:${h}%;background:${liquidColor(o)}"></div>${oilVol>0&&aqueousVol>0?`<div class="oil-layer" style="height:${oilHeight}%;bottom:${waterHeight}%"></div>`:""}${o.solids.some(s=>!s.dissolved)?`<div class="solid-particles">${Array.from({length:Math.min(18,o.solids.filter(s=>!s.dissolved).length*3)},(_,i)=>`<i style="background:${o.solids.find(s=>!s.dissolved)?.id==="copperHydroxidePrecip"?"#4b9fd0":o.solids.find(s=>!s.dissolved)?.id==="calciumCarbonatePrecip"?"#f1f0e9":"#e8e4d8"}"></i>`).join("")}</div>`:""}${o.bubbles?'<div class="reaction-bubbles"><i></i><i></i><i></i><i></i><i></i></div>':""}</div>`;
+   if(o.filterAssembly)visual+=`<div class="attached-filter"><svg viewBox="0 0 100 70"><path d="M8 5 Q50 13 92 5 L58 42 L55 65 L45 65 L42 42 Z" fill="#b9e8ef66" stroke="#e0fbff" stroke-width="3"/><path d="M17 10 L83 10 L50 40 Z" fill="#f6f3e8" stroke="#ffffff" stroke-width="2"/><path d="M23 14 L77 14 L50 36 Z" fill="#d8d0b9" opacity=".7"/></svg></div>`;
+   else if(o.funnel)visual+=`<div class="attached-funnel"><svg viewBox="0 0 100 70"><path d="M8 5 Q50 13 92 5 L58 42 L55 65 L45 65 L42 42 Z" fill="#b9e8ef66" stroke="#e0fbff" stroke-width="3"/><path d="M16 10 L84 10" stroke="#fff" stroke-width="2"/></svg></div>`;
   }else if(o.kind==="reagent"){
    const h=clamp(o.volume/(o.stock||250)*75,0,75);
    visual=`${o.open?"":'<div class="cap"></div>'}<div class="glass jar"><div class="liquid" style="height:${h}%;background:${o.material.color}"></div></div>`;
    }else if(o.kind==="solid"){
    visual=`<div class="tool-icon"><svg class="tool-svg" viewBox="0 0 100 100"><path d="M18 68 L30 28 L63 18 L82 48 L68 78 L35 82 Z" fill="#e6e1d6" stroke="#b9c9cf" stroke-width="3"/><path d="M30 30 L50 40 L63 18 M50 40 L68 78" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></svg></div>`;
   }else visual=`<div class="tool-icon">${toolSVG(o.baseId)}</div>`;
+  if(o.kind==="vessel"&&o.clamped)visual+=`<div style="position:absolute;right:4px;top:22px;width:22px;height:9px;background:#b8c8d2;border:2px solid #e8f4f8;border-radius:3px;z-index:7"></div>`;
+  if(o.kind==="vessel"&&o.covered)visual+=`<div style="position:absolute;top:-8px;width:76px;height:9px;border:2px solid #e5f8ff;border-radius:50%;background:#c9f4ff44;z-index:7"></div>`;
+  if(o.kind==="vessel"&&o.phProbe){const ph=estimatePH(o);visual+=`<div class="attached-meter"><small>pH</small>${formatPH(ph)}</div>`;}
+  if(o.kind==="vessel"&&o.tempProbe)visual+=`<div class="attached-temp">${o.temp.toFixed(1)}°C</div>`;
   if(o.kind==="tool"&&o.baseId==="stand")visual+=`<div class="stand-support"></div>`;
-  if(o.kind==="tool"&&o.supported)visual+=`<div class="stand-support"></div>`;
-  const sub=o.kind==="vessel"?`${total(o).toFixed(1)} / ${o.capacity} mL`:o.kind==="reagent"?`${o.volume.toFixed(1)} mL`:"";
+  if((o.kind==="tool"||o.kind==="vessel")&&o.supported)visual+=`<div class="stand-support"></div>`;
+  if(o.kind==="tool"&&o.baseId==="phmeter"&&o.attachedTo){const v=getObj(o.attachedTo);visual=`<div class="tool-icon"><div class="tool-screen">${v?formatPH(estimatePH(v))+" pH":"--"}</div></div>`;}
+  if(o.kind==="tool"&&(o.baseId==="thermo"||o.baseId==="thermometer")&&o.attachedTo){const v=getObj(o.attachedTo);visual=`<div class="tool-icon"><div class="tool-screen">${v?v.temp.toFixed(1)+"°C":"--"}</div></div>`;}
+  if(o.kind==="tool"&&o.baseId==="conductivity"&&o.attachedTo){const v=getObj(o.attachedTo);visual=`<div class="tool-icon"><div class="tool-screen">${v?estimateConductivity(v).toFixed(0)+" µS":"--"}</div></div>`;}
+  if(o.kind==="tool"&&o.baseId==="pressureMeter"&&o.attachedTo){const v=getObj(o.attachedTo);visual=`<div class="tool-icon"><div class="tool-screen">${v?estimatePressure(v).toFixed(2)+" atm":"--"}</div></div>`;}
+  const sub=o.kind==="vessel"?`${total(o).toFixed(1)} / ${o.capacity} mL`:o.kind==="reagent"?`${o.volume.toFixed(1)} mL`:o.baseId==="washBottle"?`${o.reservoir} mL`:o.attachedTo?"متصل":"";
   el.innerHTML=visual+`<div class="obj-name">${o.name}</div><div class="obj-sub">${sub}</div>`;
   el.addEventListener("pointerdown",startDrag);
   el.addEventListener("click",e=>{e.stopPropagation();selected=o.uid;render()});
@@ -449,25 +585,25 @@ function render(){
  updateStats();details();updateSceneControls();
 }
 function updateSceneControls(){
- const o=getObj(selected),capBtn=$("capBtn"),emptyBtn=$("emptyBtn"),deleteBtn=$("deleteBtn"),hint=$("controlHint");
+ const o=getObj(selected),capBtn=$("capBtn"),emptyBtn=$("emptyBtn"),deleteBtn=$("deleteBtn"),detachBtn=$("detachBtn"),hint=$("controlHint");
  capBtn.disabled=!o||o.kind!=="reagent";
  capBtn.textContent=o&&o.kind==="reagent"?(o.open?"🔒 بستن درپوش":"🔓 باز کردن درپوش"):"🔓 باز کردن درپوش";
  emptyBtn.disabled=!o||o.kind!=="vessel"||(!o.contents.length&&!o.solids.length);
- deleteBtn.disabled=!o;
+ deleteBtn.disabled=!o;detachBtn.disabled=!o||!(o.kind==="vessel"&&(o.funnel||o.filterAssembly||o.phProbe||o.tempProbe||o.stoppered)||o.kind==="tool"&&o.attachedTo);
  if(!o)hint.textContent="ابتدا یک بطری یا ظرف را انتخاب کن تا دکمه‌های مربوط به آن فعال شوند.";
  else if(o.kind==="reagent")hint.textContent="بطری انتخاب‌شده: با دکمهٔ اول درپوش را باز یا بسته کن؛ برای حذف بطری از دکمهٔ حذف استفاده کن.";
- else if(o.kind==="vessel")hint.textContent="ظرف انتخاب‌شده: می‌توانی محتویاتش را تخلیه کنی یا خود ظرف را حذف کنی.";
+ else if(o.kind==="vessel")hint.textContent="ظرف انتخاب‌شده: برای صاف‌کردن، ظرف مبدأ را روی این ظرفِ دارای قیف و کاغذ صافی بکش؛ مایع عبور می‌کند و جامد ته‌نشین‌شده در ظرف مبدأ می‌ماند. دکمه پایین اتصال ابزار را برمی‌دارد.";
  else hint.textContent="یک ابزار انتخاب شده است؛ برای برداشتن آن از میز، دکمهٔ حذف را بزن.";
 }
 function deleteObject(uidToDelete){
  const o=getObj(uidToDelete);if(!o)return;
- objects=objects.filter(x=>x.uid!==uidToDelete);if(selected===uidToDelete)selected=null;
+ objects=objects.filter(x=>x.uid!==uidToDelete);if(o.kind==="vessel")objects.filter(t=>t.kind==="tool"&&t.attachedTo===uidToDelete).forEach(t=>t.attachedTo=null);if(o.kind==="tool"&&o.attachedTo){const v=getObj(o.attachedTo);if(v){if(o.baseId==="phmeter")v.phProbe=false;if(o.baseId==="thermo"||o.baseId==="thermometer")v.tempProbe=false;}}if(selected===uidToDelete)selected=null;
  render();log(o.name+" از میز حذف شد.");toast(o.name+" حذف شد.");
 }
 function emptyVessel(v){
  if(!v||v.kind!=="vessel")return;
  if(!v.contents.length&&!v.solids.length){toast("این ظرف از قبل خالی است.");return;}
- v.contents=[];v.solids=[];v.mixed=false;v.bubbles=false;v.layers=false;v.filtered=false;v.indicatorResult=null;v.reactionResults=[];v.volumeAdjustment=0;
+ v.contents=[];v.solids=[];v.mixed=false;v.bubbles=false;v.layers=false;v.filtered=false;v.filterResidue=[];v.indicatorResult=null;v.reactionResults=[];v.productLedger=[];v.gasMol=0;v.releasedGasMol=0;v.volumeAdjustment=0;v.phProbe=false;v.tempProbe=false;v.funnel=false;v.filterAssembly=false;v.stoppered=false;v.phaseState=null;objects.filter(t=>t.kind==="tool"&&t.attachedTo===v.uid).forEach(t=>t.attachedTo=null);
  render();log("محتویات "+v.name+" تخلیه شد.");toast("ظرف خالی شد.");
 }
 function updateStats(){
@@ -480,7 +616,7 @@ function details(){
  if(!o){$("details").innerHTML='<div class="empty">یک وسیله را انتخاب کن.</div>';return}
  let html=`<div class="box"><b>${o.name}</b><p>${o.kind==="vessel"?"ظرف آزمایشگاهی":o.kind==="reagent"?"بطری محلول":"ابزار آزمایشگاهی"}<br>${o.material?.formula||getItem(o.baseId)?.formula||""}<br>${o.material?.desc||getItem(o.baseId)?.desc||""}</p></div>`;
  if(o.kind==="vessel"){
-  html+=`<div class="box"><b>محتویات</b><p>${o.contents.length?o.contents.map(c=>`${c.name}: ${c.volume.toFixed(1)} mL`).join("<br>"):"ظرف خالی است"}<br>جامدها: ${o.solids.map(s=>s.name+" "+s.mass+"g").join("، ")||"ندارد"}<br>حجم: ${total(o).toFixed(1)} / ${o.capacity} mL<br>دما: ${o.temp}°C<br>وضعیت: ${o.mixed?"هم‌خورده":"هم‌نخورده"}<br>${o.funnel?"قیف نصب‌شده":""}<br>${o.volumeAdjustment<0?"کاهش حجم اختلاط: "+Math.abs(o.volumeAdjustment).toFixed(2)+" mL":""}</p></div>`;
+  html+=`<div class="box"><b>محتویات</b><p>${o.contents.length?o.contents.map(c=>`${c.name}: ${c.volume.toFixed(1)} mL`).join("<br>"):"ظرف خالی است"}<br>جامدها: ${o.solids.map(s=>s.name+" "+s.mass+"g").join("، ")||"ندارد"}<br>حجم: ${total(o).toFixed(1)} / ${o.capacity} mL<br>دما: ${o.temp}°C<br>فاز: ${o.phaseState|| (o.temp>=100?"مایع/بخار":"مایع")}<br>وضعیت: ${o.mixed?"هم‌خورده":"هم‌نخورده"}<br>${o.funnel?"قیف نصب‌شده":""}${o.filterAssembly?"قیف و کاغذ صافی نصب‌شده":""}${o.filterResidue?.length?"<br>باقی‌مانده روی صافی: "+o.filterResidue.map(x=>x.name).join("، "):""}${o.stoppered?"ظرف دربسته":""}${o.covered?"شیشه ساعت روی ظرف":""}${o.clamped?"با گیره محکم شده":""}${o.filtered?"جامد ته‌نشین‌شده پس از صاف‌کردن در این ظرف باقی مانده":""}${o.phProbe?"pH متر متصل: "+formatPH(estimatePH(o)):""}${o.tempProbe?"دماسنج متصل: "+o.temp.toFixed(1)+"°C":""}${o.gasMol?"گاز تولیدشده: "+o.gasMol.toFixed(4)+" mol":""}${o.productLedger?.length?"<br>محصولات ثبت‌شده: "+o.productLedger.map(p=>p.name+" ("+p.moles.toFixed(4)+" mol)").join("، "):""}<br>${o.volumeAdjustment<0?"کاهش حجم اختلاط: "+Math.abs(o.volumeAdjustment).toFixed(2)+" mL":""}</p></div>`;
  }else if(o.kind==="reagent"){
   html+=`<div class="box"><b>موجودی بطری</b><p>${o.volume.toFixed(1)} از ${o.stock} mL<br>درپوش: ${o.open?"باز":"بسته"}</p></div>`;
  }else html+=`<div class="box"><p>${getItem(o.baseId)?.desc||""}</p></div>`;
@@ -494,7 +630,7 @@ function showStatus(o){
  let html=`<div class="box"><b>${o.mixed?"🟢 مخلوط‌شده":"🟡 "+(n>1?"هم‌نخورده":"در انتظار ماده دیگر")}</b><p>${status}</p></div>`;
  if(o.mixed){
   if(o.reactionResults?.length){
-   for(const r of o.reactionResults){html+=`<div class="box sample-reaction"><b>${r.title}</b><p>${r.text}</p>${r.equation?`<p><b>معادله:</b> ${r.equation}</p>`:""}</div>`;}
+   for(const r of o.reactionResults){html+=`<div class="box sample-reaction"><b>${r.title}</b><p>${r.text}</p>${r.equation?`<p><b>معادله:</b> ${r.equation}</p>`:""}${r.products?`<p><b>محصولات:</b> ${r.products}</p>`:""}${r.limiting?`<p><b>ماده محدودکننده:</b> ${r.limiting}</p>`:""}${r.massBalance?`<p><b>تراز جرم واکنش:</b> ${r.massBalance.reactants_g.toFixed(3)} g واکنش‌دهنده ← ${r.massBalance.products_g.toFixed(3)} g محصول؛ اختلاف محاسباتی ${r.massBalance.difference_g.toFixed(4)} g</p>`:""}${r.scope?`<p class="muted small">محدوده اعتبار: ${r.scope}</p>`:""}</div>`;}
   }else{
    html+='<div class="box"><b>نتیجهٔ شبیه‌سازی</b><p>این ترکیب در حال حاضر قانون واکنش تعریف‌شده‌ای در مدل ندارد؛ بنابراین نباید برای آن تغییر شیمیایی ساختگی نمایش داده شود.</p></div>';
   }
@@ -509,6 +645,7 @@ function showStatus(o){
 }
 function startDrag(e){
  if(e.button!==0)return;
+ const moving=getObj(e.currentTarget.dataset.uid);if(moving&&moving.kind==="vessel"&&moving.temp>=40&&!moving.handled){toast("ظرف داغ است؛ ابتدا با انبر آن را بگیر.");return;}
  e.preventDefault();e.stopPropagation();
  const el=e.currentTarget,o=getObj(el.dataset.uid);selected=o.uid;
  drag={id:o.uid,startX:e.clientX,startY:e.clientY,origX:o.x,origBottom:Number.isFinite(o.bottom)?o.bottom:91,moved:false,pointer:e.pointerId};
@@ -541,8 +678,12 @@ function endDrag(e){
  render();if(moved&&source&&target)interact(source,target);
 }
 function interact(source,target){
+ if(source.baseId==="filter"&&target.kind==="vessel"){target.filterAssembly=true;target.funnel=false;selected=target.uid;render();toast("قیف و کاغذ صافی روی ظرف مقصد نصب شد.");log("سامانه صاف‌کردن روی "+target.name+" نصب شد.");return;}
+ if(source.baseId==="spatula"&&target.kind==="vessel"){source.attachedTo=target.uid;selected=target.uid;render();toast("کاردک آماده افزودن جامد به این ظرف است؛ حالا جامد را روی کاردک بکش.");return;}
+ if(source.kind==="solid"&&target.kind==="tool"&&target.baseId==="spatula"&&target.attachedTo){const vessel=getObj(target.attachedTo);if(vessel){addSolidTo(source,vessel);return;}}
+ if(source.baseId==="filterPaper"&&target.kind==="vessel"){if(!target.funnel&&!target.filterAssembly){toast("ابتدا قیف را روی ظرف نصب کن.");return;}target.filterAssembly=true;selected=target.uid;render();toast("کاغذ صافی نصب شد.");return;}
  if(source.baseId==="funnel"&&target.kind==="vessel"){target.funnel=true;selected=target.uid;render();toast("قیف روی دهانه ظرف نصب شد.");log("قیف روی "+target.name+" قرار گرفت.");return;}
- if(source.baseId==="stand"&&target.kind==="tool"){
+ if(source.baseId==="stand"&&(target.kind==="tool"||target.kind==="vessel")){
   target.supported=true;target.standMounted=true;selected=target.uid;render();toast(target.name+" روی پایه نصب شد.");log(target.name+" روی پایه نصب شد.");return;
  }
  if(target.kind==="tool"&&source.kind==="vessel"){
@@ -550,6 +691,8 @@ function interact(source,target){
  }
  if(target.kind==="reagent"&&source.kind==="tool"&&(source.baseId==="pipette"||source.baseId==="dropper")){target.precisionTool=source.baseId;toast("ابزار اندازه‌گیری حجم به بطری متصل شد.");return;}
  if(target.kind!=="vessel"){toast("برای این عملیات، وسیله را روی یک ظرف آزمایشگاهی قرار بده.");return;}
+ if(source.kind==="tool"&&["phmeter","thermo","conductivity","pressureMeter"].includes(source.baseId)){source.attachedTo=target.uid;if(source.baseId==="phmeter")target.phProbe=true;if(source.baseId==="thermo")target.tempProbe=true;selected=target.uid;render();log(source.name+" به "+target.name+" متصل شد.");toast("ابزار متصل شد؛ نمایشگر با تغییر نمونه به‌روز می‌شود.");return;}
+ if(source.kind==="tool"&&source.baseId==="stopper"){target.stoppered=!target.stoppered;selected=target.uid;render();toast(target.stoppered?"ظرف دربسته شد.":"درپوش ظرف برداشته شد.");return;}
  if(source.kind==="reagent"){transfer(source,target,"reagent");return;}
  if(source.kind==="vessel"){transfer(source,target,"vessel");return;}
  if(source.kind==="tool"){useTool(source,target);return;}
@@ -557,7 +700,7 @@ function interact(source,target){
 }
 function transfer(source,target,sourceType){
  if(sourceType==="reagent"&&!source.open){toast("درپوش بطری بسته است؛ ابتدا آن را باز کن.");return;}
- if(sourceType==="vessel"&&!target.funnel){toast("برای انتقال از یک ظرف به ظرف دیگر، ابتدا قیف را روی ظرف مقصد نصب کن.");return;}
+ if(sourceType==="vessel"&&!target.funnel&&!target.filterAssembly){toast("برای انتقال بین دو ظرف، قیف یا قیفِ دارای کاغذ صافی را روی ظرف مقصد نصب کن.");return;}
  if(source.uid===target.uid)return;
  const available=sourceType==="reagent"?source.volume:total(source);
  if(available<=0){toast("ماده‌ای برای انتقال وجود ندارد.");return;}
@@ -587,13 +730,23 @@ function transfer(source,target,sourceType){
    for(const c of source.contents){
     if(remaining<=0)break;
     const take=Math.min(c.volume,remaining);
-    if(take>0){target.contents.push({...c,volume:take});c.volume-=take;remaining-=take;}
+    if(take>0){const originalVolume=c.volume;const moved={...c,volume:take};if(Number.isFinite(c.moles)){moved.moles=c.moles*(take/originalVolume);c.moles-=moved.moles;}target.contents.push(moved);c.volume-=take;remaining-=take;}
    }
    source.contents=source.contents.filter(c=>c.volume>0.0001);
+   const movedFraction=available>0?Math.min(1,n/available):0;source.productLedger=source.productLedger||[];target.productLedger=target.productLedger||[];
+   for(const product of source.productLedger){if(product.phase==="گاز")continue;const movedMoles=(product.moles||0)*movedFraction;if(movedMoles>0){target.productLedger.push({...product,moles:movedMoles,mass:(product.mass||0)*movedFraction});product.moles=(product.moles||0)-movedMoles;product.mass=(product.mass||0)*(1-movedFraction);}}
+   source.productLedger=source.productLedger.filter(p=>(p.moles||0)>1e-10);
    source.volumeAdjustment=0;
-   // جامدات همراه مایع منتقل نمی‌شوند؛ فقط مایع از قیف عبور می‌کند.
+   if(!target.filterAssembly){
+    const fraction=available>0?Math.min(1,n/available):0;
+    for(const solid of [...source.solids]){const take=solid.mass*fraction;if(take>0){target.solids.push({...solid,mass:take});solid.mass-=take;}}
+    source.solids=source.solids.filter(s=>s.mass>0.0001);
+   }
+   // در فیلتراسیون جامدات نامحلول روی صافی باقی می‌مانند.
+   if(target.filterAssembly&&source.contents.every(c=>c.volume<=0.0001)){source.filtered=true;log("صاف‌کردن کامل شد: فاز مایع از قیف و کاغذ صافی عبور کرد؛ جامدهای ته‌نشین‌شده در بشر مبدأ باقی ماندند.");}
+   source.mixed=false;
   }
-  target.mixed=false;target.bubbles=false;target.layers=false;target.indicatorResult=null;target.reactionResults=[];target.volumeAdjustment=0;
+  target.mixed=false;target.bubbles=false;target.phProbe=!!target.phProbe;target.layers=false;target.indicatorResult=null;target.reactionResults=[];target.volumeAdjustment=0;
   closeModal();selected=target.uid;render();
   log(n+" میلی‌لیتر از "+source.name+" به "+target.name+" منتقل شد.");
   toast("انتقال انجام شد.");
@@ -602,19 +755,30 @@ function transfer(source,target,sourceType){
 function useTool(tool,target){
  switch(tool.baseId){
   case "rod":mixPrompt(target);break;
-  case "phmeter":measurePH(target);break;
-  case "thermo":measureTemp(target);break;
+  case "phmeter":tool.attachedTo=target.uid;target.phProbe=true;toast("pH متر متصل شد؛ نمایشگر روی میز مقدار زنده را نشان می‌دهد.");break;
+  case "thermo":case "thermometer":tool.attachedTo=target.uid;target.tempProbe=true;toast("دماسنج به ظرف متصل شد.");break;
   case "hotplate":heatPrompt(target);break;
   case "balance":measureMass(target);break;
-  case "filter":filterSample(target);break;
+  case "filter":target.filterAssembly=true;target.funnel=false;toast("قیف و کاغذ صافی روی ظرف مقصد نصب شد. حالا ظرف مبدأ را روی این ظرف بکش.");log("سامانه فیلتراسیون روی "+target.name+" نصب شد.");break;
   case "funnel":target.funnel=true;render();toast("قیف شیشه‌ای روی دهانه ظرف نصب شد.");log("قیف روی "+target.name+" نصب شد.");break;
    case "pipette":target.precisionTool="pipette";toast("پیپت آماده انتقال دقیق از این ظرف است.");log("پیپت روی "+target.name+" قرار گرفت.");break;
    case "dropper":target.precisionTool="dropper";toast("قطره‌چکان آماده انتقال قطره‌ای از این ظرف است.");log("قطره‌چکان روی "+target.name+" قرار گرفت.");break;
    case "burette":target.precisionTool="burette";toast("بورت روی ظرف نصب شد.");break;
    case "stand":target.supported=true;toast("پایه آماده نگهداری تجهیزات است؛ ابزار را روی پایه بکش.");break;
-   case "washBottle":target.contents.push({...reagents.find(x=>x.id==="water"),volume:10});render();toast("۱۰ میلی‌لیتر آب مقطر به ظرف اضافه شد.");break;
-   case "spatula":toast("کاردک برای برداشتن جامدات است؛ یک جامد را روی ظرف بکش.");break;
-  case "burner":toast("این وسیله فقط نمایشی است و شعله واقعی ندارد.");break;
+   case "washBottle":if(tool.reservoir<10){toast("آبفشان خالی است.");break;}tool.reservoir-=10;target.contents.push({...reagents.find(x=>x.id==="water"),volume:10});render();toast("۱۰ میلی‌لیتر آب مقطر برای شست‌وشو اضافه شد.");break;
+   case "spatula":tool.attachedTo=target.uid;toast("کاردک آماده برداشتن جامد است؛ جامد را روی کاردک بکش.");break;
+  case "watchGlassTool":target.covered=!target.covered;toast(target.covered?"شیشه ساعت روی ظرف قرار گرفت.":"شیشه ساعت برداشته شد.");break;
+  case "burner":case "spiritLamp":heatPrompt(target);break;
+  case "tongs":if(target.temp<40){toast("این ظرف داغ نیست؛ استفاده از انبر ضروری نیست.");break;}tool.heldVessel=target.uid;target.handled=true;toast("ظرف داغ با انبر گرفته شد؛ اکنون می‌توانی آن را جابه‌جا کنی.");log("انبر برای جابه‌جایی ظرف داغ استفاده شد.");break;
+  case "mortar":if(!target.solids.length){toast("جامدی برای خردکردن وجود ندارد.");break;}target.solids.forEach(s=>{s.grainSize="fine";});log("جامدهای ظرف با هاون خرد شدند.");toast("اندازه ذرات جامد کاهش یافت.");break;
+  case "magneticStirrer":if(!target.contents.length&&!target.solids.length){toast("ظرف خالی است.");break;}target.mixed=true;chemistry(target);toast("همزن مغناطیسی نمونه را مخلوط کرد.");break;
+  case "conductivity":tool.attachedTo=target.uid;toast("رسانایی‌سنج متصل شد.");break;
+  case "pressureMeter":tool.attachedTo=target.uid;toast("فشارسنج متصل شد.");break;
+  case "clamp":if(!target.supported){toast("ابتدا ظرف یا ابزار را روی پایه نصب کن.");break;}target.clamped=true;toast("گیره محکم شد.");break;
+  case "filterPaper":if(!target.funnel){toast("ابتدا قیف را روی ظرف مقصد نصب کن.");break;}target.filterAssembly=true;toast("کاغذ صافی نصب شد.");break;
+  case "stopper":target.stoppered=!target.stoppered;toast(target.stoppered?"ظرف دربسته شد.":"ظرف باز شد.");break;
+  case "iceBath":coolPrompt(target);break;
+  case "timer":modal("زمان‌سنج",'<div class="result" id="timerRead">00:00</div><p>برای ثبت زمان آزمایش از دکمه شروع استفاده کن.</p>','<button id="timerStart" class="primary">شروع ۶۰ ثانیه</button><button id="timerClose">بستن</button>');let t0;$("timerStart").onclick=()=>{t0=Date.now();$("timerRead").textContent="در حال اجرا";$("timerStart").disabled=true;setTimeout(()=>{if($('modalback').classList.contains('show')){$("timerRead").textContent="01:00";toast("زمان‌سنج به پایان رسید.");}},60000)};$("timerClose").onclick=closeModal;break;
   default:toast("ابزار روی ظرف قرار گرفت.");
  }
 }
@@ -624,7 +788,7 @@ function mixPrompt(v){
  modal("هم‌زدن نمونه",`
   <p>آیا می‌خواهی محتویات <b>${v.name}</b> را با میله شیشه‌ای هم بزنی؟</p>
   <div class="box"><b>محتویات ظرف</b><p>${v.contents.map(c=>c.name+" ("+c.volume+" mL)").join("<br>")||"بدون مایع"}<br>${v.solids.map(s=>s.name+" ("+s.mass+" g)").join("<br>")}</p></div>
-  <p>پس از تأیید، وضعیت نمونه به «هم‌خورده» تغییر می‌کند. نتیجه‌ها همچنان مدل آموزشی هستند.</p>`,
+  <p>پس از تأیید، موتور واکنش‌های ثبت‌شده را اجرا می‌کند. ترکیب‌های ناشناخته محصول ساختگی تولید نمی‌کنند.</p>`,
   '<button id="cancel">نه</button><button class="primary" id="confirm">بله، هم بزن</button>');
  $("cancel").onclick=closeModal;
  $("confirm").onclick=()=>{
@@ -632,138 +796,317 @@ function mixPrompt(v){
   log(v.name+" هم زده شد.");toast("نمونه هم زده شد.");
  };
 }
-function chemistry(v){
- const ids=v.contents.map(c=>c.id);
- v.bubbles=false;v.layers=false;v.indicatorResult=null;v.reactionResults=[];
- // Liquid-liquid phase behavior: vegetable oil and water are immiscible; oil is less dense and forms the upper layer.
- const oil=ids.includes("oil"),water=ids.includes("water");
- v.layers=oil&&water;
- if(v.layers)v.reactionResults.push({title:"جدایش فازی آب و روغن",text:"دو فاز مایع جدا تشکیل شده‌اند. روغن با چگالی کمتر در لایهٔ بالایی قرار می‌گیرد؛ هم‌زدن فقط قطره‌های موقت ایجاد می‌کند و آن‌ها به‌مرور دوباره جدا می‌شوند."});
- // Iodine-starch complex: the characteristic deep blue/blue-black color appears only when both are present.
- if(ids.includes("iodine")&&ids.includes("starch")){
-  v.indicatorResult="آبی-سیاه";
-  v.reactionResults.push({title:"آزمون ید و نشاسته مثبت است",text:"کمپلکس ید-نشاسته تشکیل شده و رنگ آبی تیره تا آبی-سیاه دیده می‌شود."});
- }
- // Stoichiometric acid + bicarbonate model. Acid amount is estimated from solution molarity; solid NaHCO3 from mass.
- const acidIds=["vinegar","acetic","citric","lemon","hcl"];
- let acidMol=0;
+/* CHEMLAB v3.1 — curated chemistry engine
+   Reactions are explicit, condition-scoped rules. Unknown combinations never
+   generate guessed products. Amounts are tracked in mol, mL and g. */
+const CHEMLAB_V3 = {
+ version: "3.1.0",
+ mode: "curated",
+ constants: { R: 0.082057, molarMass: { NaHCO3:84.0066, CO2:44.0095, CaCO3:100.0869, HCl:36.4609 } },
+ rules: [
+  { id:"acid_bicarbonate_acetic", title:"واکنش اسید استیک با بی‌کربنات", acids:["vinegar","acetic"], equation:"CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑", acidEq:1, bicarbonateEq:1, products:"استات سدیم، آب و کربن‌دی‌اکسید", scope:"مدل استوکیومتری محلول‌های تعریف‌شده؛ بدون محاسبه تعادل و سرعت واکنش." },
+  { id:"acid_bicarbonate_hcl", title:"واکنش اسید کلریدریک با بی‌کربنات", acids:["hcl"], equation:"HCl + NaHCO₃ → NaCl + H₂O + CO₂↑", acidEq:1, bicarbonateEq:1, products:"سدیم کلرید، آب و کربن‌دی‌اکسید", scope:"مدل استوکیومتری محلول رقیق تعریف‌شده." },
+  { id:"acid_bicarbonate_citric", title:"واکنش کامل اسید سیتریک با بی‌کربنات", acids:["citric"], equation:"C₆H₈O₇ + 3NaHCO₃ → Na₃C₆H₅O₇ + 3H₂O + 3CO₂↑", acidEq:3, bicarbonateEq:1, products:"سدیم سیترات، آب و کربن‌دی‌اکسید", scope:"فرض خنثی‌سازی کامل سه پروتون؛ مراحل میانی و تعادل‌های اسید-باز مدل نشده‌اند." },
+  { id:"copper_hydroxide_precipitation", title:"رسوب هیدروکسید مس(II)", equation:"CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄", products:"رسوب هیدروکسید مس(II) و سدیم سولفات", scope:"محلول‌های رقیق تعریف‌شده؛ اثر کمپلکس‌سازی و تغییرات دقیق pH مدل نشده است." },
+  { id:"calcium_carbonate_precipitation", title:"رسوب کربنات کلسیم", equation:"CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl", products:"رسوب کربنات کلسیم و سدیم کلرید", scope:"محلول‌های رقیق تعریف‌شده." }
+ ]
+};
+function consumeLiquidMoles(v,id,moles){
+ let left=moles,consumed=0;
  for(const c of v.contents){
-  if(acidIds.includes(c.id)){
-   const equivalents=c.id==="citric"?3:1;
-   acidMol+=(c.concentration||0.1)*(c.volume/1000)*equivalents;
+  if(c.id!==id||left<=1e-12)continue;
+  const concentration=Number(c.concentration)||0;
+  if(concentration<=0)continue;
+  const available=(Number.isFinite(c.moles)?c.moles:concentration*c.volume/1000);
+  const take=Math.min(left,available);if(take<=0)continue;
+  c.moles=available-take;c.concentration=c.volume>0?c.moles/(c.volume/1000):0;
+  left-=take;consumed+=take;
+ }
+ return consumed;
+}
+function runAcidBicarbonate(v){
+ const acidDefs=[
+  {id:"vinegar",protons:1,title:"اسید استیک",equation:"CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑",product:"استات سدیم"},
+  {id:"acetic",protons:1,title:"اسید استیک",equation:"CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑",product:"استات سدیم"},
+  {id:"hcl",protons:1,title:"اسید کلریدریک",equation:"HCl + NaHCO₃ → NaCl + H₂O + CO₂↑",product:"سدیم کلرید"},
+  {id:"citric",protons:3,title:"اسید سیتریک",equation:"C₆H₈O₇ + 3NaHCO₃ → Na₃C₆H₅O₇ + 3H₂O + 3CO₂↑",product:"سدیم سیترات"}
+ ];
+ const acids=acidDefs.map(d=>({...d,moles:v.contents.filter(c=>c.id===d.id).reduce((a,c)=>a+(Number(c.concentration)||0)*c.volume/1000,0)})).filter(d=>d.moles>1e-12);
+ const totalAcidEq=acids.reduce((a,d)=>a+d.moles*d.protons,0);
+ const solutionBicarb=v.contents.filter(c=>c.id==="bicarb").reduce((a,c)=>a+(Number(c.concentration)||0)*c.volume/1000,0);
+ const solidBicarb=v.solids.filter(s=>s.id==="bicarbSolid").reduce((a,s)=>a+s.mass/84.0066,0);
+ const totalBase=solutionBicarb+solidBicarb;
+ if(totalAcidEq<=1e-10||totalBase<=1e-10)return null;
+ const reactedEq=Math.min(totalAcidEq,totalBase);
+ const fraction=reactedEq/totalAcidEq;
+ for(const acid of acids)consumeLiquidMoles(v,acid.id,acid.moles*fraction);
+ let baseLeft=reactedEq;
+ const fromSolution=Math.min(baseLeft,solutionBicarb);
+ consumeLiquidMoles(v,"bicarb",fromSolution);baseLeft-=fromSolution;
+ if(baseLeft>1e-12){
+  for(const solid of v.solids.filter(s=>s.id==="bicarbSolid")){
+   if(baseLeft<=1e-12)break;
+   const n=Math.min(baseLeft,solid.mass/84.0066);
+   solid.mass=Math.max(0,solid.mass-n*84.0066);baseLeft-=n;
   }
  }
- let bicarbonateMol=v.contents.filter(c=>c.id==="bicarb").reduce((a,c)=>a+(c.concentration||0.1)*(c.volume/1000),0);
- const solidBicarb=v.solids.filter(x=>x.id==="bicarbSolid").reduce((a,x)=>a+x.mass/84.0066,0);
- bicarbonateMol+=solidBicarb;
- if(acidMol>0&&bicarbonateMol>0){
-  const reacted=Math.min(acidMol,bicarbonateMol);
-  const co2g=reacted*44.0095;
-  const co2L=reacted*24.465; // ideal-gas estimate near 25 C, 1 atm
-  v.bubbles=reacted>0;
-  v.reactionResults.push({title:"واکنش اسید و بی‌کربنات",text:`مادهٔ محدودکننده: ${acidMol<bicarbonateMol?"اسید":"بی‌کربنات"}. مقدار نظری CO₂ حدود ${co2g.toFixed(3)} گرم (تقریباً ${co2L.toFixed(2)} لیتر گاز در ۲۵°C و ۱ اتمسفر) است. این مقدار نظری است؛ انحلال CO₂ و تعادل‌های محلول در این مدل ساده‌سازی شده‌اند.`,equation:"CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑"});
+ v.solids=v.solids.filter(s=>s.mass>1e-5);
+ const equations=[...new Set(acids.map(a=>a.equation))];
+ const products=[...new Set(acids.map(a=>a.product)),"آب","کربن‌دی‌اکسید"];
+ if(v.stoppered)v.gasMol=(v.gasMol||0)+reactedEq;else v.releasedGasMol=(v.releasedGasMol||0)+reactedEq;
+ v.productLedger=v.productLedger||[];
+ const acidMW={vinegar:60.052,acetic:60.052,hcl:36.4609,citric:192.124};const saltMW={vinegar:82.034,acetic:82.034,hcl:58.44,citric:258.07};
+ const reactantMass=acids.reduce((a,x)=>a+x.moles*fraction*acidMW[x.id],0)+reactedEq*84.0066;
+ const productSaltMass=acids.reduce((a,x)=>a+x.moles*fraction*saltMW[x.id],0);const productMass=productSaltMass+reactedEq*(18.015+44.0095);
+ const massBalance={reactants_g:reactantMass,products_g:productMass,difference_g:productMass-reactantMass};
+ acids.forEach(x=>{const n=x.moles*fraction;v.productLedger.push({name:x.product,formula:x.id==="hcl"?"NaCl":x.id==="citric"?"Na₃C₆H₅O₇":"CH₃COONa",moles:n,mass:n*saltMW[x.id],phase:"محلول"});});
+ v.productLedger.push({name:"آب تولیدشده",formula:"H₂O",moles:reactedEq,mass:reactedEq*18.015,phase:"مایع"},{name:"کربن‌دی‌اکسید",formula:"CO₂",moles:reactedEq,mass:reactedEq*44.0095,phase:"گاز"});
+ return {title:"واکنش اسیدهای تعریف‌شده با بی‌کربنات",massBalance,text:`مقدار واکنش‌یافته بر اساس ماده محدودکننده: ${reactedEq.toFixed(5)} mol معادل. مقدار نظری CO₂ برابر ${reactedEq.toFixed(5)} mol یا ${(reactedEq*44.0095).toFixed(3)} g است. این مقدار نظری است؛ انحلال CO₂ در مایع، سرعت واکنش، تعادل‌ها و انتقال گاز در این نسخه محاسبه نمی‌شوند.`,equation:equations.join(" ؛ "),products:products.join("، "),limiting:totalAcidEq<totalBase?"اسید":"بی‌کربنات",co2Mol:reactedEq,kind:"reaction",scope:"استوکیومتری اسیدهای محلول تعریف‌شده با بی‌کربنات؛ خنثی‌سازی کامل اسید سیتریک فرض شده است."};
+}
+function applyIndicatorChemistry(v,results){
+ const ids=new Set(v.contents.map(c=>c.id));
+ const active=["indicator","phenolphthalein","phenolRed"].filter(id=>ids.has(id));
+ if(!active.length)return;
+ const ph=estimatePH(v);
+ if(!Number.isFinite(ph)){
+  results.push({title:"شناساگر افزوده شد؛ pH قابل محاسبه نیست",text:"شناساگر در ظرف وجود دارد، اما برای محاسبه رنگ دقیق باید ترکیب محلول و غلظت اجزای آن در محدوده مدل pH باشد. ابتدا مواد را کامل مخلوط کن یا از pH متر استفاده کن.",kind:"indicator",scope:"رنگ‌سنجی نیازمند pH معتبر است."});
+  return;
  }
- // Dissolution: only water is treated as the solvent in this simplified solubility table.
- const waterML=v.contents.filter(c=>c.id==="water").reduce((a,c)=>a+c.volume,0);
- const limits={saltSolid:36,sugarSolid:200,bicarbSolid:9.6,citricSolid:147,copperSulfateSolid:32}; // g per 100 mL water, approximate near room temperature
+ const colors=[];
+ if(ids.has("indicator")){
+  let c=ph<3.5?"قرمز":ph<4.5?"نارنجی":ph<6.2?"زرد":ph<7.8?"سبز":ph<10.2?"آبی":"بنفش";
+  colors.push(c);
+  results.push({title:"تغییر رنگ شناساگر عمومی",text:`شناساگر عمومی در pH=${ph.toFixed(2)} به رنگ ${c} درآمد. این رنگ‌بندی بازه‌ای و آموزشی است؛ ترکیب دقیق شناساگرهای تجاری ممکن است متفاوت باشد.`,kind:"indicator",scope:"رنگ‌بندی تقریبی در دمای اتاق."});
+ }
+ if(ids.has("phenolphthalein")){
+  const c=ph<8.2?"بی‌رنگ":ph<10?"صورتی کم‌رنگ":"صورتی";
+  colors.push(c);
+  results.push({title:"آزمون فنل‌فتالئین",text:`در pH=${ph.toFixed(2)} فنل‌فتالئین ${c} است. بازه تغییر رنگ تقریبی آن ۸٫۲ تا ۱۰ است.`,kind:"indicator",scope:"مدل رنگ‌سنجی بر اساس بازه شناخته‌شده فنل‌فتالئین."});
+ }
+ if(ids.has("phenolRed")){
+  const c=ph<6.8?"زرد":ph<8.2?"نارنجی":"قرمز";
+  colors.push(c);
+  results.push({title:"آزمون فنول‌رد",text:`در pH=${ph.toFixed(2)} فنول‌رد ${c} دیده می‌شود؛ محدوده گذار آن در این مدل حدود ۶٫۸ تا ۸٫۲ است.`,kind:"indicator",scope:"رنگ‌بندی تقریبی."});
+ }
+ if(colors.length){
+  const priority=["بنفش","آبی","سبز","زرد","نارنجی","قرمز","صورتی","بی‌رنگ"];
+  v.indicatorResult=priority.find(c=>colors.includes(c))||colors[0];
+ }
+}
+function pairOutcome(a,b){
+ const water=new Set(["water","distilledWater2"]), acids=new Set(["vinegar","acetic","citric","lemon","hcl"]);
+ const neutralLiquids=new Set(["salt","sugar","ethanol","glycerin","red","blue","starch","iodine","hydrogenPeroxide","acetoneModel","copperSulfate","calciumChloride","sodiumCarbonate","ammonia","bicarb","naoh","sodiumHydroxideDilute","acetateBuffer"]);
+ const idA=a.id,idB=b.id;
+ if((idA==="oil"&&water.has(idB))||(idB==="oil"&&water.has(idA)))return {title:"دو فاز مایع نامخلوط",text:"روغن و آب در حالت عادی امتزاج‌پذیر نیستند و پس از سکون دو لایه می‌سازند؛ روغن به دلیل چگالی کمتر در بالا قرار می‌گیرد.",kind:"phase"};
+ if((idA==="ethanol"&&water.has(idB))||(idB==="ethanol"&&water.has(idA))||(idA==="glycerin"&&water.has(idB))||(idB==="glycerin"&&water.has(idA)))return {title:"اختلاط همگن",text:"این دو مایع با آب امتزاج‌پذیرند و یک فاز مایع تشکیل می‌دهند؛ واکنش شیمیایی جدیدی در شرایط معمول انتظار نمی‌رود.",kind:"mixture"};
+ if((acids.has(idA)&&neutralLiquids.has(idB))||(acids.has(idB)&&neutralLiquids.has(idA)))return {title:"بررسی اسید و ماده همراه",text:"این جفت در شرایط تعریف‌شده واکنش گازی یا رسوبی ثبت‌شده‌ای ندارد. بسته به یون‌ها ممکن است فقط تعادل اسید–باز یا اختلاط رخ دهد؛ محصول تازه‌ای بدون داده معتبر ساخته نمی‌شود.",kind:"equilibrium"};
+ if(water.has(idA)||water.has(idB)){
+  const other=idA=== "water"||idA==="distilledWater2"?b:a;
+  if(other.kind==="solid")return {title:"بررسی انحلال جامد در آب",text:other.solubility==="soluble"?`${other.name} در آب حل می‌شود و محلول یا محلول یونی تشکیل می‌دهد.`:other.solubility==="limited"?`${other.name} در آب سرد محدود حل می‌شود یا متورم می‌شود؛ رفتار دقیق به دما و زمان بستگی دارد.`:`${other.name} در آب نامحلول یا بسیار کم‌محلول است و به‌صورت جامد/سوسپانسیون باقی می‌ماند.`,kind:"solubility"};
+  if(other.kind==="reagent"&&!["indicator","phenolphthalein","phenolRed"].includes(other.id))return {title:"رقیق‌سازی یا اختلاط با آب",text:`${other.name} با آب مخلوط می‌شود. در این مدل، برای محلول‌های آبی غلظت پس از رقیق‌سازی از مقدار مولی و حجم کل محاسبه می‌شود؛ آب به‌تنهایی واکنش‌گر مصرف‌شونده نیست.`,kind:"dilution"};
+ }
+ if(a.kind==="solid"&&b.kind==="solid")return {title:"مخلوط جامد–جامد",text:"در دمای اتاق و بدون حلال یا انرژی/شرایط ویژه، این دو جامد صرفاً مخلوط فیزیکی تشکیل می‌دهند؛ واکنش شیمیایی قابل اتکایی برای این جفت در شرایط فعلی ثبت نشده است.",kind:"mixture"};
+ if(a.kind==="reagent"&&b.kind==="reagent")return {title:"اختلاط محلول‌ها؛ واکنش ثبت‌نشده",text:"دو محلول با هم مخلوط شدند. در داده‌های فعلی، تشکیل گاز، رسوب یا محصول جدید برای این جفت تأیید نشده است؛ بنابراین نتیجه به‌صورت اختلاط/تعادل محلول ثبت می‌شود، نه واکنش ساختگی.",kind:"mixture"};
+ return {title:"برهم‌کنش فیزیکی بررسی شد",text:"این ترکیب در شرایط فعلی واکنش شیمیایی مشخص و قابل استنادی نشان نمی‌دهد. اجزا در نمونه باقی می‌مانند و نتیجه به‌صورت مخلوط فیزیکی ثبت می‌شود.",kind:"mixture"};
+}
+function addPairwiseOutcomes(v,results){
+ const parts=[...v.contents.filter(x=>x.volume>0),...v.solids.filter(x=>x.mass>0).map(x=>({...x,kind:"solid"}))];
+ const seen=new Set();
+ for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
+  const a=parts[i],b=parts[j],key=[a.id,b.id].sort().join("|");
+  if(["indicator","phenolphthalein","phenolRed"].includes(a.id)||["indicator","phenolphthalein","phenolRed"].includes(b.id))continue;
+  if(seen.has(key))continue;seen.add(key);
+  const specific=results.some(r=>{
+   const t=(r.title+" "+r.text).toLowerCase();
+   return (key.includes("iodine")&&key.includes("starch")&&r.kind==="indicator")||
+    (key.includes("oil")&&r.kind==="phase")||
+    (key.includes("bicarb")&&r.kind==="reaction")||
+    ((["vinegar","acetic","citric","lemon","hcl"].some(x=>key.includes(x)))&&(["naoh","sodiumHydroxideDilute"].some(x=>key.includes(x)))&&r.title.includes("خنثی‌سازی"))||
+    (key.includes("copperSulfate")&&(["naoh","sodiumHydroxideDilute"].some(x=>key.includes(x)))&&r.kind==="precipitate")||
+    (key.includes("calciumChloride")&&key.includes("sodiumCarbonate")&&r.kind==="precipitate");
+  });
+  if(specific)continue;
+  const out=pairOutcome(a,b);
+  results.push({...out,title:`${a.name} + ${b.name}: ${out.title}`});
+ }
+}
+function runNeutralization(v){
+ const acidDefs=[
+  {id:"vinegar",eq:1,salt:"استات سدیم",formula:"CH₃COONa",saltPerMol:1},
+  {id:"acetic",eq:1,salt:"استات سدیم",formula:"CH₃COONa",saltPerMol:1},
+  {id:"hcl",eq:1,salt:"سدیم کلرید",formula:"NaCl",saltPerMol:1},
+  {id:"citric",eq:3,salt:"سدیم سیترات",formula:"Na₃C₆H₅O₇",saltPerMol:1},
+  {id:"lemon",eq:3,salt:"نمک‌های سیترات",formula:"Na₃C₆H₅O₇",saltPerMol:1}
+ ];
+ const bases=["naoh","sodiumHydroxideDilute"];
+ const baseMoles=bases.reduce((sum,id)=>sum+v.contents.filter(c=>c.id===id).reduce((a,c)=>a+(Number(c.concentration)||0)*c.volume/1000,0),0);
+ const acids=acidDefs.map(d=>({...d,moles:v.contents.filter(c=>c.id===d.id).reduce((a,c)=>a+(Number(c.concentration)||0)*c.volume/1000,0)})).filter(x=>x.moles>1e-12);
+ const acidEq=acids.reduce((a,x)=>a+x.moles*x.eq,0);
+ if(baseMoles<=1e-12||acidEq<=1e-12)return null;
+ const extent=Math.min(baseMoles,acidEq),fraction=extent/acidEq;
+ acids.forEach(a=>consumeLiquidMoles(v,a.id,a.moles*fraction));
+ let left=extent;for(const id of bases){const available=v.contents.filter(c=>c.id===id).reduce((a,c)=>a+(Number(c.concentration)||0)*c.volume/1000,0);const take=Math.min(left,available);consumeLiquidMoles(v,id,take);left-=take;}
+ v.productLedger=v.productLedger||[];
+ acids.forEach(a=>{const n=a.moles*fraction/a.eq;v.productLedger.push({name:a.salt,formula:a.formula,moles:n,mass:0,phase:"محلول"});});
+ v.productLedger.push({name:"آب",formula:"H₂O",moles:extent,mass:extent*18.015,phase:"مایع"});
+ return {title:"خنثی‌سازی اسید و باز",text:`${extent.toFixed(5)} mol معادل اسید و باز واکنش داد. آب و نمک متناظر تشکیل شد؛ مقدار باقی‌ماندهٔ اسید یا باز در محاسبه pH نمونه لحاظ می‌شود.`,equation:"H⁺ + OH⁻ → H₂O (معادله یونی خالص)",products:"آب و نمک متناظر",limiting:acidEq<baseMoles?"اسید":"باز",kind:"reaction",scope:"مدل استوکیومتری اسیدهای تعریف‌شده با سدیم هیدروکسید؛ تفکیک نمک‌های چندپروتونه ساده‌سازی شده است."};
+}
+function runCuratedChemistry(v){
+ const results=[];
+ const neutralization=runNeutralization(v);if(neutralization)results.push(neutralization);
+ // Explicitly registered acid + bicarbonate reactions; mixed defined acids are aggregated by acid equivalents.
+ const acidReaction=runAcidBicarbonate(v);if(acidReaction)results.push(acidReaction);
+ // Phase separation is a physical mixture model, not a chemical reaction.
+ const ids=v.contents.filter(c=>(Number(c.concentration)||0)>1e-12||["water","distilledWater2","oil","iodine","starch"].includes(c.id)).map(c=>c.id);
+ const hasOil=ids.includes("oil"),hasWater=ids.includes("water")||ids.includes("distilledWater2");
+ v.layers=hasOil&&hasWater;
+ if(v.layers)results.push({title:"جدایش فازی آب و روغن",text:"آب و روغن خوراکی در این مدل دو فاز نامخلوط تشکیل می‌دهند. با توجه به چگالی ثبت‌شده، روغن در لایه بالایی قرار می‌گیرد. امولسیون موقت ناشی از هم‌زدن و سرعت جدایش هنوز شبیه‌سازی نمی‌شود.",kind:"phase"});
+ // Iodine-starch is a qualitative indicator complex test, not a stoichiometric reaction.
+ if(ids.includes("iodine")&&ids.includes("starch")){
+  v.indicatorResult="آبی-سیاه";
+  results.push({title:"آزمون کیفی ید و نشاسته مثبت",text:"در حضور نشاسته، رنگ آبی تیره تا آبی-سیاه مشاهده می‌شود. شدت رنگ و مقدار کمپلکس به غلظت و شرایط نمونه وابسته است و در این نسخه کمی‌سازی نمی‌شود.",kind:"indicator"});
+ }
+ // Curated precipitation: CuSO4(aq) + 2 NaOH(aq) -> Cu(OH)2(s) + Na2SO4(aq).
+ const cu=v.contents.filter(c=>c.id==="copperSulfate").reduce((a,c)=>a+(c.concentration||0)*c.volume/1000,0);
+ const oh=v.contents.filter(c=>c.id==="naoh"||c.id==="sodiumHydroxideDilute").reduce((a,c)=>a+(c.concentration||0)*c.volume/1000,0);
+ if(cu>1e-8&&oh>1e-8){const extent=Math.min(cu,oh/2);consumeLiquidMoles(v,"copperSulfate",extent);let left=extent*2;for(const id of ["naoh","sodiumHydroxideDilute"]){const n=v.contents.filter(c=>c.id===id).reduce((a,c)=>a+(c.concentration||0)*c.volume/1000,0);const take=Math.min(left,n);consumeLiquidMoles(v,id,take);left-=take;}const mass=extent*97.56;v.productLedger=v.productLedger||[];v.productLedger.push({name:"سدیم سولفات",formula:"Na₂SO₄",moles:extent,mass:extent*142.04,phase:"محلول"});v.solids.push({id:"copperHydroxidePrecip",name:"رسوب هیدروکسید مس(II)",formula:"Cu(OH)₂",mass,density:3.37,desc:"رسوب آبی کم‌رنگ؛ تولیدشده در مدل واکنش رسوبی.",dissolved:false,undissolvedMass:mass});results.push({title:"واکنش رسوبی سولفات مس و سدیم هیدروکسید",text:`${extent.toFixed(5)} mol رسوب نظری Cu(OH)₂ تشکیل شد. رسوب به‌صورت جامد در کف ظرف ثبت شده است.`,equation:"CuSO₄(aq) + 2NaOH(aq) → Cu(OH)₂(s)↓ + Na₂SO₄(aq)",products:"هیدروکسید مس(II) و سدیم سولفات",limiting:cu<oh/2?"سولفات مس":"سدیم هیدروکسید",kind:"precipitate",massBalance:{reactants_g:extent*(159.61+2*39.997),products_g:extent*(97.56+142.04),difference_g:0},scope:"مدل استوکیومتری محلول‌های تعریف‌شده؛ اثر pH و کمپلکس‌سازی لحاظ نشده است."});}
+ // Curated carbonate precipitation: CaCl2 + Na2CO3 -> CaCO3(s) + 2NaCl.
+ const ca=v.contents.filter(c=>c.id==="calciumChloride").reduce((a,c)=>a+(c.concentration||0)*c.volume/1000,0);
+ const co3=v.contents.filter(c=>c.id==="sodiumCarbonate").reduce((a,c)=>a+(c.concentration||0)*c.volume/1000,0);
+ if(ca>1e-8&&co3>1e-8){const extent=Math.min(ca,co3);consumeLiquidMoles(v,"calciumChloride",extent);consumeLiquidMoles(v,"sodiumCarbonate",extent);const mass=extent*100.09;v.productLedger=v.productLedger||[];v.productLedger.push({name:"سدیم کلرید",formula:"NaCl",moles:extent*2,mass:extent*116.88,phase:"محلول"});v.solids.push({id:"calciumCarbonatePrecip",name:"رسوب کربنات کلسیم",formula:"CaCO₃",mass,density:2.71,desc:"رسوب سفید کربنات کلسیم.",dissolved:false,undissolvedMass:mass});results.push({title:"تشکیل رسوب کربنات کلسیم",text:`${extent.toFixed(5)} mol رسوب نظری کربنات کلسیم تشکیل شد.`,equation:"CaCl₂(aq) + Na₂CO₃(aq) → CaCO₃(s)↓ + 2NaCl(aq)",products:"کربنات کلسیم و سدیم کلرید",limiting:ca<co3?"کلسیم کلرید":"سدیم کربنات",kind:"precipitate",massBalance:{reactants_g:extent*(110.98+105.99),products_g:extent*(100.09+2*58.44),difference_g:0},scope:"مدل استوکیومتری محلول‌های رقیق تعریف‌شده."});}
+ // Solubility table: reference values are approximate near 20 °C, expressed as g / 100 mL water.
+ const waterML=v.contents.filter(c=>c.id==="water"||c.id==="distilledWater2").reduce((a,c)=>a+c.volume,0);
+ const solubility20={saltSolid:{s:36.0,h:3.9},sugarSolid:{s:204,h:18},bicarbSolid:{s:9.6,h:15},citricSolid:{s:147,h:18},copperSulfateSolid:{s:32,h:11},sodiumCarbonateSolid:{s:21.5,h:25},calciumChlorideSolid:{s:74.5,h:-15},magnesiumSulfate:{s:71,h:13},potassiumNitrate:{s:31.6,h:34}};
  for(const solid of v.solids){
-  if(limits[solid.id]!==undefined&&waterML>0){
-   const maxDissolved=limits[solid.id]*waterML/100;
-   solid.dissolved=solid.mass<=maxDissolved;
+  if(solubility20[solid.id]!==undefined&&waterML>0){
+   const ref=solubility20[solid.id];const T=clamp(v.temp+273.15,250,500),Tref=293.15;const Rj=8.314;
+   const solAtT=ref.s*Math.exp((-ref.h*1000/Rj)*(1/T-1/Tref));
+   const maxDissolved=solAtT*waterML/100;
    solid.dissolvedMass=Math.min(solid.mass,maxDissolved);
-   solid.undissolvedMass=Math.max(0,solid.mass-maxDissolved);
+   solid.undissolvedMass=Math.max(0,solid.mass-solid.dissolvedMass);
+   solid.dissolved=solid.undissolvedMass<1e-5;
+   solid.solubilityReference="تقریبی در ۲۰°C";
+   results.push({title:solid.dissolved?"انحلال جامد در آب":"انحلال جزئی و باقی‌ماندن جامد",text:`برای ${solid.name} در ${waterML.toFixed(1)} mL آب در ${v.temp.toFixed(1)}°C، با مدل تقریبی وابستگی دمایی، حدود ${solid.dissolvedMass.toFixed(2)} g حل‌شده و ${solid.undissolvedMass.toFixed(2)} g حل‌نشده باقی می‌ماند. این مقدار از داده مرجع نزدیک ۲۰°C و تقریب وان‌ت‌هوف با آنتالپی انحلال تقریبی استفاده می‌کند؛ فعالیت یون‌ها، چندجامدی و اشباع دقیق هنوز محدودیت مدل‌اند.`,kind:"solubility"});
   }else if(solid.id==="starchSolid"){
-   solid.dissolved=false;solid.note="نشاسته در آب سرد حل نمی‌شود؛ سوسپانسیون تشکیل می‌دهد.";
-  }else solid.dissolved=false;
+   solid.dissolved=false;solid.dissolvedMass=0;solid.undissolvedMass=solid.mass;
+   solid.note="نشاسته در آب سرد حل نمی‌شود؛ سوسپانسیون تشکیل می‌دهد.";
+   if(waterML>0)results.push({title:"سوسپانسیون نشاسته در آب سرد",text:"نشاسته در آب سرد محلول حقیقی تشکیل نمی‌دهد و به‌صورت ذرات معلق باقی می‌ماند.",kind:"suspension"});
+  }else if(solid.id==="sand"||solid.id==="iron"||solid.id==="charcoal"||solid.id==="chalk"){
+   solid.dissolved=false;solid.dissolvedMass=0;solid.undissolvedMass=solid.mass;
+   if(waterML>0)results.push({title:"مخلوط ناهمگن جامد و آب",text:`${solid.name} در مدل فعلی به‌عنوان جامد نامحلول ثبت شده و در فاز جامد باقی می‌ماند؛ مقدار حل‌شدن جزئی برای آن مدل نشده است.`,kind:"suspension"});
+  }
  }
- if(v.contents.some(c=>c.id==="ethanol")&&waterML>0){
-  const ethanol=v.contents.filter(c=>c.id==="ethanol").reduce((a,c)=>a+c.volume,0);
-  v.volumeAdjustment=-0.08*Math.min(ethanol,waterML);
-  v.reactionResults.push({title:"انقباض حجمی آب و اتانول",text:`حجم به‌صورت تقریبی ${Math.abs(v.volumeAdjustment).toFixed(1)} میلی‌لیتر کمتر از مجموع حجم‌های اولیه مدل شده است. مقدار واقعی به دما و درصد ترکیب وابسته است.`});
- }else v.volumeAdjustment=0;
- if(v.reactionResults.length){
-  v.reactionResults.forEach(r=>log(r.title+" در "+v.name+"؛ "+r.text));
+ if(waterML>0&&ids.includes("ethanol"))results.push({title:"اختلاط آب و اتانول",text:"آب و اتانول در این مدل مایع‌های امتزاج‌پذیر هستند و یک فاز مایع تشکیل می‌دهند. انقباض حجمی بدون داده ترکیبی و دمایی محاسبه نمی‌شود.",kind:"mixture"});
+ if(waterML>0&&ids.includes("glycerin"))results.push({title:"اختلاط آب و گلیسرین",text:"آب و گلیسرین در این مدل امتزاج‌پذیرند و یک فاز مایع تشکیل می‌دهند.",kind:"mixture"});
+ // Do not invent a universal volume-contraction factor for ethanol/water.
+ v.volumeAdjustment=0;
+ // Every present pair receives a classified outcome, including physical mixing and no-reaction cases.
+ addPairwiseOutcomes(v,results);
+ // If nothing matched, state that explicitly instead of fabricating chemistry.
+ if(!results.length&&((v.contents.length+v.solids.length)>1)){
+  results.push({title:"ترکیب ثبت‌نشده در پایگاه واکنش",text:"برای این ترکیب، واکنش یا مدل کمیِ معتبر در پایگاه فعلی CHEMLAB تعریف نشده است. هیچ محصول یا تغییر شیمیایی حدس زده نشد. ممکن است فقط اختلاط فیزیکی رخ داده باشد.",kind:"unsupported"});
  }
+ return results;
+}
+function chemistry(v){
+ v.bubbles=false;v.layers=false;v.indicatorResult=null;
+ const results=runCuratedChemistry(v);
+ applyIndicatorChemistry(v,results);
+ v.reactionResults=results;
+ v.bubbles=results.some(r=>r.co2Mol>0);
+ if(results.length)results.forEach(r=>log(r.title+" در "+v.name+"؛ "+r.text));
+}
+
+function estimateConductivity(v){
+ const ionFactor={hcl:39000,naoh:21000,bicarb:8500,salt:10800,copperSulfate:10500,calciumChloride:15000,sodiumCarbonate:14000,ammonia:250};
+ let sum=0,vol=0;for(const c of v.contents){const f=ionFactor[c.id]||0;sum+=f*(c.concentration||0)*(c.volume/1000);vol+=c.volume/1000;}
+ return vol>0?sum/vol:0;
+}
+function estimatePressure(v){
+ const headL=Math.max(.01,(v.capacity-total(v))/1000);const n=Number(v.gasMol)||0;return v.stoppered?1+n*.082057*(v.temp+273.15)/headL:1;
 }
 function estimatePH(v){
- const parts=v.contents.filter(c=>c.ph!==null&&Number.isFinite(c.ph)&&c.volume>0);
- if(!parts.length)return null;
- const volumeL=parts.reduce((s,c)=>s+c.volume/1000,0);
- if(volumeL<=0)return null;
- let strongH=0,strongOH=0,weakAcid=0,weakBase=0,weakAcidKa=1.8e-5,weakBaseKb=1.8e-5;
- let hasWeakAcid=false,hasWeakBase=false,hasBicarbonate=false;
- for(const c of parts){
-  const vol=c.volume/1000,conc=c.concentration||0;
-  if(c.id==="hcl")strongH+=conc*vol;
-  else if(c.id==="naoh")strongOH+=conc*vol;
-  else if(["vinegar","acetic","citric","lemon"].includes(c.id)){
-   hasWeakAcid=true;
-   weakAcid+=conc*vol*(c.id==="citric"?3:1);
-   weakAcidKa=c.id==="citric"?7.4e-4:c.id==="lemon"?3e-4:1.8e-5;
-  }else if(c.id==="bicarb"){
-   hasWeakBase=true;hasBicarbonate=true;weakBase+=conc*vol;
-  }else if(c.id==="ammonia"){
-   hasWeakBase=true;weakBase+=conc*vol;weakBaseKb=1.8e-5;
-  }else if(c.ph<7)strongH+=Math.pow(10,-c.ph)*vol;
-  else if(c.ph>7)strongOH+=Math.pow(10,-(14-c.ph))*vol;
+ const activeParts=v.contents.filter(c=>c.volume>0.0001);if(activeParts.length>1&&!v.mixed)return null;
+ const volumeL=v.contents.reduce((a,c)=>a+c.volume/1000,0);if(volumeL<=0)return null;
+ // Ideal-solution charge-balance model for the explicitly supported acid/base systems.
+ // Activity coefficients and complex formation are outside this model's validity.
+ const totals={acetic:0,citric:0,ammonia:0,bicarbonate:0,carbonate:0,chloride:0,sodium:0,calcium:0,copper:0,sulfate:0};
+ let unsupported=false;
+ for(const c of v.contents){const n=(Number(c.concentration)||0)*(c.volume/1000);if(n<=0)continue;
+  switch(c.id){
+   case"vinegar":case"acetic":totals.acetic+=n;break;
+   case"acetateBuffer":totals.acetic+=2*n;totals.sodium+=n;break;
+   case"citric":totals.citric+=n;break;
+   case"lemon":totals.citric+=n;break;
+   case"hcl":totals.chloride+=n;break;
+   case"naoh":case"sodiumHydroxideDilute":totals.sodium+=n;break;
+   case"bicarb":totals.sodium+=n;totals.bicarbonate+=n;break;
+   case"sodiumCarbonate":totals.sodium+=2*n;totals.carbonate+=n;break;
+   case"ammonia":totals.ammonia+=n;break;
+   case"calciumChloride":totals.calcium+=n;totals.chloride+=2*n;break;
+   case"copperSulfate":totals.copper+=n;totals.sulfate+=n;break;
+   case"salt":break; // no concentration declared for this stock solution
+   case"water":case"distilledWater2":case"sugar":case"ethanol":case"oil":case"glycerin":case"red":case"blue":case"indicator":case"phenolphthalein":case"phenolRed":case"iodine":case"starch":case"hydrogenPeroxide":case"acetoneModel":break;
+   default: if(c.ph!==null&&Number.isFinite(c.ph))unsupported=true; else unsupported=true;
+  }
  }
- // محلول ضعیف اسیدی یا بازی بدون ماده خنثی‌کننده
- if(hasWeakAcid&&!hasWeakBase&&strongOH===0&&strongH===0){
-  const c=weakAcid/volumeL;
-  return clamp(-Math.log10(Math.sqrt(weakAcidKa*c)),0,14);
+ for(const product of (v.productLedger||[])){
+  const n=(Number(product.moles)||0);
+  if(product.formula==="CH₃COONa"){totals.acetic+=n;totals.sodium+=n;}
+  else if(product.formula==="Na₃C₆H₅O₇"){totals.citric+=n;totals.sodium+=3*n;}
+  else if(product.formula==="Na₂SO₄"){totals.sodium+=2*n;totals.sulfate+=n;}
+  else if(product.formula==="NaCl"){totals.sodium+=n;totals.chloride+=n;}
  }
- if(hasWeakBase&&!hasWeakAcid&&strongOH===0&&strongH===0){
-  const c=weakBase/volumeL;
-  const kb=hasBicarbonate?2.3e-8:weakBaseKb;
-  return clamp(14+Math.log10(Math.sqrt(kb*c)),0,14);
+ if(unsupported)return null;
+ const C=k=>totals[k]/volumeL,KaAc=1.75e-5,Ka1Cit=7.4e-4,Ka2Cit=1.7e-5,Ka3Cit=4.0e-7,KbAm=1.8e-5,KaNH=1e-14/KbAm,Ka1C=4.3e-7,Ka2C=4.7e-11,Kw=1e-14;
+ const ac=C("acetic"),cit=C("citric"),amm=C("ammonia"),bi=C("bicarbonate"),carb=C("carbonate");
+ const fixedPos=(C("sodium")+2*C("calcium")+2*C("copper"));
+ const fixedNeg=(C("chloride")+2*C("sulfate"));
+ function charge(pH){const H=Math.pow(10,-pH),OH=Kw/H;
+  const acetate=ac*KaAc/(H+KaAc);
+  const D=H**3+Ka1Cit*H**2+Ka1Cit*Ka2Cit*H+Ka1Cit*Ka2Cit*Ka3Cit;
+  const citNeg=cit*(Ka1Cit*H**2+2*Ka1Cit*Ka2Cit*H+3*Ka1Cit*Ka2Cit*Ka3Cit)/D;
+  const nh4=amm*H/(H+KaNH);
+  const Dc=H*H+Ka1C*H+Ka1C*Ka2C;
+  const hco3=bi*Ka1C*H/Dc;const co3=bi*Ka1C*Ka2C/Dc;
+  const carbonNeg=hco3+2*co3+carb*(Ka1C*H+2*Ka1C*Ka2C)/Dc;
+  return H+fixedPos+nh4-(OH+fixedNeg+acetate+citNeg+carbonNeg);
  }
- // خنثی‌سازی مولی برای مخلوط اسید و باز؛ در نقطه هم‌ارزی اسید ضعیف/بی‌کربنات محلول کمی بازی است.
- let acid=strongH+weakAcid,base=strongOH+weakBase;
- const net=base-acid;
- if(Math.abs(net)<Math.max(acid,base,1e-12)*0.015){
-  if(hasWeakAcid&&hasWeakBase)return hasBicarbonate?8.3:7.0;
-  return 7.0;
- }
- if(net<0){
-  const residual=Math.abs(net)/volumeL;
-  return clamp(-Math.log10(Math.max(residual,1e-14)),0,14);
- }
- const residual=net/volumeL;
- return clamp(14+Math.log10(Math.max(residual,1e-14)),0,14);
+ let lo=0,hi=14;for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(charge(mid)>0)lo=mid;else hi=mid;}return clamp((lo+hi)/2,0,14);
 }
+function formatPH(p){return Number.isFinite(p)?p.toFixed(2):"--";}
 function measurePH(v){
- if(!v.contents.length){toast("ظرف خالی است.");return}
- if(v.contents.length>1&&!v.mixed){
-  modal("اندازه‌گیری انجام نشد",'<p>⚠️ چند ماده داخل ظرف وجود دارد اما هنوز هم نخورده‌اند.</p><p>pH نهایی مخلوط در این وضعیت قابل گزارش نیست. ابتدا میله شیشه‌ای را روی ظرف بکش و هم‌زدن را تأیید کن.</p>','<button class="primary" id="ok">متوجه شدم</button>');
-  $("ok").onclick=closeModal;return;
- }
- const p=estimatePH(v);
- if(p===null){toast("برای این نمونه مقدار pH تعریف نشده است.");return}
- const type=p<6.5?"اسیدی":p>7.5?"بازی":"تقریباً خنثی";
- modal("نتیجه pH",`
-  <div class="result" style="color:${p<6.5?"#ff9b82":p>7.5?"#80baff":"#85dda6"}">${p.toFixed(2)}</div>
-  <p style="text-align:center">نمونه در مدل آموزشی: <b>${type}</b></p>
-  <p>این محاسبه یک تخمین ساده بر اساس مشخصات اولیه مواد است. برای محلول‌های غلیظ، بافری، چندمرحله‌ای و واکنش‌های پیچیده دقیق نیست.</p>`,
-  '<button class="primary" id="ok">بستن</button>');
- $("ok").onclick=closeModal;log("pH تخمینی "+v.name+" برابر "+p.toFixed(2)+" شد.");
+ if(!v.contents.length){toast("ظرف خالی است.");return;}
+ if(v.contents.length>1&&!v.mixed){toast("ابتدا نمونه را با میله شیشه‌ای یا همزن مغناطیسی مخلوط کن.");return;}
+ v.phProbe=true;render();const p=estimatePH(v);log("pH زنده نمونه "+v.name+" برابر "+formatPH(p)+" ثبت شد.");toast("pH متر متصل شد؛ عدد روی نمایشگر ثابتِ کنار ظرف دیده می‌شود.");
 }
 function measureTemp(v){
  modal("دماسنج",`<div class="result">${v.temp}°C</div><p>دمای ثبت‌شده نمونه در شبیه‌ساز.</p>`,'<button class="primary" id="ok">بستن</button>');
  $("ok").onclick=closeModal;log("دمای "+v.name+" اندازه‌گیری شد.");
 }
 function heatPrompt(v){
- modal("هات‌پلیت",`
-  <p>دمای هدف را برای نمونه انتخاب کن.</p>
-  <div class="field"><span>دمای هدف</span><b id="heatVal">${v.temp}°C</b></div>
-  <input type="range" id="heatRange" min="5" max="90" value="${v.temp}">
-  <p>تغییر فاز و تبخیر واقعی در این نسخه به‌طور کامل محاسبه نمی‌شود.</p>`,
-  '<button id="cancel">لغو</button><button class="primary" id="apply">اعمال دما</button>');
- $("heatRange").oninput=e=>$("heatVal").textContent=e.target.value+"°C";
+ modal("هات‌پلیت و انتقال گرما",`
+  <p>مدت گرم‌کردن را انتخاب کن. مدل از توان ۲۰۰ وات و ظرفیت گرمایی تقریبی نمونه استفاده می‌کند.</p>
+  <div class="field"><span>مدت گرم‌کردن</span><b id="heatVal">۳۰ ثانیه</b></div>
+  <input type="range" id="heatRange" min="1" max="180" value="30">
+  <p>مدل آب در فشار ۱ اتمسفر در حوالی ۱۰۰°C به جوش می‌رسد. انرژی اضافی صرف تبخیر می‌شود. این مدل برای محلول‌های چندجزئی و تغییر فشار محدودیت دارد.</p>`,
+  '<button id="cancel">لغو</button><button class="primary" id="apply">شروع گرم‌کردن</button>');
+ $("heatRange").oninput=e=>$("heatVal").textContent=e.target.value+" ثانیه";
  $("cancel").onclick=closeModal;
  $("apply").onclick=()=>{
-  v.temp=+$("heatRange").value;ambient=v.temp;closeModal();render();
-  log("دمای "+v.name+" به "+v.temp+"°C تغییر کرد.");
+  const seconds=+$("heatRange").value; const energy=200*seconds;
+  const liquidMass=v.contents.reduce((a,c)=>a+c.volume*(c.density||1),0);const solidMass=v.solids.reduce((a,c)=>a+c.mass,0);
+  const mass=Math.max(.001,liquidMass+solidMass);const cp=4.18;let q=energy;
+  let temp=v.temp;const toBoil=Math.max(0,(100-temp)*mass*cp);
+  if(temp<100&&q<toBoil){temp+=q/(mass*cp);q=0;}
+  else {if(temp<100){q-=toBoil;temp=100;}const water=v.contents.filter(c=>c.id==="water"||c.id==="distilledWater2");const waterMass=water.reduce((a,c)=>a+c.volume,0);const coverFactor=v.covered?0.15:1;const evaporated=Math.min(waterMass,q/2257*coverFactor);let left=evaporated;for(const c of water){const take=Math.min(c.volume,left);c.volume-=take;left-=take;}v.contents=v.contents.filter(c=>c.volume>0.0001);q-=evaporated*2257;if(q>0&&waterMass>evaporated)temp=100;else if(q>0)temp+=q/(Math.max(.001,mass-evaporated)*cp);v.lastEvaporated=evaporated;}
+  v.temp=clamp(temp,0,250);ambient=v.temp;v.heatHistory.push({seconds,energy,temp:v.temp,evaporated:v.lastEvaporated||0});if(v.mixed||v.solids.length)chemistry(v);closeModal();render();
+  log(`گرم‌کردن ${v.name}: ${seconds} ثانیه، دمای نهایی ${v.temp.toFixed(1)}°C، تبخیر آب ${((v.lastEvaporated)||0).toFixed(2)} g (مدل ساده انرژی).`);toast("گرم‌کردن شبیه‌سازی شد.");
  };
+}
+function coolPrompt(v){
+ modal("حمام یخ",`<p>دمای نهایی هدف را انتخاب کن.</p><div class="field"><span>دمای هدف</span><b id="coolVal">${v.temp}°C</b></div><input id="coolRange" type="range" min="-10" max="25" value="${clamp(v.temp,-10,25)}"><p>در فشار معمول، آب خالص نزدیک صفر درجه شروع به یخ‌زدن می‌کند. وجود حل‌شونده‌ها نقطه انجماد را تغییر می‌دهد؛ این اثر در مدل ساده‌شده است.</p>`, '<button id="cancel">لغو</button><button class="primary" id="apply">سردکردن</button>');
+ $("coolRange").oninput=e=>$("coolVal").textContent=e.target.value+"°C";$("cancel").onclick=closeModal;$("apply").onclick=()=>{v.temp=+$("coolRange").value;v.phaseState=v.temp<=0&&v.contents.some(c=>["water","distilledWater2"].includes(c.id))?"یخ + آب":v.temp>0?"مایع":"سرد";ambient=v.temp;if(v.mixed||v.solids.length)chemistry(v);closeModal();render();log("نمونه سرد شد؛ دمای نهایی "+v.temp+"°C و وضعیت فاز: "+(v.phaseState||"مایع"));toast("سردکردن انجام شد.");};
 }
 function measureMass(v){
  const liquidMass=v.contents.reduce((s,c)=>s+c.volume*(c.density||1),0);
@@ -773,15 +1116,8 @@ function measureMass(v){
  $("ok").onclick=closeModal;
 }
 function filterSample(v){
- if(!v.solids.length){toast("جامدی برای جداسازی در این ظرف وجود ندارد.");return}
- const insoluble=v.solids.filter(s=>s.id==="sand");
- if(!insoluble.length){toast("جامد نامحلول شناخته‌شده‌ای برای صاف‌کردن پیدا نشد.");return}
- modal("صاف‌کردن نمونه",`<p>در مدل ساده، شن نامحلول از مایع جدا می‌شود.</p><p>آیا عملیات صاف‌کردن را انجام دهی؟</p>`,'<button id="cancel">لغو</button><button class="primary" id="apply">صاف‌کردن</button>');
- $("cancel").onclick=closeModal;
- $("apply").onclick=()=>{
-  v.solids=v.solids.filter(s=>s.id!=="sand");v.filtered=true;closeModal();render();
-  log("شن از "+v.name+" به‌صورت نمایشی جدا شد.");
- };
+ if(!v.filterAssembly){toast("ابتدا قیف و کاغذ صافی را روی ظرف مقصد نصب کن.");return;}
+ toast("برای صاف‌کردن، ظرف مبدأ را روی این ظرف مقصد بکش و حجم انتقال را انتخاب کن.");
 }
 function addSolidTo(s,v){
  modal("افزودن "+s.name,`
@@ -804,6 +1140,7 @@ $("capBtn").onclick=()=>{
 };
 $("emptyBtn").onclick=()=>{const o=getObj(selected);if(!o||o.kind!=="vessel"){toast("ابتدا یک ظرف را انتخاب کن.");return;}emptyVessel(o);};
 $("deleteBtn").onclick=()=>{const o=getObj(selected);if(!o){toast("ابتدا وسیله‌ای را انتخاب کن.");return;}deleteObject(o.uid);};
+$("detachBtn").onclick=()=>{const o=getObj(selected);if(!o)return;if(o.kind==="vessel"){o.funnel=false;o.filterAssembly=false;o.phProbe=false;o.tempProbe=false;o.stoppered=false;objects.filter(t=>t.kind==="tool"&&t.attachedTo===o.uid).forEach(t=>t.attachedTo=null);}else if(o.kind==="tool"){const v=getObj(o.attachedTo);if(v){if(o.baseId==="phmeter")v.phProbe=false;if(o.baseId==="thermo")v.tempProbe=false;}o.attachedTo=null;}render();toast("اتصال/ابزار نصب‌شده برداشته شد.");};
 $("search").oninput=renderInventory;
 $("experimentSearch").oninput=renderExperiments;
 $("experimentList").onclick=e=>{const card=e.target.closest("[data-exp]");if(card)showExperiment(card.dataset.exp)};
@@ -826,12 +1163,12 @@ $("scene").addEventListener("click",e=>{
  if(e.target===$("scene")){selected=null;render()}
 });
 $("saveBtn").onclick=()=>{
- localStorage.setItem("chemlab-save-v4",JSON.stringify({objects,uid,ambient}));
+ localStorage.setItem("chemlab-save-v5",JSON.stringify({objects,uid,ambient}));
  toast("آزمایش ذخیره شد.");log("وضعیت آزمایش ذخیره شد.");
 };
 $("loadBtn").onclick=()=>{
- const raw=localStorage.getItem("chemlab-save-v4");
- if(!raw){const old=localStorage.getItem("chemlab-save-v3");if(old){localStorage.setItem("chemlab-save-v4",old);return $("loadBtn").click();}toast("ذخیره‌ای وجود ندارد.");return}
+ const raw=localStorage.getItem("chemlab-save-v5");
+ if(!raw){const old=localStorage.getItem("chemlab-save-v4")||localStorage.getItem("chemlab-save-v3");if(old){localStorage.setItem("chemlab-save-v5",old);return $("loadBtn").click();}toast("ذخیره‌ای وجود ندارد.");return}
  try{
   const d=JSON.parse(raw);objects=d.objects||[];uid=d.uid||0;ambient=d.ambient||25;selected=null;render();log("آزمایش بازیابی شد.");
  }catch(e){toast("ذخیره قابل خواندن نیست.")}
@@ -843,6 +1180,154 @@ $("newBtn").onclick=()=>{
  log("آزمایش جدید آغاز شد.");
 };
 $("clearLog").onclick=()=>$("log").innerHTML='<div class="empty">هنوز اتفاقی ثبت نشده است.</div>';
+document.querySelectorAll("[data-section]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-section]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".content-section").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.section));}));
+$("submitReport").onclick=()=>{
+ const title=$("reportTitle").value.trim(),body=$("reportText").value.trim();if(!body){toast("لطفاً شرح مشکل را بنویس.");return;}
+ const stamp=new Date(),id="CL-"+stamp.getFullYear()+String(stamp.getMonth()+1).padStart(2,"0")+String(stamp.getDate()).padStart(2,"0")+"-"+stamp.getHours()+String(stamp.getMinutes()).padStart(2,"0")+String(stamp.getSeconds()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ const content=["CHEMLAB — گزارش مشکل", "شناسه: "+id,"عنوان: "+(title||"بدون عنوان"),"تاریخ: "+stamp.toLocaleString("fa-IR"),"نسخه: 3.0.0","", "شرح مشکل:",body,"","اطلاعات محیط: "+navigator.userAgent].join("\r\n");
+ const blob=new Blob(["\uFEFF",content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CHEMLAB-Report-"+id+".txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $("reportFeedback").textContent="گزارش "+id+" به‌صورت فایل مستقل آماده شد.";$("reportTitle").value="";$("reportText").value="";toast("فایل گزارش TXT دانلود شد.");
+};
+
+/* ================================================================
+   CHEMLAB 4.0 — pair-complete classification + optical/physical layer
+   This layer never invents an unverified reaction. Every present pair
+   receives a condition-scoped result, including explicit no-reaction.
+   ================================================================ */
+const CHEMLAB_ENGINE = {
+ version:"4.0.0",
+ scope:"مدل آموزشیِ داده‌محور؛ نتایج واکنش فقط برای جفت‌ها و شرایط ثبت‌شده قطعی‌سازی می‌شوند.",
+ acids:new Set(["vinegar","acetic","citric","lemon","hcl"]),
+ bases:new Set(["naoh","sodiumHydroxideDilute","ammonia","bicarb","sodiumCarbonate"]),
+ water:new Set(["water","distilledWater2"]),
+ indicators:new Set(["indicator","phenolphthalein","phenolRed"])
+};
+
+// Colorless aqueous solutions must look colorless, not beige/blue by default.
+const _clearBottleIds=["water","vinegar","acetic","citric","hcl","bicarb","naoh","ammonia","salt","sugar","phenolphthalein","ethanol","glycerin","hydrogenPeroxide","calciumChloride","sodiumCarbonate","sodiumHydroxideDilute","distilledWater2","acetoneModel","acetateBuffer"];
+for(const id of _clearBottleIds){const r=reagents.find(x=>x.id===id);if(r)r.color="#e8f5f6";}
+for(const id of ["iodine"]) {const r=reagents.find(x=>x.id===id);if(r)r.color="#9a642e";}
+for(const id of ["copperSulfate"]) {const r=reagents.find(x=>x.id===id);if(r)r.color="#258bd0";}
+for(const id of ["starch"]) {const r=reagents.find(x=>x.id===id);if(r)r.color="#e9e6d8";}
+// allItems was created from catalog copies before this optical-data correction.
+for(const r of reagents){const item=allItems.find(x=>x.id===r.id);if(item)item.color=r.color;}
+
+function _pairIdSet(a,b){return new Set([a.id,b.id]);}
+function _hasPair(ids,a,b){return ids.has(a)&&ids.has(b);}
+function pairOutcome(a,b){
+ const ids=_pairIdSet(a,b), aid=a.id,bid=b.id;
+ const acid=[...ids].find(x=>CHEMLAB_ENGINE.acids.has(x));
+ const base=[...ids].find(x=>CHEMLAB_ENGINE.bases.has(x));
+ const carbonate=[...ids].find(x=>["bicarb","bicarbSolid","sodiumCarbonate","sodiumCarbonateSolid","chalk","calciumCarbonate"].includes(x));
+ const hydroxide=[...ids].find(x=>["naoh","sodiumHydroxideDilute"].includes(x));
+ if(acid && carbonate){
+  const solidCarbonate=["chalk","calciumCarbonate"].includes(carbonate);
+  const bicarbonate=["bicarb","bicarbSolid"].includes(carbonate);
+  const eq=bicarbonate?"HA + HCO₃⁻ → A⁻ + CO₂↑ + H₂O": "2HA + CO₃²⁻ → 2A⁻ + CO₂↑ + H₂O";
+  return {title:"واکنش اسید با کربنات/بی‌کربنات",text:solidCarbonate?"اسید می‌تواند سطح کربنات کلسیم را حل کند و در صورت کافی‌بودن اسید، گاز کربن‌دی‌اکسید آزاد شود. سرعت به سطح جامد، غلظت و دما وابسته است.":"در تماس اسید با بی‌کربنات/کربنات، کربن‌دی‌اکسید و آب تشکیل می‌شود؛ مقدار گاز به مول‌های واکنش‌دهنده و ظرفیت اسیدی وابسته است.",equation:eq,kind:"reaction",scope:"کیفی؛ مقدار دقیق فقط برای گونه‌ها و غلظت‌های دارای داده است."};
+ }
+ if(acid&&ids.has("ammonia")){return {title:"واکنش اسید با آمونیاک" ,text:"آمونیاک یک باز ضعیف است و با اسید پروتون می‌گیرد؛ یون آمونیوم و باز مزدوج اسید تشکیل می‌شوند. مقدار تبدیل به غلظت و pH وابسته است.",equation:"NH₃ + H⁺ ⇌ NH₄⁺",kind:"equilibrium",scope:"تعادل اسید–باز؛ مقدار تعادلی در این نسخه به‌طور کامل حل نمی‌شود."};}
+ if(acid&&hydroxide){return {title:"خنثی‌سازی اسید و باز",text:"انتقال پروتون و تشکیل آب رخ می‌دهد؛ یون‌های همراه، نمک محلول متناظر را می‌سازند. نسبت دقیق به تعداد پروتون‌های اسید و غلظت واقعی وابسته است.",equation:"H₃O⁺ + OH⁻ → 2H₂O",kind:"reaction",scope:"برای اسیدها و بازهای فهرست‌شده؛ محاسبه کمی در موتور استوکیومتری محدود به گونه‌های پشتیبانی‌شده است."};}
+ if(_hasPair(ids,"copperSulfate","naoh")||_hasPair(ids,"copperSulfate","sodiumHydroxideDilute"))return {title:"رسوب هیدروکسید مس(II)",text:"در صورت عبور حاصل‌ضرب یونی از Ksp، رسوب آبی Cu(OH)₂ تشکیل می‌شود. در محلول‌های رقیق این واکنش شناخته‌شده است.",equation:"Cu²⁺ + 2OH⁻ → Cu(OH)₂(s)↓",kind:"precipitate",scope:"تشکیل رسوب ثبت‌شده؛ مقدار تعادلی دقیق و کمپلکس‌سازی مدل کامل ندارد."};
+ if(_hasPair(ids,"calciumChloride","sodiumCarbonate"))return {title:"رسوب کربنات کلسیم",text:"یون‌های Ca²⁺ و CO₃²⁻ رسوب سفید کم‌محلول CaCO₃ تشکیل می‌دهند.",equation:"Ca²⁺ + CO₃²⁻ → CaCO₃(s)↓",kind:"precipitate",scope:"مدل استوکیومتری آموزشی؛ اثر فعالیت یونی و کمپلکس‌ها ساده‌سازی شده است."};
+ if([...ids].some(x=>CHEMLAB_ENGINE.indicators.has(x))){const ind=[...ids].find(x=>CHEMLAB_ENGINE.indicators.has(x));const other=[...ids].find(x=>x!==ind);if(CHEMLAB_ENGINE.acids.has(other)||CHEMLAB_ENGINE.bases.has(other)||other==="ammonia")return {title:"تغییر رنگ شناساگر با pH",text:ind==="phenolphthalein"?"فنل‌فتالئین در محیط اسیدی و نزدیک خنثی بی‌رنگ است و در محیط بازی (حدود pH 8.2 به بالا) صورتی می‌شود.":ind==="phenolRed"?"فنول‌رد در محیط اسیدی زرد، نزدیک بازه گذار نارنجی و در محیط بازی قرمز است.":"شناساگر عمومی بسته به pH از قرمز/نارنجی در اسید به سبز نزدیک خنثی و آبی/بنفش در باز تغییر می‌کند.",kind:"indicator",scope:"رنگ نهایی از pH کل نمونه محاسبه می‌شود؛ این متن توصیف کیفی جفت‌مواد است."};}
+ if(_hasPair(ids,"iodine","starch"))return {title:"آزمون ید و نشاسته",text:"ید در ساختار مارپیچی آمیلوزِ نشاسته جای می‌گیرد و کمپلکس آبی تیره تا آبی‌ـ‌سیاه ایجاد می‌کند؛ این تغییر رنگ آزمون کیفی است.",kind:"indicator",scope:"کیفی؛ شدت رنگ به غلظت ید، نوع نشاسته و دما وابسته است."};
+ if((ids.has("oil")&&[...ids].some(x=>CHEMLAB_ENGINE.water.has(x))))return {title:"جدایش دو فاز آب و روغن",text:"آب و روغن خوراکی در شرایط معمول امتزاج‌ناپذیرند. روغن با چگالی کمتر از فاز آبی، در بالا قرار می‌گیرد؛ تکان‌دادن می‌تواند امولسیون موقت بسازد.",kind:"phase",scope:"چگالی لایه‌ها بر اساس نوع روغن و دما تغییر می‌کند."};
+ if([...ids].some(x=>CHEMLAB_ENGINE.water.has(x))){
+  const other=a.kind==="solid"?a:b.kind==="solid"?b:(CHEMLAB_ENGINE.water.has(aid)?b:a);
+  const sol={saltSolid:"نمک طعام در آب به یون‌های Na⁺ و Cl⁻ تفکیک و حل می‌شود.",sugarSolid:"ساکارز در آب حل می‌شود، اما به یون تبدیل نمی‌شود.",bicarbSolid:"سدیم هیدروژن‌کربنات در آب حل می‌شود و یون‌های Na⁺ و HCO₃⁻ می‌دهد.",citricSolid:"اسید سیتریک در آب حل می‌شود و گونه‌های اسیدی آن با pH تعادل دارند.",copperSulfateSolid:"سولفات مس(II) پنج‌آبه در آب حل می‌شود و محلول آبیِ یون‌های مس(II) می‌سازد.",sodiumCarbonateSolid:"سدیم کربنات در آب حل شده و یون‌های سدیم و کربنات/هیدروژن‌کربنات ایجاد می‌کند.",calciumChlorideSolid:"کلسیم کلرید بسیار محلول است؛ انحلال آن گرمازا است.",magnesiumSulfate:"منیزیم سولفات در آب حل و به یون‌های Mg²⁺ و SO₄²⁻ تفکیک می‌شود.",potassiumNitrate:"پتاسیم نیترات در آب حل می‌شود؛ حلالیت آن با افزایش دما به‌طور محسوس زیاد می‌شود.",sand:"سیلیس در آب نامحلول است و به‌صورت جامد ته‌نشین/معلق می‌ماند.",chalk:"کربنات کلسیم در آب بسیار کم‌محلول است و عمدتاً جامد باقی می‌ماند.",calciumCarbonate:"کربنات کلسیم در آب بسیار کم‌محلول است و عمدتاً جامد باقی می‌ماند.",iron:"آهن فلزی در آب خنثی به‌سرعت حل نمی‌شود؛ خوردگی به اکسیژن، آب و شرایط سطح وابسته است.",copper:"مس فلزی در آب خنثی به‌سرعت حل نمی‌شود.",copperOxide:"اکسید مس(II) در آب نامحلول است و جامد سیاه باقی می‌ماند.",charcoal:"زغال در آب حل نمی‌شود؛ ذرات آن می‌توانند معلق بمانند و برخی مواد را جذب کنند.",starchSolid:"نشاسته در آب سرد حل حقیقی نمی‌شود و سوسپانسیون می‌سازد؛ با گرما ژلاتینه می‌شود.",gelatin:"ژلاتین در آب سرد متورم می‌شود و در آب گرم بهتر پخش/حل می‌شود.",aluminium:"آلومینیوم در آب خنثی به‌علت لایه اکسید محافظ واکنش سریع نشان نمی‌دهد."};
+  if(other.kind==="solid")return {title:"انحلال/تعلیق در آب",text:sol[other.id]||`${other.name} در آب بررسی شد؛ داده کمی معتبر برای حلالیت این ماده در این نسخه ثبت نشده است و نتیجه کمی حدس زده نمی‌شود.`,kind:"solubility",scope:"کیفی؛ مقدار انحلال به دما، اندازه ذره و ترکیب محلول وابسته است."};
+  if(other.id==="ethanol"||other.id==="glycerin")return {title:"اختلاط همگن با آب",text:other.id==="ethanol"?"اتانول و آب در همه نسبت‌ها امتزاج‌پذیرند و یک فاز می‌سازند؛ حجم نهایی به‌علت انقباض اختلاط الزاماً جمع حجم‌ها نیست.":"گلیسرین و آب امتزاج‌پذیرند و یک فاز تشکیل می‌دهند.",kind:"mixture",scope:"مدل فازی کیفی؛ انقباض حجمی دقیق هنوز با جدول ترکیب-دما محاسبه نمی‌شود."};
+  if(other.id==="oil")return {title:"عدم امتزاج روغن و آب",text:"دو فاز مایع تشکیل می‌شود؛ روغن معمولاً در بالا قرار می‌گیرد.",kind:"phase"};
+ }
+ if(a.kind==="solid"&&b.kind==="solid")return {title:"مخلوط جامد–جامد",text:"در دمای اتاق و بدون حلال یا شرایط ویژه، این دو ماده به‌صورت مخلوط فیزیکی کنار هم قرار می‌گیرند؛ واکنش شیمیایی قابل اتکایی برای این جفت در شرایط فعلی تعریف نشده است.",kind:"mixture"};
+ if(a.kind==="reagent"&&b.kind==="reagent"){
+  if(ids.has("ethanol")&&ids.has("acetoneModel"))return {title:"امتزاج دو حلال آلی",text:"اتانول و استون با یکدیگر امتزاج‌پذیرند و در شرایط معمول یک فاز مایع می‌سازند؛ واکنش شیمیایی جدیدی انتظار نمی‌رود.",kind:"mixture"};
+  return {title:"اختلاط محلول‌ها؛ واکنش تأییدنشده",text:"دو محلول در تماس قرار می‌گیرند. در داده‌های معتبر این نسخه برای این جفت، تشکیل محصول، گاز یا رسوب تأیید نشده است؛ بنابراین فقط اختلاط/تعادل فیزیکی گزارش می‌شود و محصولی حدس زده نمی‌شود.",kind:"mixture",scope:"عدم ثبت واکنش به معنی اثبات نبود هرگونه برهم‌کنش در همه شرایط نیست."};
+ }
+ return {title:"برهم‌کنش بررسی شد؛ واکنش شیمیایی ثبت نشده",text:"این جفت در شرایط فعلی CHEMLAB واکنش شیمیاییِ پشتیبانی‌شده‌ای ندارد. مواد به‌عنوان اجزای نمونه باقی می‌مانند؛ برای شرایط یا واکنش‌های خارج از پایگاه، نتیجه قطعی اعلام نمی‌شود.",kind:"no-reaction",scope:"نتیجه وابسته به دما، غلظت، حلال، فشار و زمان است."};
+}
+function addPairwiseOutcomes(v,results){
+ const parts=[...v.contents.filter(x=>x.volume>0),...v.solids.filter(x=>x.mass>0).map(x=>({...x,kind:"solid"}))];
+ const seen=new Set();
+ for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
+  const a=parts[i],b=parts[j],key=[a.id,b.id].sort().join("|");
+  if(seen.has(key))continue;seen.add(key);
+  const out=pairOutcome(a,b);
+  results.push({...out,title:`${a.name} + ${b.name}: ${out.title}`,pairKey:key});
+ }
+}
+
+// Approximate visible absorption profiles (1 cm path, educational concentrations).
+// Colorless solutions contribute no chromophore; no fake beige tint is added.
+const _absorb={
+ copperSulfate:{a:[0.82,0.22,0.035],scale:10.0}, iodine:{a:[0.30,0.72,1.05],scale:8.0},
+ red:{a:[0.025,0.72,0.78],scale:5.0}, blue:{a:[0.78,0.35,0.025],scale:5.0},
+ oil:{a:[0.08,0.16,0.58],scale:1.0}, starch:{a:[0.05,0.07,0.10],scale:1.0}
+};
+function _hexRGB(h){const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
+function _rgbHex(v){return "#"+v.map(x=>Math.round(clamp(x,0,255)).toString(16).padStart(2,"0")).join("");}
+function _indicatorColor(v){
+ const ids=new Set(v.contents.map(c=>c.id));
+ if(ids.has("iodine")&&ids.has("starch"))return "#111b55";
+ const ph=estimatePH(v);if(!Number.isFinite(ph))return null;
+ if(ids.has("phenolphthalein")){if(ph>=8.2)return ph>=10?"#e85ca9":"#f3a4ce";}
+ if(ids.has("phenolRed")){if(ph<6.8)return "#f0df38";if(ph<8.2)return "#ed9a35";return "#df3d36";}
+ if(ids.has("indicator")){if(ph<3.5)return "#e43d43";if(ph<4.5)return "#ed873d";if(ph<6.2)return "#e9d83d";if(ph<7.8)return "#4ab66a";if(ph<10.2)return "#287bd1";return "#7650b6";}
+ return null;
+}
+function solidVisualColor(id){
+ const colors={copperHydroxidePrecip:"#4b9fd0",calciumCarbonatePrecip:"#f1f0e9",copperSulfateSolid:"#287fc7",copperOxide:"#171717",copper:"#b66b43",iron:"#777d83",charcoal:"#202020",saltSolid:"#f7f7f2",sugarSolid:"#f1eee3",bicarbSolid:"#f5f4ee",citricSolid:"#f4f1e5",sand:"#c8b28a",iodine:"#8c5a2c",starchSolid:"#e9e6d8",gelatin:"#e5c9a5"};
+ return colors[id]||"#e8e4d8";
+}
+function liquidColor(o){
+ if(!o||!o.contents?.length)return "#dff2f4";
+ const indicator=_indicatorColor(o);if(indicator)return indicator;
+ const ids=new Set(o.contents.map(c=>c.id));
+ if(ids.has("oil")&&ids.size===1)return "#e6c15e";
+ let A=[0,0,0],hasColor=false;
+ for(const c of o.contents){const p=_absorb[c.id];if(!p)continue;hasColor=true;
+  let conc=Number(c.concentration)||0;
+  if(c.id==="iodine"||c.id==="red"||c.id==="blue"||c.id==="oil"||c.id==="starch")conc=conc||0.12;
+  const path=Math.max(.15,Math.min(2.5,Math.sqrt(Math.max(c.volume,1)/50)));
+  const intensity=Math.max(0,Math.min(2.5,conc*p.scale*path));
+  for(let k=0;k<3;k++)A[k]+=p.a[k]*intensity;
+ }
+ if(!hasColor)return "#e5f3f5";
+ const base=[238,248,249],rgb=base.map((x,k)=>x*Math.pow(10,-Math.min(1.5,A[k])));
+ // A weak neutral haze represents suspended starch, not a dissolved dye.
+ if(ids.has("starch")){for(let k=0;k<3;k++)rgb[k]=rgb[k]*.82+220*.18;}
+ return _rgbHex(rgb);
+}
+
+// Add a measured-style composition summary after every mix: mass is additive;
+// volume/density are reported as estimates unless the mixture is single-phase.
+function _sampleMass(v){
+ let m=0;
+ for(const c of v.contents){const rho=Number(c.density)||({water:.997,distilledWater2:.997,ethanol:.789,glycerin:1.261,oil:.92}[c.id]||1);m+=c.volume*rho;}
+ for(const s of v.solids)m+=Number(s.mass)||0;
+ return m;
+}
+function chemistry(v){
+ v.bubbles=false;v.layers=false;v.indicatorResult=null;
+ const results=runCuratedChemistry(v);
+ applyIndicatorChemistry(v,results);
+ const aqueous=v.contents.filter(c=>c.id!=="oil").reduce((a,c)=>a+c.volume,0);
+ const oil=v.contents.filter(c=>c.id==="oil").reduce((a,c)=>a+c.volume,0);
+ v.layers=oil>0&&aqueous>0;
+ const mass=_sampleMass(v),vol=total(v),density=vol>0?mass/vol:null;
+ if(vol>0||v.solids.length){
+  results.push({title:"ویژگی‌های فیزیکی نمونه",text:`جرم کلِ ثبت‌شده حدود ${mass.toFixed(2)} g است. حجم مایعِ ثبت‌شده ${vol.toFixed(2)} mL است${density!==null?`؛ چگالی ظاهریِ محاسبه‌شده حدود ${density.toFixed(3)} g/mL است`:""}. جرم جامدات نیز در جرم کل منظور شده است. در مخلوط‌های چندفازی یا دارای رسوب، این چگالی فقط نسبت جرم کل به حجم مایع ثبت‌شده است و چگالی ترمودینامیکی یک فاز خالص محسوب نمی‌شود.`,kind:"physical",scope:"جرم بر پایه چگالی‌های داده‌شده؛ حجم اختلاط و انقباض برخی مخلوط‌ها هنوز تقریبی است."});
+ }
+ v.reactionResults=results;
+ v.bubbles=results.some(r=>r.co2Mol>0)||results.some(r=>r.kind==="reaction"&&/CO₂|CO2/.test((r.equation||"")+(r.text||""))&&/کربن‌دی‌اکسید/.test(r.text||""));
+}
+
+// Version labels and explicit model-scope disclosure.
+document.title="CHEMLAB v4.0 | آزمایشگاه شیمی آزاد";
+const _footer=document.querySelector("footer");
+if(_footer)_footer.textContent="CHEMLAB v4.0 — موتور جفت‌مواد با نتیجه برای همه جفت‌های حاضر، رنگ محلول بر پایه گونه‌های رنگ‌زا، و محاسبات فیزیکی آموزشی. واکنش‌های ثبت‌نشده جعل نمی‌شوند؛ داده‌های کمی و تعادل‌ها فقط در محدوده اعلام‌شده معتبرند.";
+
 renderInventory();renderExperiments();render();
 </script>
 </body>
