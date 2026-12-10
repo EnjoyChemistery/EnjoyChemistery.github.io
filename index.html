@@ -152,6 +152,61 @@ footer{text-align:center;padding:10px;color:#71869b;font-size:9px}
 .update-entry small{color:var(--muted)}
 @media(max-width:740px){.item .item-art{height:58px;width:66px}}
 
+
+/* Mobile touch + landscape workspace */
+button,.item,.experiment-card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{ -webkit-user-select:none; user-select:none }
+button:active{transform:scale(.98);filter:brightness(1.18)}
+.obj,.objects{touch-action:none;-webkit-user-select:none;user-select:none}
+.item{touch-action:pan-y}
+#rotateBtn{display:none}
+@media (max-width:900px) and (orientation:landscape){
+  header{height:48px;padding:0 8px}
+  .brand{font-size:13px}.logo{width:30px;height:30px}
+  header .actions button{padding:7px 9px;font-size:10px}
+  #rotateBtn{display:block}
+  main{
+    max-width:none;padding:7px;gap:7px;
+    display:grid;grid-template-columns:minmax(145px,22vw) minmax(0,1fr) minmax(165px,23vw);
+    align-items:start
+  }
+  main>.panel{min-width:0}
+  main>.panel .panel-body{padding:7px}
+  .inventory{grid-template-columns:repeat(2,minmax(0,1fr));max-height:calc(100dvh - 175px);gap:5px}
+  .inventory .item{min-height:75px}
+  .item .item-art{width:53px;height:45px}
+  .item .item-art svg{max-height:45px}
+  .center{gap:6px}
+  .lab-title h1{font-size:14px}
+  .lab-title p{font-size:9px}
+  .stats{gap:3px}.stat{padding:4px 5px;font-size:9px}
+  .scene{height:calc(100dvh - 195px);min-height:220px;max-height:430px}
+  .window{transform:scale(.72);transform-origin:top left}
+  .shelf{transform:scale(.72);transform-origin:top right}
+  .scene-controls{padding:6px;gap:5px}
+  .scene-controls button{min-width:0;padding:8px 5px;font-size:10px}
+  .scene-controls .control-hint{font-size:9px}
+  .rightcol{display:flex;gap:6px;min-width:0}
+  .rightcol .panel-body{max-height:24dvh;overflow:auto}
+  .rightcol .panel-head{padding:8px}
+  .rightcol .panel-head b{font-size:10px}
+  .learn-panel,.center>.panel{display:none}
+  .hint{font-size:8px;max-width:55%}
+  .dropzone{font-size:8px;padding:5px 7px}
+}
+@media (max-width:740px) and (orientation:portrait){
+  #rotateBtn{display:block}
+  .scene{height:52vh;min-height:300px}
+  .scene-controls button{min-height:44px}
+  .item{min-height:100px}
+  .item b{font-size:11px}
+  .obj{width:86px}
+}
+@media (pointer:coarse){
+  button{min-height:40px}
+  .tab{min-height:38px}
+  .obj{touch-action:none}
+}
 </style>
 </head>
 <body>
@@ -1327,6 +1382,31 @@ function chemistry(v){
 document.title="CHEMLAB v4.0 | آزمایشگاه شیمی آزاد";
 const _footer=document.querySelector("footer");
 if(_footer)_footer.textContent="CHEMLAB v4.0 — موتور جفت‌مواد با نتیجه برای همه جفت‌های حاضر، رنگ محلول بر پایه گونه‌های رنگ‌زا، و محاسبات فیزیکی آموزشی. واکنش‌های ثبت‌نشده جعل نمی‌شوند؛ داده‌های کمی و تعادل‌ها فقط در محدوده اعلام‌شده معتبرند.";
+
+
+// Request real device landscape orientation where the browser permits it.
+// Most mobile browsers require fullscreen and a direct user gesture.
+const rotateButton=$("rotateBtn");
+if(rotateButton){
+ rotateButton.addEventListener("click",async()=>{
+  try{
+   if(!document.fullscreenElement && document.documentElement.requestFullscreen){
+    await document.documentElement.requestFullscreen();
+   }
+   if(screen.orientation?.lock){
+    await screen.orientation.lock("landscape");
+    toast("صفحه در حالت افقی قفل شد.");
+   }else{
+    toast("گوشی را ۹۰ درجه بچرخان؛ حالت افقی به‌صورت خودکار فعال می‌شود.");
+   }
+  }catch(err){
+   toast("برای افقی شدن، چرخش خودکار گوشی را روشن کن و گوشی را بچرخان.");
+  }
+ });
+}
+window.addEventListener("resize",()=>{
+ if(objects.length)render();
+});
 
 renderInventory();renderExperiments();render();
 </script>
